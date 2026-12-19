@@ -18,6 +18,9 @@ a{color:var(--ink)}
 .logo-link{display:block}
 .banner{flex:1;min-width:0;height:4.6rem;display:block;margin:0;position:relative;overflow:hidden}
 .banner-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner.sky-dawn .banner-sky{filter:sepia(.55) saturate(1.5) hue-rotate(-18deg) brightness(1.02)}
+.banner.sky-dusk .banner-sky{filter:sepia(.75) saturate(1.9) hue-rotate(-28deg) brightness(.88)}
+.banner.sky-night .banner-sky{filter:brightness(.42) saturate(.75) hue-rotate(12deg)}
 .banner-calvin{position:absolute;left:29.5%;transform:translateX(-100%);bottom:0;height:100%;opacity:.72}
 .banner-mary{position:absolute;left:30%;bottom:0;height:93%;opacity:.85}
 .banner-skull{position:absolute;left:63%;top:50%;transform:translateY(-50%);height:82%;opacity:.72}
@@ -677,6 +680,15 @@ if(funBtn)funBtn.addEventListener('click',function(){
   var on=document.body.classList.toggle('fun-on');
   funBtn.setAttribute('aria-pressed',String(on));
 });
+(function(){
+  var b=document.querySelector('.banner');if(!b)return;
+  function sky(){
+    var h=new Date().getHours(),c='sky-day';
+    if(h>=5&&h<8)c='sky-dawn';else if(h>=17&&h<20)c='sky-dusk';else if(h>=20||h<5)c='sky-night';
+    b.classList.remove('sky-dawn','sky-day','sky-dusk','sky-night');b.classList.add(c);
+  }
+  sky();setInterval(sky,60000);
+})();
 routeFromLocation();
 })();
 </script>
