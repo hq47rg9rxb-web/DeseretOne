@@ -713,7 +713,7 @@ function makePlayer(){
   if(player||typeof YT==='undefined'||!YT.Player)return;
   player=new YT.Player('ytHidden',{height:'1',width:'1',videoId:TRACKS[0],
     playerVars:{playsinline:1,origin:location.origin},
-    events:{onReady:function(){ready=true;if(wantPlay){wantPlay=false;started=true;player.playVideo();}},
+    events:{onReady:function(){ready=true;try{player.cueVideoById(TRACKS[0]);}catch(e){}if(wantPlay){wantPlay=false;started=true;player.playVideo();}},
       onStateChange:function(e){
         if(e.data===YT.PlayerState.PLAYING){playing=true;btn.classList.add('spinning');btn.classList.remove('paused');}
         else if(e.data===YT.PlayerState.PAUSED){playing=false;if(btn.classList.contains('spinning'))btn.classList.add('paused');}
