@@ -762,7 +762,7 @@ if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 window.__cdOff=function(){if(ready&&playing)player.pauseVideo();playing=false;btn.classList.add('paused');};
 btn.addEventListener('click',function(){
-  if(window.__maryOff)window.__maryOff();
+  if(document.body.classList.contains('mary-on')){window.__maryOff();return;}
   if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
   if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
   if(playing){player.pauseVideo();}
