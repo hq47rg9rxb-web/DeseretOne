@@ -734,6 +734,7 @@ window.onYouTubeIframeAPIReady=makePlayer;
 if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 btn.addEventListener('click',function(){
+  var my=document.getElementById('maryYt');if(my)my.innerHTML='';
   if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
   if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
   if(playing){player.pauseVideo();}
