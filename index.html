@@ -683,11 +683,12 @@ routeFromLocation();
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function(){
-var player=null,ready=false,playing=false;
+var player=null,ready=false,playing=false,started=false,track=0;
+var TRACKS=['9zTWcyyHwBU','OUh6l_bUDwk'];
 var btn=document.getElementById('cdPlayer');
 window.onYouTubeIframeAPIReady=function(){
-  player=new YT.Player('ytHidden',{height:'1',width:'1',videoId:'9zTWcyyHwBU',
-    playerVars:{listType:'playlist',list:'RDZden7p-whKU',index:1,playsinline:1},
+  player=new YT.Player('ytHidden',{height:'1',width:'1',videoId:TRACKS[0],
+    playerVars:{playsinline:1},
     events:{onReady:function(){ready=true;},
       onStateChange:function(e){
         playing=(e.data===YT.PlayerState.PLAYING);
@@ -698,7 +699,9 @@ window.onYouTubeIframeAPIReady=function(){
 };
 btn.addEventListener('click',function(){
   if(!ready)return;
-  if(playing)player.pauseVideo();else player.playVideo();
+  if(playing){player.pauseVideo();}
+  else if(!started){started=true;player.playVideo();}
+  else{track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}
 });
 })();
 </script>
