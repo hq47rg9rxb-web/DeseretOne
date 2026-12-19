@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="142" viewBox="0 0 640 142" role="img" aria-labelledby="title">
-  <title id="title">Deseret 1</title>
-  <text x="11" y="116" font-family="'Open Sans', 'Noto Sans', Arial, Helvetica, sans-serif" font-size="140" font-weight="400" letter-spacing="-6" fill="#01a9f5" textLength="488" lengthAdjust="spacing">Deseret</text>
-  <rect x="535" y="5" width="96" height="90" fill="#01a9f5"/>
-  <polygon points="564,95 606,95 564,127" fill="#01a9f5"/>
-  <text x="583" y="76" text-anchor="middle" font-family="'Open Sans', 'Noto Sans', Arial, Helvetica, sans-serif" font-size="69" font-weight="700" fill="#ffffff">1</text>
-</svg>
+<svg width="640" height="142" viewBox="0 0 640 142" role="img" aria-label="Deseret One"><text x="11" y="116" font-family="'Open Sans', Arial, Helvetica, sans-serif" font-size="138" font-weight="400" fill="#01a9f5">Deseret</text><rect x="535" y="5" width="96" height="90" fill="#01a9f5"/><polygon points="564,95 606,95 564,127" fill="#01a9f5"/><text x="583" y="76" text-anchor="middle" font-family="'Open Sans', Arial, Helvetica, sans-serif" font-size="69" font-weight="700" fill="#ffffff">1</text></svg>
