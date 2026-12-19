@@ -109,7 +109,7 @@ body.fun-on.mary-on .rosary{display:block}
 .rosary-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .rosary .bead{opacity:0;z-index:3}
 .rosary .bead.done{opacity:.88}
-.rosary-marker{position:absolute;width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3ab,#c1122f 60%,#6d0716);z-index:3;opacity:.92;left:50%;top:92%}
+.rosary-marker{position:absolute;width:2.2rem;height:2.6rem;margin:-1.3rem 0 0 -1.1rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3ab,#c1122f 60%,#6d0716);z-index:3;opacity:.92;left:50%;top:92%}
 .creed-q{display:inline-block;width:1.1rem;height:1.1rem;line-height:1.1rem;border:1px solid #8a6d2f;border-radius:50%;color:#8a6d2f;cursor:pointer;font-size:.8rem}
 .creed-full{display:block;margin-top:.4rem}
 .rosary-count{position:absolute;left:-5rem;right:1rem;top:101%;font-size:.82rem;line-height:1.35;height:auto;display:flex;align-items:center;justify-content:center;font-family:'Times New Roman',Times,serif;font-style:normal;font-size:1rem;color:#4a3a1e;text-align:center}
@@ -810,6 +810,8 @@ btn.addEventListener('click',function(e){
   if(e.target.classList.contains('creed-q')){var f=btn.querySelector('.creed-full');if(f)f.hidden=!f.hidden;return;}
   n=n>=17?0:n+1;
   marker.style.left=STEPS[n][0]+'%';marker.style.top=STEPS[n][1]+'%';
+  var sz=(n===0||n>=16)?[2.2,2.6]:(n===4||n===15)?[1.7,1.7]:[1.15,1.45];
+  marker.style.width=sz[0]+'rem';marker.style.height=sz[1]+'rem';marker.style.margin=(-sz[1]/2)+'rem 0 0 '+(-sz[0]/2)+'rem';
   var say=n===0?'Sign of the Cross and Creed <span class="creed-q" title="Expand">?</span><span class="creed-full" hidden>'+CREED+'</span>':n===1?'Our Father':n===2?'Hail Mary':n===3?'Glory Be':n===4?'Announce the mystery and Our Father':n<=14?'Hail Mary '+(n-4)+' / 10':n===15?'Glory Be':n===16?'Hail Holy Queen':'Sign of the Cross';
   label.innerHTML='Say:<br>'+say;
 });
