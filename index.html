@@ -76,7 +76,7 @@ body.fun-on .side-deseret{display:block}
 body.fun-on .side-cd{display:block}
 .side-cd{outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
 .side-cd img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .6s}
-.side-cd.spinning:not(.paused) img{filter:sepia(.85) saturate(2.2) hue-rotate(-12deg) brightness(1.08) drop-shadow(0 0 .5rem rgba(255,190,60,.8))}
+body.mary-on .side-cd img{filter:sepia(.85) saturate(2.2) hue-rotate(-12deg) brightness(1.08) drop-shadow(0 0 .5rem rgba(255,190,60,.8))}
 .side-cd.spinning img{animation:cdspin 5s linear infinite}
 .side-cd.paused img{animation-play-state:paused}
 @keyframes cdspin{to{transform:rotate(360deg)}}
@@ -739,7 +739,7 @@ window.onYouTubeIframeAPIReady=makePlayer;
 if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 btn.addEventListener('click',function(){
-  var my=document.getElementById('maryYt');if(my)my.innerHTML='';
+  if(window.__maryOff)window.__maryOff();
   if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
   if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
   if(playing){player.pauseVideo();}
@@ -758,11 +758,19 @@ var MSGS=[
 'If my people will not submit, I shall be forced to let go the arm of my Son. - La Salette, 19 September 1846',
 'Do you say your prayers well, my children? - La Salette, 19 September 1846'
 ];
-var i=-1,btn=document.getElementById('maryBtn'),box=document.getElementById('maryScroll'),played=false;
+var i=-1,btn=document.getElementById('maryBtn'),box=document.getElementById('maryScroll'),on=false;
 if(!btn)return;
+function maryOff(){
+  on=false;document.body.classList.remove('mary-on');
+  box.classList.remove('open');btn.classList.remove('twinkling');
+  document.getElementById('maryYt').innerHTML='';
+}
+window.__maryOff=maryOff;
 btn.addEventListener('click',function(){
+  if(on){maryOff();return;}
+  on=true;document.body.classList.add('mary-on');
   i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');
-  if(!played){played=true;document.getElementById('maryYt').innerHTML='<iframe src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0" allow="autoplay; encrypted-media"></iframe>';}
+  document.getElementById('maryYt').innerHTML='<iframe src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0" allow="autoplay; encrypted-media"></iframe>';
 });
 })();
 </script>
