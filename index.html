@@ -797,7 +797,7 @@ btn.addEventListener('click',function(){
   i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');
   if(!wasOn)document.getElementById('maryYt').innerHTML='<iframe src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0" allow="autoplay; encrypted-media"></iframe>';
 });
-box.addEventListener('click',function(){
+document.addEventListener('click',function(e){if(!e.target.closest('#maryScroll'))return;
   i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');
 });
 })();
