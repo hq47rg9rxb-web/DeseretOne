@@ -576,7 +576,7 @@ document.querySelectorAll('.practice-toggle').forEach(function(btn){
 if(tvBtn)tvBtn.addEventListener('click',function(){
   var scr=document.getElementById('tvScreen');
   tvOn=!tvOn;
-  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
+  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=en" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
 });
 btn.addEventListener('click',function(){
     var g=document.getElementById(btn.getAttribute('data-gloss'));
@@ -718,7 +718,7 @@ var tvBtn=document.getElementById('tvPlayer'),tvOn=false;
 if(tvBtn)tvBtn.addEventListener('click',function(){
   var scr=document.getElementById('tvScreen');
   tvOn=!tvOn;
-  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
+  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=en" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
 });
 btn.addEventListener('click',function(){
   if(!ready){wantPlay=true;return;}
