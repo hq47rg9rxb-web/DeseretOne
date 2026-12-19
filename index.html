@@ -751,6 +751,7 @@ function makePlayer(){
 window.onYouTubeIframeAPIReady=makePlayer;
 if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
+window.__cdOff=function(){if(ready&&playing)player.pauseVideo();playing=false;btn.classList.add('paused');};
 btn.addEventListener('click',function(){
   if(window.__maryOff)window.__maryOff();
   if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
@@ -780,7 +781,7 @@ function maryOff(){
 }
 window.__maryOff=maryOff;
 btn.addEventListener('click',function(){
-  var wasOn=on;on=true;document.body.classList.add('mary-on');
+  var wasOn=on;on=true;if(window.__cdOff)window.__cdOff();document.body.classList.add('mary-on');
   i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');
   if(!wasOn)document.getElementById('maryYt').innerHTML='<iframe src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0" allow="autoplay; encrypted-media"></iframe>';
 });
