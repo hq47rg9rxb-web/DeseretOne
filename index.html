@@ -38,6 +38,11 @@ td.gl{font-size:1.5rem;text-align:center}
 .practice-line{font-size:1.5rem;text-align:center;font-family:var(--sans)}
 .practice-gloss{text-align:center}
 button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);border:2px solid var(--brand-deep);padding:.5rem 1rem;cursor:pointer}
+.translator{font-family:var(--sans)}
+.translator label{display:block;font-weight:600;margin:0 0 .4rem}
+.translator select{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);border:2px solid #b9c2cf;padding:.5rem;margin:0 0 1rem}
+.translator textarea{width:100%;min-height:8rem;font-family:var(--sans);font-size:1.15rem;line-height:1.6;padding:.7rem;border:2px solid #b9c2cf;background:#fff;color:var(--ink);resize:vertical;margin:0 0 1rem}
+.translator textarea[readonly]{background:#f0fbff}
 @media(max-width:38rem){.cell-grid{grid-template-columns:repeat(2,1fr)}.cell-grid a{min-height:5rem;font-size:1rem}.logo{height:1.7rem}}
 </style>
 </head>
@@ -75,13 +80,66 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
     <p>Deseret One is a guide to learning, reading, writing, and translating the Deseret Alphabet, with lessons, historical texts, and a growing digital library.</p>
     <p>Regarding Deseret, this site uses spellings that align with the General American pronunciation, however, it is permissible to use different word spellings if one wishes to represent a different pronunciation.</p>
   </div></section>
+  <details class="article-box" id="why-deseret" open>
+    <summary>Why Deseret?</summary>
+    <div class="article-body">
+      <p>English spelling does not reliably show how a word sounds. The same letters stand for different sounds in different words, and the same sound is written in many different ways. A reader meeting a new word often cannot tell how to say it, and a writer who can say a word often cannot tell how to spell it.</p>
+      <p>The Deseret Spelling System answers this with one letter for each sound of English. Every letter stands for one sound, and every sound has its own letter, including separate letters for the two sounds written th in thin and then, and for the sound written ng in sing. Words are spelt as they are spoken, so a word written in Deseret can be read aloud correctly the first time it is seen.</p>
+      <p>This site is a guide to learning, reading, writing and translating the Deseret Alphabet. The aim is plain - a spelling system that is easier to learn, easier to read, and open to anyone who wants to use it.</p>
+    </div>
+  </details>
+  <details class="article-box" id="translator" open>
+    <summary>Translator</summary>
+    <div class="article-body translator">
+      <p style="text-align:center"><button id="deseretMode" type="button" aria-pressed="false"><span class="cta-label">Read in Deseret</span></button></p>
+      <label for="translatorDialect">Dialect</label>
+      <select id="translatorDialect">
+        <option value="general-us" selected>General American</option>
+        <option value="british-rp">British RP</option>
+        <option value="western-us">Western American</option>
+        <option value="new-england">New England</option>
+      </select>
+      <label for="translatorDirection">Direction</label>
+      <select id="translatorDirection">
+        <option value="en-de" selected>English to Deseret</option>
+        <option value="de-en">Deseret to English</option>
+      </select>
+      <label for="translatorInput" id="translatorInputLabel">English</label>
+      <textarea id="translatorInput" placeholder="Type here"></textarea>
+      <label for="translatorOutput" id="translatorOutputLabel">Deseret</label>
+      <textarea id="translatorOutput" readonly></textarea>
+    </div>
+  </details>
   <details class="article-box" id="learn-letters" open>
     <summary>The Letters</summary>
     <div class="article-body">
-      <table>
-        <thead><tr><th>Letter</th><th>Sound</th><th>Example</th><th>Letter</th><th>Sound</th></tr></thead>
-        <tbody><tr><td class="gl">𐐨</td><td>/iː/</td><td><u>ea</u>t</td><td class="gl">𐐲</td><td>/ʌ/</td></tr></tbody>
+      <table class="letters-table">
+        <thead><tr><th>Letter</th><th>Sound</th><th>Example</th><th>Letter</th><th>Sound</th><th>Example</th></tr></thead>
+        <tbody>
+        <tr><td class="gl">𐐀 𐐨</td><td>Long I /iː/</td><td><u>ea</u>t</td><td class="gl">𐐁 𐐩</td><td>Long E /eɪ/</td><td><u>a</u>te</td></tr>
+        <tr><td class="gl">𐐂 𐐪</td><td>Long A /ɑː/</td><td><u>ar</u>t</td><td class="gl">𐐃 𐐫</td><td>Long Ah /ɔː/</td><td><u>au</u>ght</td></tr>
+        <tr><td class="gl">𐐄 𐐬</td><td>Long O /oʊ/</td><td><u>oa</u>t</td><td class="gl">𐐅 𐐭</td><td>Long Oo /uː/</td><td><u>oo</u>ze</td></tr>
+        <tr><td class="gl">𐐆 𐐮</td><td>Short I /ɪ/</td><td><u>i</u>t</td><td class="gl">𐐇 𐐯</td><td>Short E /ɛ/</td><td>s<u>e</u>t</td></tr>
+        <tr><td class="gl">𐐈 𐐰</td><td>Short A /æ/</td><td><u>a</u>t</td><td class="gl">𐐉 𐐱</td><td>Short Ah /ɒ/</td><td>h<u>o</u>t</td></tr>
+        <tr><td class="gl">𐐊 𐐲</td><td>Short O /ʌ/</td><td>b<u>u</u>t</td><td class="gl">𐐋 𐐳</td><td>Short Oo /ʊ/</td><td>b<u>oo</u>k</td></tr>
+        <tr><td class="gl">𐐌 𐐴</td><td>Ay /aɪ/</td><td><u>i</u>ce</td><td class="gl">𐐍 𐐵</td><td>Ow /aʊ/</td><td><u>ou</u>t</td></tr>
+        <tr><td class="gl">𐐎 𐐶</td><td>Wu /w/</td><td><u>w</u>et</td><td class="gl">𐐏 𐐷</td><td>Yee /j/</td><td><u>y</u>et</td></tr>
+        <tr><td class="gl">𐐐 𐐸</td><td>H /h/</td><td><u>h</u>at</td><td class="gl">𐐑 𐐹</td><td>Pee /p/</td><td><u>p</u>at</td></tr>
+        <tr><td class="gl">𐐒 𐐺</td><td>Bee /b/</td><td><u>b</u>at</td><td class="gl">𐐓 𐐻</td><td>Tee /t/</td><td><u>t</u>op</td></tr>
+        <tr><td class="gl">𐐔 𐐼</td><td>Dee /d/</td><td><u>d</u>og</td><td class="gl">𐐕 𐐽</td><td>Chee /tʃ/</td><td><u>ch</u>ip</td></tr>
+        <tr><td class="gl">𐐖 𐐾</td><td>Jee /dʒ/</td><td><u>j</u>ump</td><td class="gl">𐐗 𐐿</td><td>Kay /k/</td><td><u>c</u>at</td></tr>
+        <tr><td class="gl">𐐘 𐑀</td><td>Gay /ɡ/</td><td><u>g</u>o</td><td class="gl">𐐙 𐑁</td><td>Ef /f/</td><td><u>f</u>ish</td></tr>
+        <tr><td class="gl">𐐚 𐑂</td><td>Vee /v/</td><td><u>v</u>an</td><td class="gl">𐐛 𐑃</td><td>Eth /θ/</td><td><u>th</u>in</td></tr>
+        <tr><td class="gl">𐐜 𐑄</td><td>Thee /ð/</td><td><u>th</u>en</td><td class="gl">𐐝 𐑅</td><td>Es /s/</td><td><u>s</u>un</td></tr>
+        <tr><td class="gl">𐐞 𐑆</td><td>Zee /z/</td><td><u>z</u>oo</td><td class="gl">𐐟 𐑇</td><td>Esh /ʃ/</td><td><u>sh</u>ip</td></tr>
+        <tr><td class="gl">𐐠 𐑈</td><td>Zhee /ʒ/</td><td>vi<u>s</u>ion</td><td class="gl">𐐡 𐑉</td><td>Er /r/</td><td><u>r</u>un</td></tr>
+        <tr><td class="gl">𐐢 𐑊</td><td>El /l/</td><td><u>l</u>eg</td><td class="gl">𐐣 𐑋</td><td>Em /m/</td><td><u>m</u>an</td></tr>
+        <tr><td class="gl">𐐤 𐑌</td><td>En /n/</td><td><u>n</u>et</td><td class="gl">𐐥 𐑍</td><td>Eng /ŋ/</td><td>si<u>ng</u></td></tr>
+        <tr><td class="gl">𐐦 𐑎</td><td>Oi /ɔɪ/</td><td>b<u>oy</u></td><td class="gl">𐐧 𐑏</td><td>Ew /juː/</td><td>f<u>ew</u></td></tr>
+        </tbody>
       </table>
+      <p>The alphabet has 38 letters. The last two letters in the table, Oi and Ew, are later additions and were not part of the 38-letter printed books of 1868-1869. Capital and small forms of each letter are shown together.</p>
+      <p>Source - <a href="https://onoma.lib.byu.edu/index.php/Deseret_Alphabet">Deseret Alphabet, Book of Mormon Onomasticon, Brigham Young University</a>; Unicode Deseret block.</p>
       <p>Many letters in the Deseret Alphabet have syllabic values (i.e. sounds represented when the letter is used by itself). The only truly useful syllabic value is 'thee' (as in the article 'the').</p>
       <p>There are two commonly used sounds in General American that were not accounted for in the original Deseret alphabet. These are the 'flapped t' (as in 'little' for many Americans) and the schwa sound in many unstressed syllables.</p>
       <p>If you have any qualms about the Deseret spelling system, refer to this document: <a href="https://exhibits.lib.utah.edu/s/designing-deseret/item/149460">Designing Deseret, University of Utah</a>.</p>
@@ -93,7 +151,19 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
       <p>The practice section provides Deseret texts that get increasingly complex.</p>
       <p class="practice-line">𐐼𐐮𐑅𐐨𐑉𐐨𐑇 𐐶𐐲𐑌</p>
       <p class="practice-gloss" id="practiceGloss" hidden>Deseret One</p>
-      <p style="text-align:center"><button id="practiceToggle" type="button" aria-pressed="false">Show the English</button></p>
+      <p style="text-align:center"><button class="practice-toggle" id="practiceToggle" type="button" aria-pressed="false" data-gloss="practiceGloss">Show the English</button></p>
+      <p class="practice-line">𐐜 𐐿𐐰𐐻 𐑅𐐰𐐻 𐐪𐑌 𐑄 𐑋𐐰𐐻.</p>
+      <p class="practice-gloss" id="practiceGloss2" hidden>The cat sat on the mat.</p>
+      <p style="text-align:center"><button class="practice-toggle" id="practiceToggle2" type="button" aria-pressed="false" data-gloss="practiceGloss2">Show the English</button></p>
+      <p class="practice-line">𐐎𐐨 𐑉𐐨𐐼 𐐺𐐳𐐿𐑅 𐐯𐑂𐑉𐐨 𐐼𐐩.</p>
+      <p class="practice-gloss" id="practiceGloss3" hidden>We read books every day.</p>
+      <p style="text-align:center"><button class="practice-toggle" id="practiceToggle3" type="button" aria-pressed="false" data-gloss="practiceGloss3">Show the English</button></p>
+      <p class="practice-line">𐐜 𐐿𐐶𐐮𐐿 𐐺𐑉𐐵𐑌 𐑁𐐪𐐿𐑅 𐐾𐐲𐑋𐐹𐑅 𐐬𐑂𐐳𐑉 𐑄 𐑊𐐩𐐨 𐐼𐐫𐑀.</p>
+      <p class="practice-gloss" id="practiceGloss4" hidden>The quick brown fox jumps over the lazy dog.</p>
+      <p style="text-align:center"><button class="practice-toggle" id="practiceToggle4" type="button" aria-pressed="false" data-gloss="practiceGloss4">Show the English</button></p>
+      <p class="practice-line">𐐢𐐲𐑉𐑌𐐮𐑍 𐐻𐐭 𐑉𐐨𐐼 𐐬𐐹𐑌𐑆 𐐯𐑂𐑉𐐨 𐐼𐐬𐑉.</p>
+      <p class="practice-gloss" id="practiceGloss5" hidden>Learning to read opens every door.</p>
+      <p style="text-align:center"><button class="practice-toggle" id="practiceToggle5" type="button" aria-pressed="false" data-gloss="practiceGloss5">Show the English</button></p>
     </div>
   </details>
   <p class="back"><a href="/" data-go="home">Main page</a></p>
@@ -464,6 +534,7 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
   <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 </main>
+<script src="deseret.js"></script>
 <script>
 (function(){
 'use strict';
@@ -488,13 +559,98 @@ document.addEventListener('click',function(e){
   show(id,target);
 });
 window.addEventListener('popstate',routeFromLocation);
-var pt=document.getElementById('practiceToggle');
-if(pt)pt.addEventListener('click',function(){
-  var g=document.getElementById('practiceGloss');
-  g.hidden=!g.hidden;
-  pt.textContent=g.hidden?'Show the English':'Hide the English';
-  pt.setAttribute('aria-pressed',String(!g.hidden));
+document.querySelectorAll('.practice-toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var g=document.getElementById(btn.getAttribute('data-gloss'));
+    if(!g)return;
+    g.hidden=!g.hidden;
+    btn.textContent=g.hidden?'Show the English':'Hide the English';
+    btn.setAttribute('aria-pressed',String(!g.hidden));
+  });
 });
+var trDir=document.getElementById('translatorDirection');
+var trDialect=document.getElementById('translatorDialect');
+var trIn=document.getElementById('translatorInput');
+var trOut=document.getElementById('translatorOutput');
+var trInLabel=document.getElementById('translatorInputLabel');
+var trOutLabel=document.getElementById('translatorOutputLabel');
+var TR_OPTS={flapMode:'t',flappedTAsD:false,schwaAsFoot:true,clusterStrictness:'strong',reduceTlDlClusters:true,insertDlSeparator:false,ligatures:true,syllabicValues:true};
+function runTranslator(){
+  if(!trDir||!trIn||!trOut)return;
+  var text=trIn.value;
+  if(trDir.value==='de-en'){
+    trInLabel.textContent='Deseret';
+    trOutLabel.textContent='English';
+    trOut.value=(window.deseretReverseText&&text)?window.deseretReverseText(text,trDialect?trDialect.value:'general-us',TR_OPTS).text:'';
+  }else{
+    trInLabel.textContent='English';
+    trOutLabel.textContent='Deseret';
+    var result='';
+    if(text&&window.daSchwaTextVariants){
+      var variants=window.daSchwaTextVariants(text,trDialect?trDialect.value:'general-us',TR_OPTS);
+      result=(variants&&variants[0])||'';
+    }
+    if(text&&!result&&window.translateText)result=window.translateText(text,trDialect?trDialect.value:'general-us',TR_OPTS);
+    trOut.value=result;
+  }
+}
+if(trDir&&trIn){
+  trDir.addEventListener('change',runTranslator);
+  if(trDialect)trDialect.addEventListener('change',runTranslator);
+  trIn.addEventListener('input',runTranslator);
+}
+
+var modeBtn=document.getElementById('deseretMode');
+if(modeBtn&&typeof window.translateText==='function'){
+  var SKIP='script,style,textarea,input,select,option,svg,.gl,.practice-line,.practice-gloss,.letters-table,.translator,#deseretMode';
+  var deseretNodes=null,deseretOn=false;
+  function toDeseret(text){
+    var dialect=trDialect?trDialect.value:'general-us';
+    if(typeof window.daSchwaTextVariants==='function'){
+      try{
+        var v=window.daSchwaTextVariants(text,dialect,TR_OPTS);
+        if(v&&v.length&&typeof v[0]==='string')return v[0];
+      }catch(e){}
+    }
+    return window.translateText(text,dialect,TR_OPTS);
+  }
+  function collectText(root){
+    var out=[],walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        if(!n.nodeValue||!/[A-Za-z]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+        if(n.parentElement&&n.parentElement.closest(SKIP))return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;while((n=walk.nextNode()))out.push(n);
+    return out;
+  }
+  function applyDeseret(){
+    if(!deseretNodes){
+      deseretNodes=collectText(document.body).map(function(n){return{node:n,en:n.nodeValue,de:null};});
+    }
+    deseretNodes.forEach(function(r){
+      if(r.de===null){
+        try{r.de=toDeseret(r.en);}
+        catch(e){r.de=r.en;}
+      }
+      r.node.nodeValue=r.de;
+    });
+  }
+  function resetDeseret(){
+    if(!deseretNodes)return;
+    deseretNodes.forEach(function(r){r.node.nodeValue=r.en;r.de=null;});
+  }
+  modeBtn.addEventListener('click',function(){
+    deseretOn=!deseretOn;
+    if(deseretOn)applyDeseret();
+    else resetDeseret();
+    document.body.classList.toggle('de-mode',deseretOn);
+    modeBtn.setAttribute('aria-pressed',String(deseretOn));
+    var label=modeBtn.querySelector('.cta-label');
+    if(label)label.textContent=deseretOn?'Read in English':'Read in Deseret';
+  });
+}
 routeFromLocation();
 })();
 </script>
