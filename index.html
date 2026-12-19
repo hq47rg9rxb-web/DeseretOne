@@ -786,11 +786,17 @@ function maryOff(){
   document.getElementById('maryYt').innerHTML='';if(window.speechSynthesis)speechSynthesis.cancel();
 }
 window.__maryOff=maryOff;
+if(window.speechSynthesis)speechSynthesis.getVoices();
 function speakScroll(){
   if(!window.speechSynthesis)return;
   speechSynthesis.cancel();
   var t=MSGS[i].replace(/^[^:]{0,60}:\s*/,'');
-  var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.92;
+  var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;u.pitch=1.05;
+  var vs=speechSynthesis.getVoices();
+  var pick=vs.filter(function(v){return /en[-_]GB/i.test(v.lang)&&/(natural|neural|premium|enhanced|sonia|libby|maisie|serena|kate|martha|fiona)/i.test(v.name);})[0]
+    ||vs.filter(function(v){return /en[-_]GB/i.test(v.lang);})[0]
+    ||vs.filter(function(v){return /(natural|neural|premium|enhanced|aria|jenny|samantha)/i.test(v.name);})[0];
+  if(pick)u.voice=pick;
   speechSynthesis.speak(u);
 }
 btn.addEventListener('click',function(){
