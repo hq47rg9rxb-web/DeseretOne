@@ -78,7 +78,7 @@ body.fun-on .side-deseret{display:block}
 body.fun-on .side-cd{display:block}
 .side-cd{outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
 .side-cd img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .6s}
-body.mary-on .side-cd img{animation:cdspin 5s linear infinite;filter:sepia(1) saturate(3.2) hue-rotate(-16deg) brightness(1.18) contrast(1.06) drop-shadow(0 0 .7rem rgba(255,185,40,.95))}
+body.mary-on .side-cd img{animation:cdspin 5s linear infinite;filter:sepia(.72) saturate(1.85) hue-rotate(-8deg) brightness(1.05) contrast(1.02) drop-shadow(0 0 .55rem rgba(201,162,39,.75))}
 .side-cd.spinning img{animation:cdspin 5s linear infinite}
 .side-cd.paused img{animation-play-state:paused}
 @keyframes cdspin{to{transform:rotate(360deg)}}
@@ -89,7 +89,7 @@ body.fun-on .side-mary{display:block}
 @media(max-width:86rem){.side-mary{display:none!important}}
 .mary-scroll{display:none;position:fixed;left:calc(50% - 44.5rem);top:23rem;width:9rem;z-index:6;background:linear-gradient(#f7ecd2,#efe0bd);border:1px solid #c9b083;border-radius:.4rem;padding:.8rem .7rem;font-family:'Times New Roman',Times,serif;font-style:italic;font-size:.92rem;line-height:1.35;color:#4a3a1e;box-shadow:0 .3rem .8rem rgba(0,0,0,.18)}
 body.fun-on .mary-scroll.open{display:block;animation:unroll .9s cubic-bezier(.22,.9,.32,1)}
-.mary-scroll::before,.mary-scroll::after{content:'';position:absolute;left:-.35rem;right:-.35rem;height:.85rem;border-radius:.45rem;background:linear-gradient(#e8d5a8,#c8a96a 55%,#a8843f);box-shadow:0 .12rem .25rem rgba(0,0,0,.25)}
+.mary-scroll::before,.mary-scroll::after{content:'';position:absolute;left:-.35rem;right:-.35rem;height:.85rem;border-radius:.45rem;background:linear-gradient(#e6cf8f,#c9a227 55%,#9a7a1a);box-shadow:0 .12rem .25rem rgba(0,0,0,.25)}
 .mary-scroll::before{top:-.45rem}
 .mary-scroll::after{bottom:-.45rem}
 @keyframes unroll{0%{clip-path:inset(-1rem -1rem 92% -1rem);transform:translateY(-.4rem);opacity:.4}55%{opacity:1}100%{clip-path:inset(-1rem -1rem -1rem -1rem);transform:translateY(0);opacity:1}}
