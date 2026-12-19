@@ -97,7 +97,7 @@ body.fun-on .mary-scroll.open{display:block;animation:unroll .9s cubic-bezier(.2
 .side-mary.twinkling .star{animation:twinkle 1.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.08;transform:scale(.65)}38%{opacity:.85;transform:scale(1.05)}55%{opacity:.35;transform:scale(.8)}72%{opacity:1;transform:scale(1.18)}}
 @media(max-width:86rem){.mary-scroll{display:none!important}}
-.rosary{display:none;position:fixed;right:calc(50% - 44.5rem);top:15.5rem;width:7.5rem;height:7.6rem;z-index:5;background:none;border:0;padding:0;cursor:pointer;outline:none}
+.rosary{display:none;position:fixed;right:calc(50% - 45.5rem);top:15rem;width:9.5rem;height:9.7rem;z-index:5;background:none;border:0;padding:0;cursor:pointer;outline:none}
 body.fun-on.mary-on .rosary{display:block}
 @media(max-width:86rem){.rosary{display:none!important}}
 .rosary .bead{position:absolute;width:.85rem;height:.85rem;margin:-.425rem 0 0 -.425rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9c6d4 55%,#6d7d8f);box-shadow:inset 0 0 .12rem rgba(0,0,0,.35)}
@@ -107,7 +107,7 @@ body.fun-on.mary-on .rosary{display:block}
 .rosary-cross{position:absolute;left:50%;top:93%;width:.28rem;height:1.5rem;margin-left:-.14rem;background:linear-gradient(#e6cf8f,#c9a227);border-radius:.1rem}
 .rosary-cross::after{content:'';position:absolute;left:-.42rem;top:.38rem;width:1.12rem;height:.28rem;background:linear-gradient(#e6cf8f,#c9a227);border-radius:.1rem}
 .rosary-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.rosary .bead{opacity:0}
+.rosary .bead{opacity:0;z-index:3}
 .rosary .bead.done{opacity:.88}
 .rosary-count{position:absolute;left:0;right:0;top:24%;height:18%;display:flex;align-items:center;justify-content:center;font-family:'Times New Roman',Times,serif;font-style:italic;font-size:1rem;color:#4a3a1e;text-align:center}
 @media(max-width:62rem){.banner{display:none}}
