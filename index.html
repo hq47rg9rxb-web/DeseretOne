@@ -86,8 +86,11 @@ body.mary-on .side-cd img{filter:sepia(.85) saturate(2.2) hue-rotate(-12deg) bri
 body.fun-on .side-mary{display:block}
 @media(max-width:86rem){.side-mary{display:none!important}}
 .mary-scroll{display:none;position:fixed;left:calc(50% - 44.5rem);top:23rem;width:9rem;z-index:6;background:linear-gradient(#f7ecd2,#efe0bd);border:1px solid #c9b083;border-radius:.4rem;padding:.8rem .7rem;font-family:'Times New Roman',Times,serif;font-style:italic;font-size:.92rem;line-height:1.35;color:#4a3a1e;box-shadow:0 .3rem .8rem rgba(0,0,0,.18)}
-body.fun-on .mary-scroll.open{display:block;transform-origin:top center;animation:unroll .7s ease-out}
-@keyframes unroll{from{transform:scaleY(.08);opacity:0}60%{opacity:1}to{transform:scaleY(1);opacity:1}}
+body.fun-on .mary-scroll.open{display:block;animation:unroll .9s cubic-bezier(.22,.9,.32,1)}
+.mary-scroll::before,.mary-scroll::after{content:'';position:absolute;left:-.35rem;right:-.35rem;height:.85rem;border-radius:.45rem;background:linear-gradient(#e8d5a8,#c8a96a 55%,#a8843f);box-shadow:0 .12rem .25rem rgba(0,0,0,.25)}
+.mary-scroll::before{top:-.45rem}
+.mary-scroll::after{bottom:-.45rem}
+@keyframes unroll{0%{clip-path:inset(0 0 92% 0);transform:translateY(-.4rem);opacity:.4}55%{opacity:1}100%{clip-path:inset(0 0 0 0);transform:translateY(0);opacity:1}}
 .side-mary .star{z-index:2;position:absolute;width:.65rem;height:.65rem;margin:-.325rem 0 0 -.325rem;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.45) 28%,transparent 62%);border-radius:50%;opacity:0;pointer-events:none}
 .side-mary.twinkling .star{animation:twinkle 1.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.08;transform:scale(.65)}38%{opacity:.85;transform:scale(1.05)}55%{opacity:.35;transform:scale(.8)}72%{opacity:1;transform:scale(1.18)}}
