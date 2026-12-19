@@ -572,7 +572,8 @@ document.addEventListener('click',function(e){
 window.addEventListener('popstate',routeFromLocation);
 window.addEventListener('load',function(){if(!location.hash)window.scrollTo(0,0);});
 document.querySelectorAll('.practice-toggle').forEach(function(btn){
-  var tvBtn=document.getElementById('tvPlayer'),tvOn=false;
+  btn.addEventListener('click',function(){
+    var g=document.getElementById(btn.getAttribute('data-gloss'));
     if(!g)return;
     g.hidden=!g.hidden;
     btn.textContent=g.hidden?'Show the English':'Hide the English';
