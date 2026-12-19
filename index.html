@@ -14,12 +14,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.7}
 a{color:var(--ink)}
 .wrap{max-width:72rem;margin:0 auto;padding:1rem 1rem 3rem}
-.logo{display:block;height:2.6rem;width:auto;max-width:100%;margin:1rem auto}
+.logo-link{display:block;padding:9px 24px}
+.logo{display:block;height:2.6rem;width:auto;max-width:100%;margin:0}
 .page[hidden]{display:none}
 h2{text-align:center;font-size:1.15rem;margin:0;padding:.6rem;background:#f0fbff;border-bottom:1px solid var(--line);font-family:var(--sans)}
 .box{background:#fff;border:2px solid #b9c2cf;margin:0 0 1.2rem}
 .box-body{padding:1rem;font-family:var(--serif)}
-.cell-grid{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #b9c2cf;background:#fff;margin:0 0 1.2rem}
+.cell-grid{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid #b9c2cf;background:#fff;margin:0 0 1.2rem}
 .cell-grid a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:7rem;padding:1rem;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:1.25rem;font-family:var(--sans)}
 .cell-grid a:hover{background:#e6f8ff;text-decoration:underline}
 .article-list{list-style:none;margin:0;padding:0;text-align:center;font-family:var(--sans)}
@@ -41,8 +42,8 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
 </style>
 </head>
 <body>
+<a class="logo-link" href="/" data-go="home"><img class="logo" src="https://i.ibb.co/mVXDQrPq/image.png" alt="Deseret One"></a>
 <main class="wrap" id="main">
-<a href="/" data-go="home"><img class="logo" src="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009" alt="Deseret One"></a>
 
 <article class="page" id="home" hidden>
   <nav class="cell-grid" aria-label="Topics">
@@ -50,6 +51,7 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
     <a href="/divinology" data-go="divinology">Divinology</a>
     <a href="/creation-science" data-go="creation-science">Creation Science</a>
     <a href="/conflict-law" data-go="conflict-law">Conflict Law</a>
+    <a href="/library" data-go="library">Library</a>
     <a href="/about" data-go="about">About</a>
     <a href="/" data-go="home" data-target="recentArticles">Recent Articles</a>
   </nav>
@@ -57,14 +59,11 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
     <h2>Recent Articles</h2>
     <div class="box-body">
       <ul class="article-list">
-        <li><a href="/divinology" data-go="divinology" data-target="div-lasallette">La Salette — Apparition account overview</a><span class="meta">Divinology · Melanie Calvat · September 19, 1846</span></li>
-        <li><a href="/divinology" data-go="divinology" data-target="div-secret">La Salette — Secret (archival text excerpt)</a><span class="meta">Divinology · Mélanie Mathieu · Grenoble · July 6, 1851</span></li>
-        <li><a href="/divinology" data-go="divinology" data-target="div-garabandal">Garabandal — Messages</a><span class="meta">Divinology · 1961–1965</span></li>
-        <li><a href="/divinology" data-go="divinology" data-target="div-knock">Knock — Witness testimony excerpt</a><span class="meta">Divinology · August 21, 1879</span></li>
         <li><a href="/deseret-alphabet" data-go="deseret-alphabet" data-target="learn-letters">The Letters</a><span class="meta">Deseret Alphabet</span></li>
         <li><a href="/deseret-alphabet" data-go="deseret-alphabet" data-target="learn-practice">Practice</a><span class="meta">Deseret Alphabet</span></li>
+        <li><a href="/divinology" data-go="divinology" data-target="div-tenets">Divinology Tenets</a><span class="meta">Divinology</span></li>
         <li><a href="/creation-science" data-go="creation-science" data-target="cs-position">The Position of This Site</a><span class="meta">Creation Science</span></li>
-        <li><a href="/conflict-law" data-go="conflict-law" data-target="cl-tenets">Tenets</a><span class="meta">Conflict Law</span></li>
+        <li><a href="/conflict-law" data-go="conflict-law" data-target="cl-tenets">Conflict Law Tenets</a><span class="meta">Conflict Law</span></li>
       </ul>
     </div>
   </section>
@@ -106,42 +105,10 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
   <details class="article-box" id="div-tenets" open>
     <summary>Tenets</summary>
     <div class="article-body">
-      <p>○ <strong>Tenet 1</strong>: There are supernatural beings [La Salette (1846), Jesus (c. 30 CE), Fatima (1917), Medjugorje (1981–present), Garabandal (1961–1965), Cokeville (1986), etc.].</p>
+      <p>○ <strong>Tenet 1</strong>: There are supernatural beings [La Salette (1846), Jesus (c. 30 CE), Fatima (1917), Medjugorje (1981-present), Garabandal (1961-1965), Cokeville (1986), etc.].</p>
       <p>○ <strong>Tenet 2</strong>: A supernatural event can be proclaimed if there is no natural explanation and a future one is not forseeable.</p>
       <p>○ <strong>Tenet 3</strong>: The three pillars of determining their trustworthiness are: moral character, predictive accuracy and retrospective accuracy.</p>
       <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
-    </div>
-  </details>
-  <details class="article-box" id="div-lasallette">
-    <summary>La Salette — Apparition account overview<br><span class="meta">Melanie Calvat · September 19, 1846</span></summary>
-    <div class="article-body">
-      <p>On September 18, the eve of the apparition, Melanie was watching her master’s cows alone. Maximin approached and said his master had sent him to watch the cows with hers. At first Melanie wanted to be alone, but eventually let him stay. They ate, played, and built a little structure they called “Paradise.”</p>
-      <p>When Melanie woke, she saw a light brighter than the sun and then a beautiful Lady seated on the little mound. The Lady stood, crossed her arms, and said: “Come, my children, fear not, I am here to proclaim great news to you.”</p>
-      <p>She spoke of the neglect of Sunday, the misuse of God’s name, spoiled harvests, famine, and the suffering of the faithful. She told Melanie and Maximin to pass the message on to God’s people. The Lady’s last words were a direct command: “And so, my children, you will pass this on to all my people.”</p>
-    </div>
-  </details>
-  <details class="article-box" id="div-secret">
-    <summary>La Salette — Secret (archival text excerpt)<br><span class="meta">Mélanie Mathieu · Grenoble · July 6, 1851</span></summary>
-    <div class="article-body">
-      <p>“The time of God’s wrath has arrived! If, when you say to the people what I have said to you so far, and what I will still ask you to say, after that they do not convert, do penance, cease working on Sunday, and cease blaspheming the Holy Name of God, in a word, if the face of the earth does not change, God will be avenged against the people, ungrateful and slave of the demon.”</p>
-      <p>“The pope will be persecuted from all sides... The priests, the Sisters, and the true servants of my Son will be persecuted...”</p>
-      <p>“My child, you will not say what I have just said to you. You will not say it to anybody; you will say nothing more until I tell you to say it.”</p>
-    </div>
-  </details>
-  <details class="article-box" id="div-garabandal">
-    <summary>Garabandal — Messages<br><span class="meta">1961–1965</span></summary>
-    <div class="article-body">
-      <p>“Many sacrifices must be made. Much penance must be done. We must pay many visits to the Blessed Sacrament. Already the cup is filling, and if we do not change we shall be punished.”</p>
-      <p>“The world continues the same... the cup is filling up. How sad the Virgin was... the chastisement is coming.”</p>
-      <p>“Since my message of October 18, 1961 has not been complied with... this is the last one.”</p>
-    </div>
-  </details>
-  <details class="article-box" id="div-knock">
-    <summary>Knock — Witness testimony excerpt<br><span class="meta">August 21, 1879</span></summary>
-    <div class="article-body">
-      <p>“I then went with her, and by this time some ten or twelve people had been collected around the place... Then I beheld the three likenesses or figures: the Blessed Virgin, St. Joseph, and St. John.”</p>
-      <p>“The night was dark and raining, and yet these images, in the dark night, appeared with bright lights as plain as under the noonday sun.”</p>
-      <p>“The Blessed Virgin Mary appeared in the attitude of prayer, with her eyes turned up towards heaven...”</p>
     </div>
   </details>
   <p class="back"><a href="/" data-go="home">Main page</a></p>
@@ -175,6 +142,45 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
   <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
+<article class="page" id="library" hidden>
+  <section class="box"><h2>Library</h2><div class="box-body">
+    <p>Texts kept here for reference.</p>
+  </div></section>
+  <details class="article-box" id="lib-lasallette">
+    <summary>La Salette - Apparition account overview<br><span class="meta">Melanie Calvat · 19 September 1846</span></summary>
+    <div class="article-body">
+      <p>On September 18, the eve of the apparition, Melanie was watching her master’s cows alone. Maximin approached and said his master had sent him to watch the cows with hers. At first Melanie wanted to be alone, but eventually let him stay. They ate, played, and built a little structure they called “Paradise.”</p>
+      <p>When Melanie woke, she saw a light brighter than the sun and then a beautiful Lady seated on the little mound. The Lady stood, crossed her arms, and said: “Come, my children, fear not, I am here to proclaim great news to you.”</p>
+      <p>She spoke of the neglect of Sunday, the misuse of God’s name, spoiled harvests, famine, and the suffering of the faithful. She told Melanie and Maximin to pass the message on to God’s people. The Lady’s last words were a direct command: “And so, my children, you will pass this on to all my people.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="lib-secret">
+    <summary>La Salette - Secret (archival text excerpt)<br><span class="meta">Mélanie Mathieu · Grenoble · 6 July 1851</span></summary>
+    <div class="article-body">
+      <p>“The time of God’s wrath has arrived! If, when you say to the people what I have said to you so far, and what I will still ask you to say, after that they do not convert, do penance, cease working on Sunday, and cease blaspheming the Holy Name of God, in a word, if the face of the earth does not change, God will be avenged against the people, ungrateful and slave of the demon.”</p>
+      <p>“The pope will be persecuted from all sides... The priests, the Sisters, and the true servants of my Son will be persecuted...”</p>
+      <p>“My child, you will not say what I have just said to you. You will not say it to anybody; you will say nothing more until I tell you to say it.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="lib-garabandal">
+    <summary>Garabandal - Messages<br><span class="meta">1961-1965</span></summary>
+    <div class="article-body">
+      <p>“Many sacrifices must be made. Much penance must be done. We must pay many visits to the Blessed Sacrament. Already the cup is filling, and if we do not change we shall be punished.”</p>
+      <p>“The world continues the same... the cup is filling up. How sad the Virgin was... the chastisement is coming.”</p>
+      <p>“Since my message of October 18, 1961 has not been complied with... this is the last one.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="lib-knock">
+    <summary>Knock - Witness testimony excerpt<br><span class="meta">21 August 1879</span></summary>
+    <div class="article-body">
+      <p>“I then went with her, and by this time some ten or twelve people had been collected around the place... Then I beheld the three likenesses or figures: the Blessed Virgin, St. Joseph, and St. John.”</p>
+      <p>“The night was dark and raining, and yet these images, in the dark night, appeared with bright lights as plain as under the noonday sun.”</p>
+      <p>“The Blessed Virgin Mary appeared in the attitude of prayer, with her eyes turned up towards heaven...”</p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
+
 <article class="page" id="about" hidden>
   <section class="box"><h2>About</h2><div class="box-body">
     <p>This site was created for the author to pursue his interests and change the world for the better.</p>
@@ -196,8 +202,8 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
 <script>
 (function(){
 'use strict';
-var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Alphabet | Deseret One','divinology':'Divinology | Deseret One','creation-science':'Creation Science | Deseret One','conflict-law':'Conflict Law | Deseret One','about':'About | Deseret One','not-found':'Page Not Found | Deseret One'};
-var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/learn':'deseret-alphabet','/divinology':'divinology','/creation-science':'creation-science','/conflict-law':'conflict-law','/about':'about'};
+var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Alphabet | Deseret One','divinology':'Divinology | Deseret One','creation-science':'Creation Science | Deseret One','conflict-law':'Conflict Law | Deseret One','library':'Library | Deseret One','about':'About | Deseret One','not-found':'Page Not Found | Deseret One'};
+var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/learn':'deseret-alphabet','/divinology':'divinology','/creation-science':'creation-science','/conflict-law':'conflict-law','/library':'library','/about':'about'};
 function show(id,target){
   if(!document.getElementById(id))id='not-found';
   document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==id;});
