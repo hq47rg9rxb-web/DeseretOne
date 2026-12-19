@@ -614,11 +614,201 @@ window.addEventListener('popstate',routeFromLocation);
 window.addEventListener('load',function(){if(!location.hash)window.scrollTo(0,0);});
 document.querySelectorAll('.practice-toggle').forEach(function(btn){
   btn.addEventListener('click',function(){
+    var g=document.getElementById(btn.getAttribute('data-gloss'));
+    if(!g)return;
+    g.hidden=!g.hidden;
+    btn.textContent=g.hidden?'Show the English':'Hide the English';
+    btn.setAttribute('aria-pressed',String(!g.hidden));
+  });
+});
+var trDir=document.getElementById('translatorDirection');
+var trDialect=document.getElementById('translatorDialect');
+var trIn=document.getElementById('translatorInput');
+var trOut=document.getElementById('translatorOutput');
+var trInLabel=document.getElementById('translatorInputLabel');
+var trOutLabel=document.getElementById('translatorOutputLabel');
+var TR_OPTS={flapMode:'t',flappedTAsD:false,schwaAsFoot:true,clusterStrictness:'strong',reduceTlDlClusters:true,insertDlSeparator:false,ligatures:true,syllabicValues:true};
+function runTranslator(){
+  if(!trDir||!trIn||!trOut)return;
+  var text=trIn.value;
+  if(trDir.value==='de-en'){
+    trInLabel.textContent='Deseret';
+    trOutLabel.textContent='English';
+    trOut.value=(window.deseretReverseText&&text)?window.deseretReverseText(text,trDialect?trDialect.value:'general-us',TR_OPTS).text:'';
+  }else{
+    trInLabel.textContent='English';
+    trOutLabel.textContent='Deseret';
+    var result='';
+    if(text&&window.daSchwaTextVariants){
+      var variants=window.daSchwaTextVariants(text,trDialect?trDialect.value:'general-us',TR_OPTS);
+      result=(variants&&variants[0])||'';
+    }
+    if(text&&!result&&window.translateText)result=window.translateText(text,trDialect?trDialect.value:'general-us',TR_OPTS);
+    trOut.value=result;
+  }
+}
+if(trDir&&trIn){
+  trDir.addEventListener('change',runTranslator);
+  if(trDialect)trDialect.addEventListener('change',runTranslator);
+  trIn.addEventListener('input',runTranslator);
+}
+
+var modeBtn=document.getElementById('deseretMode');
+if(modeBtn&&typeof window.translateText==='function'){
+  var SKIP='script,style,textarea,input,select,option,svg,.gl,.practice-line,.practice-gloss,.letters-table,.translator,#deseretMode,#deseretModeSide,.banner';
+  var deseretCache={},deseretOn=false;
+  function toDeseret(text){
+    var dialect=trDialect?trDialect.value:'general-us';
+    if(typeof window.daSchwaTextVariants==='function'){
+      try{
+        var v=window.daSchwaTextVariants(text,dialect,TR_OPTS);
+        if(v&&v.length&&typeof v[0]==='string')return v[0];
+      }catch(e){}
+    }
+    return window.translateText(text,dialect,TR_OPTS);
+  }
+  function collectText(root){
+    var out=[],walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        if(!n.nodeValue||!/[A-Za-z]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+        if(n.parentElement&&n.parentElement.closest(SKIP))return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;while((n=walk.nextNode()))out.push(n);
+    return out;
+  }
+  function visibleRoots(){
+    var roots=[document.querySelector('.topbar')];
+    document.querySelectorAll('.page:not([hidden])').forEach(function(p){roots.push(p);});
+    return roots.filter(Boolean);
+  }
+  function applyDeseret(){
+    var nodes=[];
+    visibleRoots().forEach(function(root){
+      var key=root.id||root.className;
+      if(!deseretCache[key])deseretCache[key]=collectText(root).map(function(n){return{node:n,en:n.nodeValue,de:null};});
+      nodes=nodes.concat(deseretCache[key]);
+    });
+    nodes.forEach(function(r){
+      if(r.de===null){
+        try{r.de=toDeseret(r.en);}
+        catch(e){r.de=r.en;}
+      }
+      r.node.nodeValue=r.de;
+    });
+  }
+  function resetDeseret(){
+    Object.keys(deseretCache).forEach(function(k){
+      deseretCache[k].forEach(function(r){r.node.nodeValue=r.en;});
+    });
+  }
+  var sideBtn=document.getElementById('deseretModeSide');
+  function toggleDeseret(){
+    deseretOn=!deseretOn;
+    if(deseretOn)applyDeseret();
+    else resetDeseret();
+    document.body.classList.toggle('de-mode',deseretOn);
+    [modeBtn,sideBtn].forEach(function(b){
+      if(!b)return;
+      b.setAttribute('aria-pressed',String(deseretOn));
+      var label=b.querySelector('.cta-label');
+      if(label)label.textContent=deseretOn?'Read in English':'Read in Deseret';
+    });
+  }
+  window.__applyDeseret=applyDeseret;
+  modeBtn.addEventListener('click',function(){toggleDeseret();window.__deseretOn=deseretOn;});
+  if(sideBtn)sideBtn.addEventListener('click',function(){toggleDeseret();window.__deseretOn=deseretOn;});
+}
+var funBtn=document.getElementById('funButtons');
+if(funBtn)funBtn.addEventListener('click',function(){
+  var on=document.body.classList.toggle('fun-on');
+  funBtn.setAttribute('aria-pressed',String(on));
+});
+(function(){
+  var b=document.querySelector('.banner');if(!b)return;
+  function sky(){
+    var h=new Date().getHours(),c='sky-day';
+    if(h>=5&&h<8)c='sky-dawn';else if(h>=17&&h<20)c='sky-dusk';else if(h>=20||h<5)c='sky-night';
+    b.classList.remove('sky-dawn','sky-day','sky-dusk','sky-night');b.classList.add(c);
+  }
+  sky();setInterval(sky,60000);
+})();
+routeFromLocation();
+})();
+</script>
+<script>
+(function(){
+var player=null,ready=false,playing=false,started=false,track=0;
+var TRACKS=['9zTWcyyHwBU','OUh6l_bUDwk','V7oa-DRX730','Zden7p-whKU'];
+var btn=document.getElementById('cdPlayer');
+var wantPlay=false;
+function makePlayer(){
+  if(player||typeof YT==='undefined'||!YT.Player)return;
+  player=new YT.Player('ytHidden',{height:'1',width:'1',videoId:TRACKS[0],
+    playerVars:{playsinline:1,origin:location.origin},
+    events:{onReady:function(){ready=true;try{player.cueVideoById(TRACKS[0]);}catch(e){}if(wantPlay){wantPlay=false;started=true;player.playVideo();}},
+      onStateChange:function(e){
+        if(e.data===YT.PlayerState.PLAYING){playing=true;btn.classList.add('spinning');btn.classList.remove('paused');}
+        else if(e.data===YT.PlayerState.PAUSED){playing=false;if(btn.classList.contains('spinning'))btn.classList.add('paused');}
+        else if(e.data===YT.PlayerState.ENDED){track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);return;}
+        else return;
+        btn.setAttribute('aria-pressed',String(playing));
+        btn.setAttribute('aria-label',playing?'Pause music':'Play music');
+      },
+      onError:function(){track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}}});
+}
+window.onYouTubeIframeAPIReady=makePlayer;
+if(typeof YT!=='undefined'&&YT.Player)makePlayer();
+else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
+window.__cdOff=function(){if(ready&&playing)player.pauseVideo();playing=false;btn.classList.add('paused');};
+btn.addEventListener('click',function(){
+  if(window.__maryOff)window.__maryOff();
+  if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
+  if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
+  if(playing){player.pauseVideo();}
+  else if(!started){started=true;player.playVideo();}
+  else{track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}
+});
+})();
+</script>
+<script>
+(function(){
+var MSGS=[
+'Pray, pray a lot and make sacrifices for sinners. Many souls go to hell because they have nobody to sacrifice and pray for them. - Garabandal, 19 June 1962',
+'We must make many sacrifices, perform much penance, and visit the Blessed Sacrament frequently. - Garabandal, 18 October 1961',
+'If you do not do so, a punishment will come. - Garabandal, 18 October 1961',
+'Come near, my children, do not be afraid. I am here to tell you great news. - La Salette, 19 September 1846',
+'If my people will not submit, I shall be forced to let go the arm of my Son. - La Salette, 19 September 1846',
+'Do you say your prayers well, my children? - La Salette, 19 September 1846'
+];
+var i=-1,btn=document.getElementById('maryBtn'),box=document.getElementById('maryScroll'),on=false;
+if(!btn)return;
+function maryOff(){
+  on=false;document.body.classList.remove('mary-on');
+  box.classList.remove('open');btn.classList.remove('twinkling');
+  document.getElementById('maryYt').innerHTML='';
+}
+window.__maryOff=maryOff;
+btn.addEventListener('click',function(){
+  var wasOn=on;on=true;if(window.__cdOff)window.__cdOff();document.body.classList.add('mary-on');
+  i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');
+  if(!wasOn)document.getElementById('maryYt').innerHTML='<iframe src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0" allow="autoplay; encrypted-media"></iframe>';
+});
+})();
+</script>
+<script>
+(function(){
+var btn=document.getElementById('rosaryBtn');if(!btn)return;
+var beads=btn.querySelectorAll('.bead'),label=document.getElementById('rosaryCount'),n=0;
+btn.addEventListener('click',function(){
   n=n>=17?0:n+1;
   var done=Math.max(0,Math.min(10,n-6));
   beads.forEach(function(b,i){b.classList.toggle('done',i<done);});
   var say=n===0?'Creed':n===1?'Our Father':n<=4?'Hail Mary '+(n-1)+' / 3':n===5?'Glory Be':n===6?'Our Father':n<=16?'Hail Mary '+(n-6)+' / 10':'Glory Be';
   label.innerHTML='Say:<br>'+say;
+});
+  label.innerHTML=n===0?'Say:<br>Our Father':(n<10?'Say:<br>Hail Mary<br>'+n+' / 10':'Say:<br>Glory Be');
 });
 })();
 </script>
