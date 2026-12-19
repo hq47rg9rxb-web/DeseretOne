@@ -808,8 +808,6 @@ btn.addEventListener('click',function(){
   var say=n===0?'Creed':n===1?'Our Father':n<=4?'Hail Mary '+(n-1)+' / 3':n===5?'Glory Be':n===6?'Our Father':n<=16?'Hail Mary '+(n-6)+' / 10':'Glory Be';
   label.innerHTML='Say:<br>'+say;
 });
-  label.innerHTML=n===0?'Say:<br>Our Father':(n<10?'Say:<br>Hail Mary<br>'+n+' / 10':'Say:<br>Glory Be');
-});
 })();
 </script>
 </body>
