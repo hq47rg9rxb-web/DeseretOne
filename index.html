@@ -88,7 +88,7 @@ body.fun-on .side-mary{display:block}
 .mary-scroll{display:none;position:fixed;left:calc(50% - 44.5rem);top:23rem;width:9rem;z-index:6;background:linear-gradient(#f7ecd2,#efe0bd);border:1px solid #c9b083;border-radius:.4rem;padding:.8rem .7rem;font-family:'Times New Roman',Times,serif;font-style:italic;font-size:.92rem;line-height:1.35;color:#4a3a1e;box-shadow:0 .3rem .8rem rgba(0,0,0,.18)}
 body.fun-on .mary-scroll.open{display:block;transform-origin:top center;animation:unroll .7s ease-out}
 @keyframes unroll{from{transform:scaleY(.08);opacity:0}60%{opacity:1}to{transform:scaleY(1);opacity:1}}
-.side-mary .star{position:absolute;width:.55rem;height:.55rem;background:radial-gradient(circle,#fff8d6 0,#ffd75e 45%,transparent 72%);border-radius:50%;opacity:0;pointer-events:none}
+.side-mary .star{z-index:2;position:absolute;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;background:radial-gradient(circle,#ffffff 0,#ffe98a 35%,#ffb52e 55%,transparent 72%);border-radius:50%;opacity:0;pointer-events:none}
 .side-mary.twinkling .star{animation:twinkle 1.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.35)}}
 @media(max-width:86rem){.mary-scroll{display:none!important}}
