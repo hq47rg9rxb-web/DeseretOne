@@ -72,7 +72,7 @@ body.fun-on .side-cd{display:block}
 .side-tv{display:none;position:fixed;right:calc(50% - 44.5rem);top:16.5rem;width:8.5rem;z-index:5;cursor:pointer;background:none;border:0;padding:0}
 .side-tv img{width:100%;display:block;position:relative;z-index:2;pointer-events:none}
 .side-tv .tv-screen{position:absolute;left:9%;top:12%;width:62%;height:76%;z-index:1;background:#111;overflow:hidden;border-radius:18%}
-.side-tv iframe{position:absolute;left:50%;top:50%;width:135%;height:135%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.side-tv iframe{position:absolute;left:50%;top:50%;width:155%;height:155%;transform:translate(-50%,-50%);border:0;pointer-events:none}
 body.fun-on .side-tv{display:block}
 @media(max-width:86rem){.side-tv{display:none!important}}
 @media(max-width:62rem){.banner{display:none}}
@@ -576,7 +576,7 @@ document.querySelectorAll('.practice-toggle').forEach(function(btn){
 if(tvBtn)tvBtn.addEventListener('click',function(){
   var scr=document.getElementById('tvScreen');
   tvOn=!tvOn;
-  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
+  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
 });
 btn.addEventListener('click',function(){
     var g=document.getElementById(btn.getAttribute('data-gloss'));
@@ -718,7 +718,7 @@ var tvBtn=document.getElementById('tvPlayer'),tvOn=false;
 if(tvBtn)tvBtn.addEventListener('click',function(){
   var scr=document.getElementById('tvScreen');
   tvOn=!tvOn;
-  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
+  scr.innerHTML=tvOn?'<iframe src="https://www.youtube.com/embed/d9uHhLe6WE0?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':'';
 });
 btn.addEventListener('click',function(){
   if(!ready){wantPlay=true;return;}
