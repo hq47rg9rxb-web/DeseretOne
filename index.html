@@ -726,7 +726,8 @@ window.onYouTubeIframeAPIReady=makePlayer;
 if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 btn.addEventListener('click',function(){
-  if(!ready){wantPlay=!wantPlay;return;}
+  if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
+  if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
   if(playing){player.pauseVideo();}
   else if(!started){started=true;player.playVideo();}
   else{track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}
