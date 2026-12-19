@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://deseret.one/</loc></url>
-  <url><loc>https://deseret.one/deseret-alphabet</loc></url>
-  <url><loc>https://deseret.one/divinology</loc></url>
+  <url><loc>https://deseret.one/deseret-spelling-system</loc></url>
+  <url><loc>https://deseret.one/divine-science</loc></url>
   <url><loc>https://deseret.one/creation-science</loc></url>
   <url><loc>https://deseret.one/conflict-law</loc></url>
   <url><loc>https://deseret.one/library</loc></url>
+  <url><loc>https://deseret.one/history</loc></url>
   <url><loc>https://deseret.one/about</loc></url>
 </urlset>
