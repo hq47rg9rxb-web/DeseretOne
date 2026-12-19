@@ -692,17 +692,20 @@ function makePlayer(){
     playerVars:{playsinline:1,origin:location.origin},
     events:{onReady:function(){ready=true;if(wantPlay){wantPlay=false;started=true;player.playVideo();}},
       onStateChange:function(e){
-        playing=(e.data===YT.PlayerState.PLAYING);
-        if(playing){btn.classList.add('spinning');btn.classList.remove('paused');}else if(btn.classList.contains('spinning')){btn.classList.add('paused');}
+        if(e.data===YT.PlayerState.PLAYING){playing=true;btn.classList.add('spinning');btn.classList.remove('paused');}
+        else if(e.data===YT.PlayerState.PAUSED){playing=false;if(btn.classList.contains('spinning'))btn.classList.add('paused');}
+        else if(e.data===YT.PlayerState.ENDED){track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);return;}
+        else return;
         btn.setAttribute('aria-pressed',String(playing));
         btn.setAttribute('aria-label',playing?'Pause music':'Play music');
-      }}});
+      },
+      onError:function(){track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}}});
 }
 window.onYouTubeIframeAPIReady=makePlayer;
 if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 btn.addEventListener('click',function(){
-  if(!ready){wantPlay=true;return;}
+  if(!ready){wantPlay=!wantPlay;return;}
   if(playing){player.pauseVideo();}
   else if(!started){started=true;player.playVideo();}
   else{track=(track+1)%TRACKS.length;player.loadVideoById(TRACKS[track]);}
