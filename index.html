@@ -530,6 +530,7 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
 <script>
 (function(){
 'use strict';
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Spelling System | Deseret One','divine-science':'Divine Science | Deseret One','creation-science':'Creation Science | Deseret One','conflict-law':'Conflict Law | Deseret One','library':'Library | Deseret One','history':'History | Deseret One','about':'About | Deseret One','not-found':'Page Not Found | Deseret One'};
 var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/deseret-system-project':'deseret-alphabet','/deseret-spelling-system':'deseret-alphabet','/learn':'deseret-alphabet','/divine-science':'divine-science','/divinology':'divine-science','/creation-science':'creation-science','/conflict-law':'conflict-law','/library':'library','/history':'history','/about':'about'};
 function show(id,target){
@@ -551,6 +552,7 @@ document.addEventListener('click',function(e){
   show(id,target);
 });
 window.addEventListener('popstate',routeFromLocation);
+window.addEventListener('load',function(){if(!location.hash)window.scrollTo(0,0);});
 document.querySelectorAll('.practice-toggle').forEach(function(btn){
   btn.addEventListener('click',function(){
     var g=document.getElementById(btn.getAttribute('data-gloss'));
