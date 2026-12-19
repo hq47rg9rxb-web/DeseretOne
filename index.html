@@ -1,609 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ========== META & TITLE ========== -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deseret One</title>
-  <link rel="icon" type="image/png" sizes="32x32 180x180" href="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009">
-  <link rel="shortcut icon" type="image/png" href="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009">
-  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009">
-  <meta name="theme-color" content="#01C5FB">
-  <meta name="description" content="Deseret One is a guide to learning, reading, writing, and translating the Deseret Alphabet, with lessons, historical texts, and a growing digital library.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://deseret.one/">
-
-  <!-- ========== GOOGLE FONTS ========== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Sans+Deseret&display=swap" rel="stylesheet">
-
-  <!-- ========== STYLES ========== -->
-  <style>
-    /* ===== ROOT VARIABLES ===== */
-    /* --brand is the logo's exact cyan, kept for decorative accents only:
-       white text on it measures 2.0:1, far under the 4.5:1 minimum. --blue
-       is the same hue darkened until it can carry white text (5.1:1). */
-    :root{--brand:#01C5FB;--brand-deep:#01B4E8;--brand-ink:#00303D;--blue:#017898;--blue-deep:#00607A;--ink:#000;--line:#c9d1dd;--bg:#fff;--sans:'Open Sans','Noto Sans Deseret','Calibri',Arial,'Segoe UI',sans-serif;--serif:Georgia,'Times New Roman',serif;--fs:1rem;--fs-body:1rem}
-
-    /* ===== RESET & BASE ===== */
-    *{box-sizing:border-box}
-    html,body{margin:0}
-    body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:var(--fs-body);line-height:1.7;-webkit-font-smoothing:antialiased}
-    .de{font-family:var(--sans)}
-    a{color:var(--ink)}
-
-    /* ===== HEADER ===== */
-    .gh{position:relative;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;row-gap:0}
-    .gh-mark{order:1}
-    .gh-spacer{order:2}
-    .gh-search{order:3}
-    .gh-cta{order:4}
-    .gh-nav{order:5;flex:1 1 100%;border-top:1px solid var(--line);padding:0 16px;min-height:48px;gap:0}
-    .gh-mark{flex:none;display:flex;align-items:center;padding:9px 24px;text-decoration:none;color:var(--ink)}
-    .gh-logo{display:block;height:2.6rem;width:auto;max-width:100%}
-    .gh-burger{display:none;flex:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-left:.35rem;background:none;border:none;border-radius:4px;cursor:pointer;color:var(--ink)}
-    .gh-burger:hover{background:#f0fbff}
-    .gh-burger[aria-expanded="true"]{background:#e6f8ff}
-
-    /* ===== NAVIGATION ===== */
-    .gh-nav{display:flex;align-items:center;gap:0;margin-left:0}
-    .gh-nav a{font-family:var(--sans);font-size:var(--fs);font-weight:600;color:var(--ink);text-decoration:none;display:flex;align-items:center;height:48px;padding:0 16px;border-bottom:3px solid transparent}
-    .gh-nav a:hover{background:none;text-decoration:none;border-bottom-color:var(--line)}
-    .gh-nav a[aria-current="true"]{border-bottom-color:var(--brand);background:none}
-    .gh-nav-group{position:relative}
-    .gh-nav-group>button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.55rem;height:48px;padding:0 16px;border-bottom:3px solid transparent}
-    .gh-nav-group>button:hover{border-bottom-color:var(--line)}
-    .gh-nav-group>button[aria-current="true"]{border-bottom-color:var(--brand)}
-    .gh-nav-chevron{width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-.12rem);transition:transform .15s ease}
-    .gh-nav-group.open .gh-nav-chevron{transform:rotate(225deg) translate(-.05rem,-.05rem)}
-    .gh-subnav{position:absolute;top:100%;left:0;z-index:45;display:none;min-width:12rem;margin:0;padding:.3rem 0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 10px 28px rgba(0,0,0,.08)}
-    .gh-nav-group.open .gh-subnav{display:block}
-    .gh-subnav a{height:auto;min-height:44px;padding:.65rem 1rem;border:0}
-    .gh-subnav a[aria-current="true"]{background:#f0fbff}
-    .gh-spacer{flex:1 1 auto;min-width:16px}
-
-    /* ===== SEARCH ===== */
-    .gh-search{position:relative;flex:0 1 272px;display:flex;align-items:center}
-    .gh-search input{font:inherit;font-family:var(--sans);font-size:var(--fs);width:100%;height:40px;padding:0 40px 0 12px;border:1px solid #b9c2cf;border-radius:8px;background:#fff;color:var(--ink)}
-    .gh-search input:focus{outline:2px solid var(--blue);outline-offset:-1px}
-    .gh-search button{position:absolute;right:4px;display:grid;place-items:center;width:32px;height:32px;background:none;border:none;cursor:pointer;color:var(--ink)}
-    .gh-results{position:absolute;top:calc(100% + .3rem);left:0;right:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);list-style:none;margin:0;padding:.35rem 0;max-height:20rem;overflow:auto}
-    .gh-results[hidden]{display:none}
-    .gh-results a{display:block;padding:.4rem .55rem;text-decoration:none;color:var(--ink);font-size:var(--fs)}
-    .gh-results a:hover,.gh-results a:focus{background:#f0fbff;outline:none}
-    .gh-results .r-num{font-weight:700;margin-right:.45rem}
-    .gh-results .r-none{padding:.5rem .55rem;font-size:var(--fs);font-style:italic}
-
-    /* ===== CTA BUTTON ===== */
-    .gh-cta{display:flex;align-items:center;margin-left:16px;margin-right:24px}
-    .gh-cta button{font:inherit;font-weight:400;cursor:pointer;display:flex;align-items:center;gap:.45rem;white-space:nowrap;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;padding:.55rem .85rem}
-    .gh-cta button:hover{background:#f0fbff}
-    .gh-cta button[aria-pressed="true"]{background:var(--ink);color:#fff}
-    .gh-cta button[aria-pressed="true"]:hover{background:#333}
-    .gh-cta button[disabled]{background:#fff;color:#767676;border-color:#b9c2cf;cursor:not-allowed}
-    .gh svg{display:block}
-
-    /* ===== HOME AND CASE QUOTES ===== */
-    .home-motto{margin:3rem 0;text-align:center;font-family:var(--serif);font-size:1.4rem;line-height:1.5}
-    .case-intro{text-align:center;margin:2.2rem 0 0}
-    .case-intro h2{font-size:1.35rem;margin-bottom:0}
-    .case-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;align-items:start;margin:1.2rem 0 2rem}
-    .case-quote-card{text-align:center}
-    .case-quote-card blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--brand);font-family:var(--serif);font-size:1rem;line-height:1.7;text-align:left}
-    .case-quote-card .quote-attribution{font-family:var(--sans);font-size:.95rem;text-align:left;margin:.75rem 0 1rem 1rem}
-    .case-quote-card>a{display:block}
-    .case-quote-card img{display:block;width:auto;max-width:260px;height:auto;max-height:260px;object-fit:contain;margin:0 auto}
-    @media(max-width:40rem){
-      .case-quotes{grid-template-columns:1fr;gap:2.5rem}
-      .case-quote-card img{max-width:200px;max-height:200px}
-    }
-
-    /* ===== MAIN CONTENT ===== */
-    main{max-width:46rem;margin:0 auto;padding:2.2rem 2rem 5rem}
-    .page[hidden]{display:none}
-
-    /* ===== HEADINGS ===== */
-    h1{font-family:var(--sans);font-weight:700;font-size:1.15rem;line-height:1.3;margin:0 0 1.3rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline}
-    h1 .de{font-family:var(--sans);font-size:1.05rem;font-weight:400}
-    h2{font-size:var(--fs-body);line-height:1.4;margin:2rem 0 .9rem;font-family:var(--sans);font-weight:700}
-    .library-work h2{margin-top:0}
-    h3{font-size:var(--fs-body);line-height:1.45;margin:2.25rem 0 .7rem;font-family:var(--sans);font-weight:700}
-    p{margin:0 0 1.05rem;font-size:var(--fs-body)}
-    .lede{font-size:var(--fs-body);line-height:1.65;margin-bottom:1.6rem}
-
-    /* ===== TABLES ===== */
-    .tw{overflow-x:auto;margin:1.1rem 0 2rem}
-    table.lt{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--ink);border-radius:8px}
-    .page#learn .tw table.lt,.page#learn .tw table.lt th,.page#learn .tw table.lt td{font-weight:400}
-    table.lt th,table.lt td{border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.28rem .45rem;text-align:left}
-    table.lt tr:last-child td{border-bottom:0}
-    table.lt td:last-child,table.lt th:last-child{border-right:0}
-    table.lt th{font-size:var(--fs-body);font-weight:400;white-space:nowrap}
-    table.lt td.gl{font-size:1.15rem;line-height:1.25;text-align:center;width:1%;white-space:nowrap}
-    table.lt td.ipa{font-size:var(--fs-body);white-space:nowrap}
-    table.lt td.ex{font-size:var(--fs-body);white-space:nowrap}
-    .sound-match{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
-
-    /* ===== LESSONS ===== */
-    .lesson{margin:0 0 2.5rem}
-    .lesson h3{display:flex;align-items:center;gap:.6rem;margin-top:0}
-    .lesson h3 .n{flex:none;font-size:var(--fs-body);font-weight:700;font-variant-numeric:tabular-nums}
-    .lesson h3 .n::after{content:'.'}
-    p.new{font-size:var(--fs-body);font-style:italic;color:var(--ink);margin:0 0 .9rem;}
-    p.new .de{font-size:1.05rem;font-style:normal;color:var(--ink);margin-left:.35rem}
-    ol.lines{list-style:none;margin:0;padding:0}
-    ol.lines li{padding:.7rem 0;border-bottom:1px solid var(--line)}
-    .line{font-size:1.1rem;margin:0;line-height:1.55}
-    .gloss{color:var(--ink);font-size:var(--fs-body);font-style:italic;line-height:1.6;margin:.15rem 0 0}
-    body.hide-gloss .gloss{visibility:hidden}
-    body.hide-gloss ol.lines li:hover .gloss,body.hide-gloss .passage:hover .gloss{visibility:visible}
-    .toggle{font:inherit;font-size:var(--fs);font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;color:var(--ink)}
-
-    /* ===== BLOCKQUOTES ===== */
-    blockquote.source{margin:0;padding-left:1.1rem;border-left:3px solid var(--line);font-family:var(--serif)}
-    blockquote.source p:last-of-type{margin-bottom:.9rem}
-    blockquote.source cite{display:block;font-style:italic;font-size:var(--fs-body);color:var(--ink)}
-
-    /* ===== PASSAGES ===== */
-    .passage{margin:0 0 .55rem;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-    .passage summary{cursor:pointer;list-style:none;padding:.7rem .9rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem}
-    .passage summary::-webkit-details-marker{display:none}
-    .passage summary:hover{background:#f0fbff}
-    .passage .ptitle{font-family:var(--sans);font-size:var(--fs-body);font-weight:700}
-    .divinology-articles .ptitle{font-weight:400}
-    .divinology-references .ptitle{font-weight:400}
-    .passage .meta{font-size:var(--fs-body);font-style:italic;color:var(--ink)}
-    .passage[open] summary{border-bottom:1px solid var(--line)}
-    .passage .line{margin:0 0 1.1rem}
-    .passage>p{padding:0 .9rem}
-    .passage>p:first-of-type{padding-top:.9rem}
-    .passage>p:last-of-type{padding-bottom:.9rem;margin-bottom:0}
-    .passage .gloss{display:block}
-    .divinology-copy{padding:.9rem;font-family:var(--serif);font-size:1rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-    .home-hero-image{width:min(100%,38rem);aspect-ratio:3/1.6;margin:1rem auto 1.5rem;overflow:hidden;border-radius:999px;line-height:0;box-shadow:0 12px 28px rgba(0,0,0,.12)}
-    .home-hero-image img{display:block;width:100%;height:100%;object-fit:cover}
-    .creation-science-image{display:none}
-    .divinology-layout{min-width:0}
-    .divinology-columns{min-width:0}
-    .divinology-aside{display:none}
-    .divinology-aside img{display:block;width:100%;height:auto}
-    @media(min-width:68rem){
-      .divinology-layout{width:min(calc(100vw - 4rem),76rem);position:relative;left:50%;transform:translateX(-50%)}
-      .divinology-content{min-width:0}
-      .divinology-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
-      .divinology-columns h2{margin-top:1rem}
-      .divinology-aside{display:block;position:absolute;top:0;right:0;width:10rem;margin:0;pointer-events:none}
-    }
-
-    /* ===== TRANSLATOR ===== */
-    .tr{display:grid;gap:.4rem;margin-bottom:1rem}
-    .tr label{font-size:var(--fs-body);font-weight:700;color:var(--ink)}
-    textarea{font:inherit;font-size:var(--fs-body);line-height:1.6;width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;resize:vertical}
-    textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
-    textarea.de{font-size:1.05rem}
-    #out{font-family:var(--sans);font-size:1.05rem;line-height:1.6}
-    #out.en{font-size:var(--fs)}
-    .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-    button.act{font:inherit;font-size:var(--fs);font-weight:700;cursor:pointer;color:var(--brand-ink);background:var(--brand);border:none;border-radius:8px;padding:.55rem 1.1rem}
-    button.act:hover{background:var(--brand-deep)}
-    button.act.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-    button.act.ghost:hover{background:#f0fbff}
-    .note{font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
-    .note.ok{font-weight:700}
-    .opts{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:0 0 1rem;font-size:var(--fs-body)}
-    .opts label{display:flex;align-items:center;gap:.35rem}
-    .opts select{font:inherit;font-size:var(--fs-body);padding:.25rem .4rem;border:1px solid var(--line);border-radius:8px;background:#fff}
-
-    /* ===== ACCESSIBILITY ===== */
-    :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-    h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
-    .skip{position:absolute;left:-9999px;top:0;z-index:60;background:#fff;color:var(--ink);padding:.6rem .9rem;border:1px solid var(--ink);border-radius:8px}
-    .skip:focus{left:.5rem;top:.5rem}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-    /* ===== LIBRARY ===== */
-    .library-tools{margin:1.25rem 0 2rem}
-    .library-search{width:100%;max-width:48rem}
-    .library-search input{font:inherit;font-size:var(--fs-body);width:100%;height:44px;padding:0 .85rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-    .library-search input:focus{outline:2px solid var(--blue);outline-offset:-1px}
-    .library-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-    .library-work{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-    .library-work[hidden]{display:none}
-    .library-work h2{margin:0 0 .2rem;font-size:1.05rem}
-    .library-work .work-meta{margin:0;font-size:.86rem;font-style:italic}
-    .library-work .work-desc{margin:.25rem 0 0;font-size:.9rem}
-    .library-work .act{white-space:nowrap;font:inherit;font-size:var(--fs);font-weight:400;height:40px;padding:0 16px;color:var(--ink);background:#fff;border:1px solid #b9c2cf;border-radius:8px;cursor:pointer}
-    .library-work .act:hover{background:#f0fbff}
-    .library-empty{padding:1rem 0;font-style:italic}
-    @media(max-width:40rem){.library-work{grid-template-columns:1fr}.library-work .act{justify-self:start}}
-
-    /* ===== LIBRARY READER ===== */
-    .reader h2{margin-top:.5rem;font-size:1.15rem}
-    .reader .work-meta{margin:0 0 1.1rem;font-style:italic}
-    .reader-modes{margin-bottom:1.2rem}
-    button.act.ghost[aria-pressed="true"]{background:var(--ink);color:#fff}
-    .reader-body .diff{background:#fff3c4;text-decoration:underline dotted;text-underline-offset:3px;border-radius:2px}
-    .reader-body p{margin:0 0 1.1rem;line-height:1.7}
-    .reader-body p.de{font-size:1.15rem;line-height:1.75}
-    .reader-body p.en{font-size:var(--fs-body);font-family:var(--serif);font-size:1.05rem}
-
-    /* ===== LIBRARY BROWSING ===== */
-    .library-filters{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin:0 0 .6rem}
-    .library-cats{display:flex;flex-wrap:wrap;gap:.5rem}
-    .chip{font:inherit;font-size:var(--fs);font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;color:var(--ink)}
-    .chip:hover{background:#f0fbff}
-    .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .library-sort{display:flex;align-items:center;gap:.4rem;margin-left:auto;font-size:var(--fs-body)}
-    .library-sort select{font:inherit;font-size:var(--fs-body);padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:#fff}
-    .library-count{margin:.2rem 0 1rem;font-size:.86rem;font-style:italic}
-    .library-work .work-facts{margin:.25rem 0 0;font-size:.86rem}
-    .record{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1.2rem;margin:0 0 1.3rem;padding:.8rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--fs-body)}
-    .record dt{font-weight:700}
-    .record dd{margin:0}
-    .reader-actions{margin-top:1.4rem}
-    .reader-related{margin:1.6rem 0 0}
-    .reader-related a{margin-right:.2rem}
-    @media(max-width:34rem){.chip{min-height:2.5rem}.library-sort{margin-left:0}}
-
-    /* ===== WHY DESERET ===== */
-    .case-list,.case-list ul{margin:0 0 1.05rem;padding-left:1.4rem}
-    .case-list li{margin-bottom:.6rem}
-    .case-list ul{margin-top:.6rem}
-
-    /* ===== RESPONSIVE ===== */
-    @media(max-width:60rem){main{padding:1.5rem 1.1rem 4rem}}
-
-    @media(max-width:62rem){
-      :root{--hdr:3.4rem}
-      .gh{position:sticky;top:0;height:var(--hdr);flex-wrap:wrap;align-items:center}
-      .gh-mark{order:0;padding:8px 8px}
-      .gh-nav{order:0;flex:none;border-top:none;padding:0;min-height:0}
-      .gh-burger{display:flex}
-      .gh-logo{height:1.7rem}
-      .gh-spacer{display:none}
-      .gh-nav{position:absolute;top:var(--hdr);left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;margin:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 8px 18px rgba(0,0,0,.08)}
-      .gh-nav.open{display:flex}
-      .gh-nav a{height:auto;padding:16px;border-bottom:1px solid var(--line);border-left:3px solid transparent;min-height:48px;display:flex;align-items:center}
-      .gh-nav a[aria-current="true"]{border-bottom-color:var(--line);border-left-color:var(--brand);background:none;font-weight:700}
-      .gh-nav-group{width:100%;border-bottom:1px solid var(--line)}
-      .gh-nav-group>button{width:100%;height:auto;min-height:48px;padding:16px;border:0;text-align:left}
-      .gh-nav-group>button:hover{border-color:transparent;background:#f0fbff}
-      .gh-nav-group>button[aria-current="true"]{border:0;font-weight:700}
-      .gh-nav-chevron{margin-left:auto}
-      .gh-subnav{position:static;min-width:0;padding:0 0 .4rem;border:0;border-radius:0;box-shadow:none}
-      .gh-subnav a{min-height:44px;padding:12px 16px 12px 32px;border:0;border-left:3px solid transparent}
-      .gh-subnav a[aria-current="true"]{border-left-color:var(--brand);background:none;font-weight:700}
-      .gh > .gh-search{display:none}
-      .gh-nav .gh-search{display:flex;order:-1;flex:1 1 auto;padding:.7rem 1.1rem;border-bottom:1px solid var(--line)}
-      .gh-nav .gh-search input{padding:.7rem 2.3rem .7rem .8rem;font-size:16px}
-      .gh-nav .gh-results{left:1.1rem;right:1.1rem}
-      .gh-nav .gh-search button{right:1.25rem;width:2.2rem;height:2.2rem}
-      .gh-cta{order:0;margin-left:auto;margin-right:.6rem}
-      .gh-cta button{padding:.6rem .8rem;min-height:2.6rem}
-    }
-
-    @media(max-width:34rem){
-      .gh-cta .cta-label{display:none}
-      .gh-cta button{padding:.6rem .75rem}
-      .gh-logo{height:1.45rem}
-      table.lt td.gl{font-size:1rem}
-      textarea,.opts select{font-size:16px}
-      .toggle,button.act{min-height:2.75rem;padding-left:1rem;padding-right:1rem}
-      .opts{gap:.6rem}
-      .opts label{flex:1 1 100%}
-      .opts select{flex:1 1 auto;min-height:2.5rem}
-      .passage summary{padding:.9rem}
-      ol.lines li{padding:.85rem 0}
-      .tw{-webkit-overflow-scrolling:touch}
-      .line{font-size:1.15rem}
-    }
-
-    @media(min-width:76rem){main{padding:2.6rem 2rem 6rem}}
-
-    @media(prefers-reduced-motion:no-preference){.page:not([hidden]){animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deseret One</title>
+<link rel="icon" type="image/png" href="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+Deseret&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#01C5FB;--brand-deep:#01B4E8;--brand-ink:#00303D;--blue:#017898;--ink:#000;--line:#c9d1dd;--bg:#fff;--sans:'Open Sans','Noto Sans Deseret','Calibri',Arial,'Segoe UI',sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.7}
+a{color:var(--ink)}
+.wrap{max-width:72rem;margin:0 auto;padding:1rem 1rem 3rem}
+.logo{display:block;height:2.6rem;width:auto;max-width:100%;margin:1rem auto}
+.page[hidden]{display:none}
+h2{text-align:center;font-size:1.15rem;margin:0;padding:.6rem;background:#f0fbff;border-bottom:1px solid var(--line);font-family:var(--sans)}
+.box{background:#fff;border:2px solid #b9c2cf;margin:0 0 1.2rem}
+.box-body{padding:1rem;font-family:var(--serif)}
+.cell-grid{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #b9c2cf;background:#fff;margin:0 0 1.2rem}
+.cell-grid a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:7rem;padding:1rem;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:1.25rem;font-family:var(--sans)}
+.cell-grid a:hover{background:#e6f8ff;text-decoration:underline}
+.article-list{list-style:none;margin:0;padding:0;text-align:center;font-family:var(--sans)}
+.article-list li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.article-list li:last-child{border-bottom:0}
+.meta{display:block;font-size:.9rem}
+details.article-box{background:#fff;border:2px solid #b9c2cf;margin:0 0 1.2rem}
+details.article-box>summary{cursor:pointer;text-align:center;padding:.8rem 1rem;background:#f0fbff;border-bottom:1px solid var(--line);font-size:1.1rem;font-family:var(--sans);font-weight:600}
+details.article-box .article-body{padding:1rem;font-family:var(--serif)}
+.back{text-align:center;font-family:var(--sans)}
+table{border-collapse:collapse;width:100%;background:#fff;font-family:var(--sans)}
+th,td{border:1px solid var(--line);padding:.5rem;text-align:left;background:#fff}
+th{background:#f0fbff}
+td.gl{font-size:1.5rem;text-align:center}
+.practice-line{font-size:1.5rem;text-align:center;font-family:var(--sans)}
+.practice-gloss{text-align:center}
+button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);border:2px solid var(--brand-deep);padding:.5rem 1rem;cursor:pointer}
+@media(max-width:38rem){.cell-grid{grid-template-columns:repeat(2,1fr)}.cell-grid a{min-height:5rem;font-size:1rem}.logo{height:1.7rem}}
+</style>
 </head>
 <body>
+<main class="wrap" id="main">
+<a href="/" data-go="home"><img class="logo" src="https://i.ibb.co/4ZC2VK4N/2025-07-26-1000.png?v=20261009" alt="Deseret One"></a>
 
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="gh">
-    <button id="navBtn" class="gh-burger" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <a class="gh-mark" href="/home" data-go="home" aria-label="Deseret One, home">
-      <img class="gh-logo" src="https://i.ibb.co/mVXDQrPq/image.png" alt="Deseret One">
-    </a>
-    <nav class="gh-nav" id="siteNav" aria-label="Sections">
-      <a href="/home" data-go="home">Home</a>
-      <div class="gh-nav-group" id="deseretNavGroup">
-        <button class="deseret-nav-toggle" id="deseretNavToggle" type="button" aria-expanded="false" aria-controls="deseretSubnav">
-          Deseret Alphabet <span class="gh-nav-chevron" aria-hidden="true"></span>
-        </button>
-        <ul class="gh-subnav" id="deseretSubnav">
-          <li><a href="/learn" data-go="learn">Learn</a></li>
-          <li><a href="/case" data-go="case">Why Deseret?</a></li>
-          <li><a href="/translator" data-go="translator">Translator</a></li>
-          <li><a href="/library" data-go="library">Library</a></li>
-          <li><a href="/history" data-go="history">History</a></li>
-        </ul>
-      </div>
-      <a href="/divinology" data-go="divinology">Divinology</a>
-      <a href="/creation-science" data-go="creation-science">Creation Science</a>
-      <a href="/conflict-law" data-go="conflict-law">Conflict Law</a>
-      <a href="/about" data-go="about">About the Site</a>
-    </nav>
-    <span class="gh-spacer"></span>
-
-    <div class="gh-search" role="search">
-      <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide" aria-expanded="false" aria-controls="qres">
-      <button id="qbtn" aria-label="Search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
-      </button>
-      <ul class="gh-results" id="qres" role="listbox" hidden></ul>
+<article class="page" id="home" hidden>
+  <nav class="cell-grid" aria-label="Topics">
+    <a href="/deseret-alphabet" data-go="deseret-alphabet">Deseret Alphabet</a>
+    <a href="/divinology" data-go="divinology">Divinology</a>
+    <a href="/creation-science" data-go="creation-science">Creation Science</a>
+    <a href="/conflict-law" data-go="conflict-law">Conflict Law</a>
+    <a href="/about" data-go="about">About</a>
+    <a href="/" data-go="home" data-target="recentArticles">Recent Articles</a>
+  </nav>
+  <section class="box" id="recentArticles">
+    <h2>Recent Articles</h2>
+    <div class="box-body">
+      <ul class="article-list">
+        <li><a href="/divinology" data-go="divinology" data-target="div-lasallette">La Salette — Apparition account overview</a><span class="meta">Divinology · Melanie Calvat · September 19, 1846</span></li>
+        <li><a href="/divinology" data-go="divinology" data-target="div-secret">La Salette — Secret (archival text excerpt)</a><span class="meta">Divinology · Mélanie Mathieu · Grenoble · July 6, 1851</span></li>
+        <li><a href="/divinology" data-go="divinology" data-target="div-garabandal">Garabandal — Messages</a><span class="meta">Divinology · 1961–1965</span></li>
+        <li><a href="/divinology" data-go="divinology" data-target="div-knock">Knock — Witness testimony excerpt</a><span class="meta">Divinology · August 21, 1879</span></li>
+        <li><a href="/deseret-alphabet" data-go="deseret-alphabet" data-target="learn-letters">The Letters</a><span class="meta">Deseret Alphabet</span></li>
+        <li><a href="/deseret-alphabet" data-go="deseret-alphabet" data-target="learn-practice">Practice</a><span class="meta">Deseret Alphabet</span></li>
+        <li><a href="/creation-science" data-go="creation-science" data-target="cs-position">The Position of This Site</a><span class="meta">Creation Science</span></li>
+        <li><a href="/conflict-law" data-go="conflict-law" data-target="cl-tenets">Tenets</a><span class="meta">Conflict Law</span></li>
+      </ul>
     </div>
+  </section>
+</article>
 
-    <div class="gh-cta">
-      <button id="deseretMode" type="button" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M9 4v2c0 4-2.5 7-5 8"/><path d="M7 12c1.5 2.5 4 4.5 7 5"/><path d="M13 20l4-1"/></svg>
-        <span class="cta-label">Read in Deseret</span>
-      </button>
+<article class="page" id="deseret-alphabet" hidden>
+  <section class="box"><h2>Deseret Alphabet</h2><div class="box-body">
+    <p>Deseret One is a guide to learning, reading, writing, and translating the Deseret Alphabet, with lessons, historical texts, and a growing digital library.</p>
+    <p>Regarding Deseret, this site uses spellings that align with the General American pronunciation, however, it is permissible to use different word spellings if one wishes to represent a different pronunciation.</p>
+  </div></section>
+  <details class="article-box" id="learn-letters" open>
+    <summary>The Letters</summary>
+    <div class="article-body">
+      <table>
+        <thead><tr><th>Letter</th><th>Sound</th><th>Example</th><th>Letter</th><th>Sound</th></tr></thead>
+        <tbody><tr><td class="gl">𐐨</td><td>/iː/</td><td><u>ea</u>t</td><td class="gl">𐐲</td><td>/ʌ/</td></tr></tbody>
+      </table>
+      <p>Many letters in the Deseret Alphabet have syllabic values (i.e. sounds represented when the letter is used by itself). The only truly useful syllabic value is 'thee' (as in the article 'the').</p>
+      <p>There are two commonly used sounds in General American that were not accounted for in the original Deseret alphabet. These are the 'flapped t' (as in 'little' for many Americans) and the schwa sound in many unstressed syllables.</p>
+      <p>If you have any qualms about the Deseret spelling system, refer to this document: <a href="https://exhibits.lib.utah.edu/s/designing-deseret/item/149460">Designing Deseret, University of Utah</a>.</p>
     </div>
-  </header>
+  </details>
+  <details class="article-box" id="learn-practice" open>
+    <summary>Practice</summary>
+    <div class="article-body">
+      <p>The practice section provides Deseret texts that get increasingly complex.</p>
+      <p class="practice-line">𐐼𐐮𐑅𐐨𐑉𐐨𐑇 𐐶𐐲𐑌</p>
+      <p class="practice-gloss" id="practiceGloss" hidden>Deseret One</p>
+      <p style="text-align:center"><button id="practiceToggle" type="button" aria-pressed="false">Show the English</button></p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
 
-  <div class="shell">
-    <main id="main">
+<article class="page" id="divinology" hidden>
+  <section class="box"><h2>Divinology</h2><div class="box-body">
+    <p>An explanation of the positions of the site author.</p>
+  </div></section>
+  <details class="article-box" id="div-tenets" open>
+    <summary>Tenets</summary>
+    <div class="article-body">
+      <p>○ <strong>Tenet 1</strong>: There are supernatural beings [La Salette (1846), Jesus (c. 30 CE), Fatima (1917), Medjugorje (1981–present), Garabandal (1961–1965), Cokeville (1986), etc.].</p>
+      <p>○ <strong>Tenet 2</strong>: A supernatural event can be proclaimed if there is no natural explanation and a future one is not forseeable.</p>
+      <p>○ <strong>Tenet 3</strong>: The three pillars of determining their trustworthiness are: moral character, predictive accuracy and retrospective accuracy.</p>
+      <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
+    </div>
+  </details>
+  <details class="article-box" id="div-lasallette">
+    <summary>La Salette — Apparition account overview<br><span class="meta">Melanie Calvat · September 19, 1846</span></summary>
+    <div class="article-body">
+      <p>On September 18, the eve of the apparition, Melanie was watching her master’s cows alone. Maximin approached and said his master had sent him to watch the cows with hers. At first Melanie wanted to be alone, but eventually let him stay. They ate, played, and built a little structure they called “Paradise.”</p>
+      <p>When Melanie woke, she saw a light brighter than the sun and then a beautiful Lady seated on the little mound. The Lady stood, crossed her arms, and said: “Come, my children, fear not, I am here to proclaim great news to you.”</p>
+      <p>She spoke of the neglect of Sunday, the misuse of God’s name, spoiled harvests, famine, and the suffering of the faithful. She told Melanie and Maximin to pass the message on to God’s people. The Lady’s last words were a direct command: “And so, my children, you will pass this on to all my people.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="div-secret">
+    <summary>La Salette — Secret (archival text excerpt)<br><span class="meta">Mélanie Mathieu · Grenoble · July 6, 1851</span></summary>
+    <div class="article-body">
+      <p>“The time of God’s wrath has arrived! If, when you say to the people what I have said to you so far, and what I will still ask you to say, after that they do not convert, do penance, cease working on Sunday, and cease blaspheming the Holy Name of God, in a word, if the face of the earth does not change, God will be avenged against the people, ungrateful and slave of the demon.”</p>
+      <p>“The pope will be persecuted from all sides... The priests, the Sisters, and the true servants of my Son will be persecuted...”</p>
+      <p>“My child, you will not say what I have just said to you. You will not say it to anybody; you will say nothing more until I tell you to say it.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="div-garabandal">
+    <summary>Garabandal — Messages<br><span class="meta">1961–1965</span></summary>
+    <div class="article-body">
+      <p>“Many sacrifices must be made. Much penance must be done. We must pay many visits to the Blessed Sacrament. Already the cup is filling, and if we do not change we shall be punished.”</p>
+      <p>“The world continues the same... the cup is filling up. How sad the Virgin was... the chastisement is coming.”</p>
+      <p>“Since my message of October 18, 1961 has not been complied with... this is the last one.”</p>
+    </div>
+  </details>
+  <details class="article-box" id="div-knock">
+    <summary>Knock — Witness testimony excerpt<br><span class="meta">August 21, 1879</span></summary>
+    <div class="article-body">
+      <p>“I then went with her, and by this time some ten or twelve people had been collected around the place... Then I beheld the three likenesses or figures: the Blessed Virgin, St. Joseph, and St. John.”</p>
+      <p>“The night was dark and raining, and yet these images, in the dark night, appeared with bright lights as plain as under the noonday sun.”</p>
+      <p>“The Blessed Virgin Mary appeared in the attitude of prayer, with her eyes turned up towards heaven...”</p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
 
-      <article class="page" id="home" hidden>
-        <blockquote class="home-motto">For a moral and prosperous society of many stripes</blockquote>
-        <figure class="home-hero-image">
-          <img src="https://assets.answersingenesis.org/img/cms/content/contentnode/header_image/creationism.jpg" alt="Creation science illustration" loading="lazy">
-        </figure>
-      </article>
+<article class="page" id="creation-science" hidden>
+  <section class="box"><h2>Creation Science</h2><div class="box-body">
+    <p>This site believes humanity does not currently hold the resources to calculate the age of universe and thus is agnostic as to the age of the earth.</p>
+  </div></section>
+  <details class="article-box" id="cs-position" open>
+    <summary>The Position of This Site</summary>
+    <div class="article-body">
+      <p>This site believes humanity does not currently hold the resources to calculate the age of universe and thus is agnostic as to the age of the earth.</p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
 
-      <article class="page" id="learn" hidden>
-        <h1>Learn</h1>
-        <p class="lede">Learn the Deseret Alphabet from the letters themselves through guided practice.</p>
+<article class="page" id="conflict-law" hidden>
+  <section class="box"><h2>Conflict Law</h2><div class="box-body">
+    <p>Tenets on conquest, land, aggressors and the treatment of civilians.</p>
+  </div></section>
+  <details class="article-box" id="cl-tenets" open>
+    <summary>Tenets</summary>
+    <div class="article-body">
+      <p>○ <strong>Tenet 1</strong>: Conquest is moral.</p>
+      <p>○ <strong>Tenet 2</strong>: Taking land from an aggressor can be moral.</p>
+      <p>○ <strong>Tenet 3</strong>: Harming civilians without significant security reasons is immoral.</p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
 
-        <h2>The Letters</h2>
-        <div class="tw"><table class="lt"><tbody><tr><td class="gl de">𐐨</td><td class="ipa">/iː/</td><td class="ex"><span class='sound-match'>ea</span>t</td><td class="gl de">𐐲</td><td class="ipa">/ʌ/</td></tr></tbody></table></div>
-        <p>Many letters in the Deseret Alphabet have syllabic values (i.e. sounds represented when the letter is used by itself). The only truly useful syllabic value is 'thee' (as in the article 'the').</p>
-        <p>There are two commonly used sounds in General American that were not accounted for in the original Deseret alphabet. These are the 'flapped t' (as in 'little' for many Americans) and the schwa sound in many unstressed syllables.</p>
-        <p>If you have any qualms about the Deseret spelling system, refer to this document: <a href="https://exhibits.lib.utah.edu/s/designing-deseret/item/149460">Designing Deseret, University of Utah</a>.</p>
+<article class="page" id="about" hidden>
+  <section class="box"><h2>About</h2><div class="box-body">
+    <p>This site was created for the author to pursue his interests and change the world for the better.</p>
+  </div></section>
+  <details class="article-box" id="about-spellings" open>
+    <summary>Deseret Spellings</summary>
+    <div class="article-body">
+      <p>Regarding Deseret, this site uses spellings that align with the General American pronunciation, however, it is permissible to use different word spellings if one wishes to represent a different pronunciation.</p>
+    </div>
+  </details>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
 
-        <h2>Practice</h2>
-        <p>The practice section provides Deseret texts that get increasingly complex.</p>
-        <p><button class="toggle" aria-pressed="true">Show the English</button></p>
-      </article>
-
-      <article class="page" id="divinology" hidden>
-        <div class="divinology-layout">
-          <div class="divinology-content">
-            <h1>Divinology</h1>
-            <p class="lede">An explanation of the positions of the site author.</p>
-            <section class="divinology-tenets">
-              <h2>Tenets</h2>
-              <p>○ <strong>Tenet 1</strong>: There are supernatural beings [La Salette (1846), Jesus (c. 30 CE), Fatima (1917), Medjugorje (1981–present), Garabandal (1961–1965), Cokeville (1986), etc.].</p>
-              <p>○ <strong>Tenet 2</strong>: A supernatural event can be proclaimed if there is no natural explanation and a future one is not forseeable.</p>
-              <p>○ <strong>Tenet 3</strong>: The three pillars of determining their trustworthiness are: moral character, predictive accuracy and retrospective accuracy.</p>
-              <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
-            </section>
-
-            <section class="divinology-texts" aria-labelledby="divinologyTexts">
-              <h2 id="divinologyTexts">Texts</h2>
-
-              <details class="passage">
-                <summary><span class="ptitle">La Salette — Apparition account overview</span><span class="meta">Melanie Calvat · September 19, 1846</span></summary>
-                <div class="divinology-copy">
-                  <p>On September 18, the eve of the apparition, Melanie was watching her master’s cows alone. Maximin approached and said his master had sent him to watch the cows with hers. At first Melanie wanted to be alone, but eventually let him stay. They ate, played, and built a little structure they called “Paradise.”</p>
-                  <p>When Melanie woke, she saw a light brighter than the sun and then a beautiful Lady seated on the little mound. The Lady stood, crossed her arms, and said: “Come, my children, fear not, I am here to proclaim great news to you.”</p>
-                  <p>She spoke of the neglect of Sunday, the misuse of God’s name, spoiled harvests, famine, and the suffering of the faithful. She told Melanie and Maximin to pass the message on to God’s people. The Lady’s last words were a direct command: “And so, my children, you will pass this on to all my people.”</p>
-                </div>
-              </details>
-
-              <details class="passage">
-                <summary><span class="ptitle">La Salette — Secret (archival text excerpt)</span><span class="meta">Mélanie Mathieu · Grenoble · July 6, 1851</span></summary>
-                <div class="divinology-copy">
-                  <p>“The time of God’s wrath has arrived! If, when you say to the people what I have said to you so far, and what I will still ask you to say, after that they do not convert, do penance, cease working on Sunday, and cease blaspheming the Holy Name of God, in a word, if the face of the earth does not change, God will be avenged against the people, ungrateful and slave of the demon.”</p>
-                  <p>“The pope will be persecuted from all sides... The priests, the Sisters, and the true servants of my Son will be persecuted...”</p>
-                  <p>“My child, you will not say what I have just said to you. You will not say it to anybody; you will say nothing more until I tell you to say it.”</p>
-                </div>
-              </details>
-
-              <details class="passage">
-                <summary><span class="ptitle">Garabandal — Messages</span><span class="meta">1961–1965</span></summary>
-                <div class="divinology-copy">
-                  <p>“Many sacrifices must be made. Much penance must be done. We must pay many visits to the Blessed Sacrament. Already the cup is filling, and if we do not change we shall be punished.”</p>
-                  <p>“The world continues the same... the cup is filling up. How sad the Virgin was... the chastisement is coming.”</p>
-                  <p>“Since my message of October 18, 1961 has not been complied with... this is the last one.”</p>
-                </div>
-              </details>
-
-              <details class="passage">
-                <summary><span class="ptitle">Knock — Witness testimony excerpt</span><span class="meta">August 21, 1879</span></summary>
-                <div class="divinology-copy">
-                  <p>“I then went with her, and by this time some ten or twelve people had been collected around the place... Then I beheld the three likenesses or figures: the Blessed Virgin, St. Joseph, and St. John.”</p>
-                  <p>“The night was dark and raining, and yet these images, in the dark night, appeared with bright lights as plain as under the noonday sun.”</p>
-                  <p>“The Blessed Virgin Mary appeared in the attitude of prayer, with her eyes turned up towards heaven...”</p>
-                </div>
-              </details>
-            </section>
-          </div>
-        </div>
-      </article>
-
-      <article class="page" id="creation-science" hidden>
-        <h1>Creation Science</h1>
-        <p>This site believes humanity does not currently hold the resources to calculate the age of universe and thus is agnostic as to the age of the earth.</p>
-      </article>
-
-      <article class="page" id="conflict-law" hidden>
-        <h1>Conflict Law</h1>
-        <section class="divinology-tenets">
-          <h2>Tenets</h2>
-          <p>○ <strong>Tenet 1</strong>: Conquest is moral.</p>
-          <p>○ <strong>Tenet 2</strong>: Taking land from an aggressor can be moral.</p>
-          <p>○ <strong>Tenet 3</strong>: Harming civilians without significant security reasons is immoral.</p>
-        </section>
-      </article>
-
-      <article class="page" id="about" hidden>
-        <h1>About</h1>
-        <p>This site was created for the author to pursue his interests and change the world for the better.</p>
-        <p>Regarding Deseret, this site uses spellings that align with the General American pronunciation, however, it is permissible to use different word spellings if one wishes to represent a different pronunciation.</p>
-      </article>
-
-    </main>
-  </div>
-
-  <script src="deseret.js"></script>
-
-  <script>
-    (function () {
-      'use strict';
-      var OPTS = { flapMode: 't', flappedTAsD: false, schwaAsFoot: true, clusterStrictness: 'strong', reduceTlDlClusters: true, insertDlSeparator: false, ligatures: true, syllabicValues: true };
-      var DIALECT = 'general-us';
-      function toDeseret(text) {
-        if (typeof window.daSchwaTextVariants === 'function') {
-          try {
-            var v = window.daSchwaTextVariants(text, DIALECT, OPTS);
-            if (v && v.length && typeof v[0] === 'string') return v[0];
-          } catch (e) {}
-        }
-        return window.translateText(text, DIALECT, OPTS);
-      }
-      var hasEngine = typeof window.translateText === 'function';
-      var pages = [].slice.call(document.querySelectorAll('.page'));
-      var links = [].slice.call(document.querySelectorAll('[data-go]'));
-      var ids = pages.map(function (p) { return p.id; });
-      var body = document.body;
-      var deseretNavGroup = document.getElementById('deseretNavGroup'),
-          deseretNavToggle = document.getElementById('deseretNavToggle');
-      function normaliseRoute(raw) {
-        var value = typeof raw === 'string' ? raw.trim() : '';
-        try { value = decodeURIComponent(value); } catch (e) {}
-        var clean = value.replace(/^#/, '').replace(/^\/+|\/+$/g, '');
-        if (!clean || clean === 'index.html') return 'home';
-        var parts = clean.split('/');
-        return ids.indexOf(parts[0]) >= 0 ? clean : 'home';
-      }
-      function routePath(id, sub) {
-        return '/' + [id].concat(sub ? [sub] : []).map(encodeURIComponent).join('/');
-      }
-      function routeFromLocation() {
-        var fallback = new URLSearchParams(location.search).get('route');
-        if (fallback) return normaliseRoute(fallback);
-        if (location.hash) return normaliseRoute(location.hash.slice(1));
-        return normaliseRoute(location.pathname);
-      }
-      function show(id, write) {
-        var route = normaliseRoute(id), parts = route.split('/'), sub = parts.slice(1).join('/');
-        var pageId = parts[0] || 'home';
-        pages.forEach(function (p) { p.hidden = p.id !== pageId; });
-        links.forEach(function (a) {
-          if (a.getAttribute('data-go') === pageId) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-        var inDeseretGroup = !!deseretNavGroup.querySelector('[data-go="' + pageId + '"]');
-        deseretNavGroup.classList.toggle('open', inDeseretGroup);
-        deseretNavToggle.setAttribute('aria-expanded', String(inDeseretGroup));
-        if (inDeseretGroup) deseretNavToggle.setAttribute('aria-current', 'true');
-        else deseretNavToggle.removeAttribute('aria-current');
-        if (write !== false) {
-          try { history.pushState(null, '', routePath(pageId, sub)); } catch (e) {}
-        }
-        window.scrollTo(0, 0);
-        var h = document.querySelector('.page:not([hidden]) h1');
-        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-      }
-      var navBtn = document.getElementById('navBtn'), navEl = document.getElementById('siteNav'), headerEl = document.querySelector('.gh'), searchEl = document.querySelector('.gh-search'), ctaEl = document.querySelector('.gh-cta'), mq = window.matchMedia ? window.matchMedia('(max-width:62rem)') : { matches: false, addEventListener: null, addListener: null };
-      function placeSearch() {
-        if (mq.matches) {
-          if (searchEl.parentElement !== navEl) navEl.insertBefore(searchEl, navEl.firstChild);
-        } else if (searchEl.parentElement !== headerEl) {
-          headerEl.insertBefore(searchEl, ctaEl);
-        }
-      }
-      function setNav(open) {
-        navEl.classList.toggle('open', open);
-        navBtn.setAttribute('aria-expanded', String(open));
-      }
-      function closeNav() { setNav(false); }
-      deseretNavToggle.addEventListener('click', function () {
-        var open = deseretNavToggle.getAttribute('aria-expanded') !== 'true';
-        deseretNavGroup.classList.toggle('open', open);
-        deseretNavToggle.setAttribute('aria-expanded', String(open));
-      });
-      placeSearch();
-      if (mq.addEventListener) mq.addEventListener('change', function () { placeSearch(); closeNav(); });
-      else if (mq.addListener) mq.addListener(function () { placeSearch(); closeNav(); });
-      navBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setNav(navEl.classList.contains('open') === false);
-      });
-      document.addEventListener('click', function (e) {
-        if (!mq.matches) return;
-        if (e.target.closest('#siteNav') || e.target.closest('#navBtn')) return;
-        closeNav();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && navEl.classList.contains('open')) { closeNav(); navBtn.focus(); }
-      });
-      links.forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          closeNav();
-          show(a.getAttribute('data-go'));
-        });
-      });
-      var start = routeFromLocation(), startParts = start.split('/');
-      show(start, false);
-      if (location.hash || new URLSearchParams(location.search).has('route') || (location.pathname !== '/' && location.pathname !== routePath(startParts[0], startParts.slice(1).join('/')))) {
-        try { history.replaceState(null, '', routePath(startParts[0], startParts.slice(1).join('/'))); } catch (e) {}
-      }
-      if (hasEngine) {
-        var modeBtn = document.getElementById('deseretMode');
-        var SKIP = 'script,style,textarea,input,select,option,svg,.de,.tw,.gloss,.ipa,.gh-cta,.toggle,.opts,.reader-body';
-        var deseretNodes = null, deseretOn = false;
-        function collectText(root) {
-          var out = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-            acceptNode: function (n) {
-              if (!n.nodeValue || !/[A-Za-z]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-              if (n.parentElement && n.parentElement.closest(SKIP)) return NodeFilter.FILTER_REJECT;
-              return NodeFilter.FILTER_ACCEPT;
-            }
-          });
-          var n; while ((n = walk.nextNode())) out.push(n);
-          return out;
-        }
-        function applyDeseret() {
-          if (!deseretNodes) {
-            deseretNodes = collectText(document.body).map(function (n) { return { node: n, en: n.nodeValue, de: null }; });
-          }
-          deseretNodes.forEach(function (r) {
-            if (r.de === null) {
-              try { r.de = toDeseret(r.en); }
-              catch (e) { r.de = r.en; }
-            }
-            r.node.nodeValue = r.de;
-          });
-        }
-        function resetDeseret() {
-          if (!deseretNodes) return;
-          deseretNodes.forEach(function (r) { r.node.nodeValue = r.en; r.de = null; });
-        }
-        modeBtn.addEventListener('click', function () {
-          deseretOn = !deseretOn;
-          if (deseretOn) applyDeseret();
-          else resetDeseret();
-          body.classList.toggle('de-mode', deseretOn);
-          modeBtn.setAttribute('aria-pressed', String(deseretOn));
-          var label = modeBtn.querySelector('.cta-label');
-          if (label) label.textContent = deseretOn ? 'Read in English' : 'Read in Deseret';
-        });
-      }
-    })();
-  </script>
+<article class="page" id="not-found" hidden>
+  <section class="box"><h2>Page Not Found</h2></section>
+  <p class="back"><a href="/" data-go="home">Main page</a></p>
+</article>
+</main>
+<script>
+(function(){
+'use strict';
+var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Alphabet | Deseret One','divinology':'Divinology | Deseret One','creation-science':'Creation Science | Deseret One','conflict-law':'Conflict Law | Deseret One','about':'About | Deseret One','not-found':'Page Not Found | Deseret One'};
+var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/learn':'deseret-alphabet','/divinology':'divinology','/creation-science':'creation-science','/conflict-law':'conflict-law','/about':'about'};
+function show(id,target){
+  if(!document.getElementById(id))id='not-found';
+  document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==id;});
+  document.title=TITLES[id]||'Deseret One';
+  if(target){var el=document.getElementById(target);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();return;}}
+  window.scrollTo(0,0);
+}
+function routeFromLocation(){
+  var r=new URLSearchParams(location.search).get('route')||location.pathname;
+  show(ROUTES[r]||'not-found');
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-go]');if(!a)return;
+  e.preventDefault();
+  var id=a.getAttribute('data-go'),target=a.getAttribute('data-target');
+  history.pushState(null,'',a.getAttribute('href'));
+  show(id,target);
+});
+window.addEventListener('popstate',routeFromLocation);
+var pt=document.getElementById('practiceToggle');
+if(pt)pt.addEventListener('click',function(){
+  var g=document.getElementById('practiceGloss');
+  g.hidden=!g.hidden;
+  pt.textContent=g.hidden?'Show the English':'Hide the English';
+  pt.setAttribute('aria-pressed',String(!g.hidden));
+});
+routeFromLocation();
+})();
+</script>
 </body>
 </html>
