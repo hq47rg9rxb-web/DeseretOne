@@ -316,3 +316,21 @@ window.addEventListener('load',fixScrollArrows);setInterval(fixScrollArrows,2000
 
 ;/*alwaysOn*/document.body.classList.add('always-on');
 ;/*maryScrollHomeFix*/(function(){function off(){if(window.__stopAllVoices)window.__stopAllVoices();document.body.classList.remove('mary-on');['maryScroll','witnessScroll'].forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('open');});var b=document.getElementById('maryBtn');if(b)b.classList.remove('twinkling');var y=document.getElementById('maryYt');if(y)y.innerHTML='';}window.__maryOff=off;window.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('.logo,[data-go]'))off();},true);})();
+/*natureMode*/
+(function(){var Q=[
+"Nature never did betray the heart that loved her. - William Wordsworth, Tintern Abbey, 1798",
+"In wildness is the preservation of the world. - Henry David Thoreau, Walking, 1862",
+"The clearest way into the Universe is through a forest wilderness. - John Muir, journal, 1890",
+"Adopt the pace of nature: her secret is patience. - Ralph Waldo Emerson, journal, 1840",
+"To see a World in a Grain of Sand, and a Heaven in a Wild Flower. - William Blake, Auguries of Innocence, c. 1803",
+"Heaven is under our feet as well as over our heads. - Henry David Thoreau, Walden, 1854",
+"The world is charged with the grandeur of God. - Gerard Manley Hopkins, God's Grandeur, 1877",
+"Come forth into the light of things, let Nature be your teacher. - William Wordsworth, The Tables Turned, 1798"];
+var i=-1,btn=document.getElementById('natureBtn'),scr=document.getElementById('natureScroll');
+function next(){var n;do{n=Math.floor(Math.random()*Q.length)}while(n===i&&Q.length>1);i=n;scr.textContent=Q[i];scr.classList.remove('open');void scr.offsetWidth;scr.classList.add('open');}
+function off(){document.body.classList.remove('nature-on');if(scr)scr.classList.remove('open');document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}});}
+window.__natureOff=off;
+if(btn)btn.addEventListener('click',function(){if(document.body.classList.contains('mary-on')&&window.__maryOff)window.__maryOff();document.body.classList.add('nature-on');next();});
+if(scr)scr.addEventListener('click',next);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.logo-link,.logo,[data-go]'))off();},true);
+})();
