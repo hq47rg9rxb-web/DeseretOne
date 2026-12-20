@@ -314,3 +314,6 @@ body.nature-on .nature-birds{top:4.6rem;bottom:auto;height:calc(100vw * .2)}
 .nature-birds i:nth-child(4){top:60%}
 .nature-birds i:nth-child(5){top:42%}
 @media(max-width:38rem){body.nature-on .nature-hills{top:2.6rem}body.nature-on .nature-birds{top:2.6rem}}
+/*maryHidesNature*/body.mary-on .nature-frame,body.mary-on .side-nature{display:none!important}
+/*logoRecentredWithBanner*/.topbar{align-items:center}.topbar .logo-link{display:flex;align-items:center;align-self:center;justify-content:flex-start;height:4.6rem;margin:0;padding:0}.topbar .logo{display:block;margin:0;align-self:center}
+@media(max-width:38rem){.topbar .logo-link{height:2.6rem}}
