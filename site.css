@@ -343,3 +343,5 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 /*logoCentredInBox*/.topbar .logo-link{justify-content:center!important;margin-left:auto;margin-right:auto}
 /*logoEqualWhitespace*/.topbar .logo-link{width:13.5rem;flex:0 0 13.5rem;justify-content:center!important}
 @media(max-width:38rem){.topbar .logo-link{width:7rem;flex-basis:7rem}}
+
+/*natureOwnWords*/body.nature-on #natureScroll.open{transform:translate(calc(-50% + var(--nx,0vw)),var(--ny,0vh))!important;transition:transform 1.4s cubic-bezier(.22,.9,.32,1)}body.nature-on #natureScroll.open.placed{animation:none}
