@@ -137,6 +137,13 @@ body.fun-on.mary-on .rosary{display:block}
  .banner-text{font-size:1rem}
 }
 .library-body{position:relative}.scroll-arrow{position:sticky;bottom:.2rem;float:right;background:#fff;border:1px solid #b9c2cf;padding:.1rem .4rem;font-size:.8rem}
+@media(max-width:38rem){.box h2,.article-box summary{font-size:1rem}.topic-grid a{font-size:1rem}}
+#recentArticles .article-box summary{font-size:.9rem;font-weight:normal}
+@media(max-width:38rem){.banner-calvin{left:29.5%!important}.banner-mary{left:30%!important}.banner-skull{left:70%!important}.banner-carson{left:70.5%!important}.banner-text{font-size:.85rem}}
+#recentArticles{padding:0}#recentArticles .article-box{margin:.3rem 0}
+#recentArticles>*{margin-top:0}#recentArticles .article-body{padding-top:0}
+#recentArticles{border:none;background:none}#recentArticles h2{background:#eef7fb;border:2px solid #b9c2cf;margin:0;padding:.6rem;text-align:center}#recentArticles .article-box{margin:0;border-top:none}
+#recentArticles{margin-top:0}#recentArticles h2{margin-bottom:0}#recentArticles .article-box:first-of-type{margin-top:0}
 </style>
 </head>
 <body>
@@ -164,7 +171,7 @@ body.fun-on.mary-on .rosary{display:block}
     <h2>Recent Articles</h2>
 
     <div class="box-body">
-      <p>No articles yet.</p>
+      <p></p>
     </div>
   </section>
 </article>
@@ -275,7 +282,7 @@ body.fun-on.mary-on .rosary{display:block}
       <p>Source - Deseret Alphabet Portal, deseretalphabet.org; University of Alabama Hoole Library, The Deseret First Book, Part I, 20 October 2014.</p>
     </div>
   </details>
-  <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
+  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="divine-science" hidden>
@@ -286,14 +293,14 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 3</strong>: The three pillars of determining their trustworthiness are: moral character, predictive accuracy and retrospective accuracy.</p>
       <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
   </div></section>
-  <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
+  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="creation-science" hidden>
   <section class="box" id="cs-position"><h2>Creation Science Position</h2><div class="box-body">
-    <p>This site believes humanity does not currently hold the resources to calculate the age of the universe and thus is agnostic as to the age of the earth.</p>
+    <p>This site has a middle position between evolutionism and creationism, having a great respect towards both sides. While this site might endorse a certain position of one side, this does not entail a wholesale endorsement.</p>
   </div></section>
-  <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
+  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="conflict-law" hidden>
@@ -303,7 +310,7 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 2</strong>: Taking land from an aggressor can be moral.</p>
       <p>○ <strong>Tenet 3</strong>: Harming civilians without significant security reasons is immoral.</p>
   </div></section>
-  <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
+  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="library" hidden>
@@ -578,7 +585,7 @@ body.fun-on.mary-on .rosary{display:block}
 <summary>Mirjana - Devil Encounter<br><span class="meta">Medjugorje</span></summary>
 <div class="article-body library-body">
 <p>"I knelt down and had not yet made the sign of the cross, when suddenly a bright light flashed and a devil appeared."</p>
-<p>Then the Madonna told me.</p>
+<p>Then the Madonna told me.<p><a href="https://www.ioamogesu.com/en/medjugorje-ecco-cosa-successe-quando-la-veggente-mirjana-incontro-satana/">Full account</a></p></p>
 </div></details>
 </article>
 
@@ -586,7 +593,7 @@ body.fun-on.mary-on .rosary{display:block}
   <section class="box"><h2>History</h2><div class="box-body">
       </div></section>
   <section class="box"><h2>Reference</h2><div class="box-body"><p>No reference texts yet.</p></div></section>
-  <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
+  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="about" hidden>
@@ -619,7 +626,7 @@ function show(id,target){
 }
 function routeFromLocation(){
   var r=new URLSearchParams(location.search).get('route')||location.pathname;
-  show(ROUTES[r]||'not-found');
+  show(ROUTES[r]||ROUTES[r.replace(/\/$/,'')]||'not-found');
 }
 document.querySelectorAll('#library details.article-box').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#library details.article-box[open]').forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){
@@ -863,5 +870,5 @@ btn.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2193";b.prepend(a);});</script><script>show("deseret-spelling-system");</script></body>
+<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2192";b.prepend(a);});</script><script>show("deseret-spelling-system");</script><script>fetch("/articles.json?v="+Date.now()).then(r=>r.json()).then(list=>{list.forEach(a=>{let box=document.createElement("details");box.className="article-box";box.innerHTML="<summary></summary><div class=article-body></div>";box.querySelector("summary").textContent=a.title+" - "+a.date.split("-").reverse().join("/").slice(0,8);let b=box.querySelector(".article-body");if(a.image){let i=document.createElement("img");i.src=a.image;i.style.width="11rem";i.style.height="8rem";i.style.objectFit="cover";i.style.borderRadius="50%";i.style.float="right";i.style.margin="0 0 1rem 1rem";i.style.shapeOutside="ellipse()";b.append(i);}a.text.split("\n\n").forEach(p=>{let e=document.createElement("p");e.textContent=p;b.append(e);});document.querySelectorAll("section").forEach(sec=>{if(sec.querySelector("h2")&&sec.querySelector("h2").textContent.trim()=="Articles"&&document.body.textContent.includes(a.section)||sec.id=="recentArticles")sec.append(box.cloneNode(true));});});}).catch(()=>{});</script></body>
 </html>
