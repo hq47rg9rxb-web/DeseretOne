@@ -180,14 +180,14 @@ var wantPlay=false;
 function setMusicType(type){
   if(!PLAYLISTS[type]||type===musicType)return;
   musicType=type;TRACKS=PLAYLISTS[type];track=0;
-  var sel=document.getElementById('musicTypeSelect');if(sel)sel.value=type;
+  var sel=document.getElementById('musicTypeSelect');if(sel){sel.value='';sel.selectedIndex=0;}
   if(ready&&player){
     if(playing){player.loadVideoById(TRACKS[0]);}
     else{try{player.cueVideoById(TRACKS[0]);}catch(e){}started=false;btn.classList.add('paused');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play music');}
   }else{started=false;}
 }
 var typeSel=document.getElementById('musicTypeSelect');
-if(typeSel)typeSel.addEventListener('change',function(){setMusicType(typeSel.value);});
+if(typeSel)typeSel.addEventListener('change',function(){var v=typeSel.value;setMusicType(v);typeSel.value='';typeSel.selectedIndex=0;});
 window.__musicType=function(){return musicType;};
 function makePlayer(){
   if(player||typeof YT==='undefined'||!YT.Player)return;
