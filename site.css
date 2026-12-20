@@ -137,3 +137,5 @@ body.fun-on.mary-on .rosary{display:block}
 /*libraryA4*/.library-body{column-count:1!important;column-rule:none!important;max-width:210mm;margin:0 auto;background:#fff;padding:2.5cm 2cm 1.6rem!important;max-height:80vh;overflow-y:scroll;font-family:'Liberation Serif',Georgia,'Times New Roman',serif;font-size:.8rem;line-height:1.35;text-align:left}
 .library-body p{margin:0 0 .6em}
 @media(max-width:38rem){.library-body{padding:1.2rem 1rem 1.6rem!important}}
+
+/*witnessBottomFade2*/.side-witness img{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}
