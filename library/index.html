@@ -53,7 +53,7 @@ h2{text-align:center;font-size:1.15rem;margin:0;padding:.6rem;background:#f0fbff
 details.article-box{background:#fff;border:2px solid #b9c2cf;margin:0 0 1.2rem}
 details.article-box>summary{cursor:pointer;text-align:center;padding:.8rem 1rem;background:#f0fbff;border-bottom:1px solid var(--line);font-size:1.1rem;font-family:var(--sans);font-weight:600}
 details.article-box .article-body{padding:1rem;font-family:var(--serif)}
-.library-body{max-height:24rem;overflow-y:scroll;direction:rtl;column-count:2;column-gap:2rem;column-rule:1px solid #d8e2ea}
+.library-body{max-height:24rem;overflow-y:scroll;direction:ltr;column-count:2;column-gap:2rem;column-rule:1px solid #d8e2ea}
 .library-body>*{direction:ltr}
 .back{text-align:center;font-family:var(--sans)}
 table{border-collapse:collapse;width:100%;background:#fff;font-family:var(--sans)}
@@ -76,14 +76,14 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
 .side-deseret{display:none;position:fixed;left:calc(50% - 44.5rem);font-size:clamp(.65rem,.9vw,.95rem);padding:.45em .7em;white-space:nowrap;top:8rem;z-index:5}
 @media(max-width:86rem){.side-deseret{display:none!important}}
 body.fun-on .side-deseret{display:block}
-body.fun-on .side-cd{display:block}
-.side-cd{outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
+body.fun-on .side-cd{aspect-ratio:1;object-fit:contain;display:block}
+.side-cd{aspect-ratio:1;object-fit:contain;outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
 .side-cd img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .6s}
 body.mary-on .side-cd img{animation:cdspin 5s linear infinite;filter:sepia(.72) saturate(1.85) hue-rotate(-8deg) brightness(1.05) contrast(1.02)}
 .side-cd.spinning img{animation:cdspin 5s linear infinite}
 .side-cd.paused img{animation-play-state:paused}
 @keyframes cdspin{to{transform:rotate(360deg)}}
-@media(max-width:86rem){.side-cd{display:none!important}}
+@media(max-width:86rem){.side-cd{aspect-ratio:1;object-fit:contain;display:none!important}}
 .side-mary{display:none;position:fixed;left:calc(50% - 44.5rem);top:12rem;width:7.5rem;background:none;border:0;padding:0;cursor:pointer;z-index:5;outline:none}
 .side-mary img{width:100%;display:block;opacity:.92}
 body.fun-on .side-mary{display:block}
@@ -117,7 +117,7 @@ body.fun-on.mary-on .rosary{display:block}
 @media(max-width:62rem){.banner{display:none}}
 @media(max-width:38rem){.wrap{padding-top:1rem}.topbar{padding-bottom:1rem}.cell-grid{grid-template-columns:repeat(2,1fr)}.cell-grid a{min-height:5rem;font-size:1rem}.logo{height:1.7rem}}
 
-#library{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+#library{display:grid;min-height:20rem;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
 #library>.box{grid-column:1/-1}
 #library details.article-box{margin:0}
 #library details.article-box[open]{grid-column:1/-1}
@@ -125,12 +125,12 @@ body.fun-on.mary-on .rosary{display:block}
 .banner-carson{position:absolute;left:70.5%;bottom:0;height:93%;opacity:.72;pointer-events:none;z-index:2}
 [hidden]{display:none!important}
 
-@media(max-width:62rem){
+@media(max-width:38rem){
  .banner{display:block;height:3.2rem}
  .topbar{flex-wrap:wrap}
  .fun-btn{display:block!important;position:static;margin:.4rem 0}
  body.fun-on .side-deseret{display:block!important;position:fixed;left:.5rem;bottom:5.5rem;top:auto;z-index:50}
- body.fun-on .side-cd{display:block!important;position:fixed;right:.5rem;bottom:5.5rem;top:auto;z-index:50;width:4.5rem}
+ body.fun-on .side-cd{aspect-ratio:1;object-fit:contain;display:block!important;position:fixed;right:.5rem;bottom:5.5rem;top:auto;z-index:50;width:4.5rem}
  body.fun-on .side-mary{display:block!important;position:fixed;left:.5rem;bottom:9rem;top:auto;z-index:50;width:4.5rem}
  body.fun-on .mary-scroll{display:block!important;position:fixed;left:.5rem;right:.5rem;bottom:14rem;top:auto;width:auto;z-index:50}
  body.fun-on.mary-on .rosary{display:block!important;position:fixed;right:.5rem;bottom:10rem;top:auto;z-index:50;width:4rem}
@@ -150,14 +150,14 @@ body.fun-on.mary-on .rosary{display:block}
 
 <article class="page" id="home" hidden hidden>
   <nav class="cell-grid" aria-label="Topics">
-    <a href="/divine-science" data-go="divine-science">Divine Science</a>
-    <a href="/creation-science" data-go="creation-science">Creation Science</a>
-    <a href="/conflict-law" data-go="conflict-law">Conflict Law</a>
-    <a href="/library" data-go="library">Library</a>
-    <a href="/history" data-go="history">History</a>
-    <a href="/about" data-go="about">About</a>
+    <a href="/divine-science/" data-go="divine-science">Divine Science</a>
+    <a href="/creation-science/" data-go="creation-science">Creation Science</a>
+    <a href="/conflict-law/" data-go="conflict-law">Conflict Law</a>
+    <a href="/library/" data-go="library">Library</a>
+    <a href="/history/" data-go="history">History</a>
+    <a href="/about/" data-go="about">About</a>
     <a href="/" data-go="home" data-target="recentArticles">Recent Articles</a>
-    <a href="/deseret-spelling-system" data-go="deseret-alphabet">Deseret Spelling System</a>
+    <a href="/deseret-spelling-system/" data-go="deseret-alphabet">Deseret Spelling System</a>
   </nav>
   <section class="box" id="recentArticles">
     <h2>Recent Articles</h2>
@@ -275,7 +275,6 @@ body.fun-on.mary-on .rosary{display:block}
     </div>
   </details>
   <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="divine-science" hidden>
@@ -287,15 +286,13 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
   </div></section>
   <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="creation-science" hidden>
   <section class="box" id="cs-position"><h2>Creation Science Position</h2><div class="box-body">
-    <p>This site believes humanity does not currently hold the resources to calculate the age of universe and thus is agnostic as to the age of the earth.</p>
+    <p>This site believes humanity does not currently hold the resources to calculate the age of the universe and thus is agnostic as to the age of the earth.</p>
   </div></section>
   <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="conflict-law" hidden>
@@ -306,7 +303,6 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 3</strong>: Harming civilians without significant security reasons is immoral.</p>
   </div></section>
   <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="library">
@@ -577,22 +573,12 @@ body.fun-on.mary-on .rosary{display:block}
       <p>Source - Depositions of the Knock witnesses, 1879, in John MacPhilpin, The Apparitions and Miracles at Knock, Dublin, 1880, chapter 5, via Internet Archive.</p>
     </div>
   </details>
-  <details class="article-box" id="lib-mirjana-religions-devil">
-    <summary>Mirjana - Other Religions &amp; Apparition of the Devil<br><span class="meta">Medjugorje</span></summary>
-    <div class="article-body library-body">
-      <h3>On Other Religions &amp; Ecumenism</h3>
-      <p><strong>&quot;The Madonna always stresses that there is but one God, and that people have enforced unnatural separation. One cannot truly believe, be a true Christian, if he does not respect other religions as well. You do not really believe in God if you make fun of other religions.&quot;</strong></p>
-      <p><strong>&quot;I: The Madonna said that religions are separated in the earth, but the people of all religions are accepted by her Son.&quot;</strong></p>
-      <p><strong>&quot;I: Jesus knows all about that; I don&#x27;t. The Madonna said, basically, religions are similar; but many people have...&quot;</strong></p>
-      <p><strong>&quot;God presides over all religions as a king controls his subjects, through his priests and ministers. Mary emphasized, however, that Jesus Christ is the only mediator of salvation.&quot;</strong></p>
-      <p><strong>&quot;It is not equally efficacious to belong to or pray in any church or community, because the Holy Spirit grants his power differently among the churches and ministers. All believers do <em>not</em> pray the same way. It is intentional that all apparitions are under the auspices of the Catholic Church.&quot;</strong></p>
-      <h3>On the Apparition of the Devil</h3>
-      <p><strong>&quot;I knelt down, and had not yet made the sign of the cross, when suddenly a bright light flashed and a devil appeared... He was horrible—he was like black all over and had a . . . He was terrifying, dreadful, and I did not know what he wanted.&quot;</strong></p>
-      <p><strong>&quot;It seemed that he gave me a strange kind of strength, so that I could almost accept him. He told me that I would be very beautiful, and very happy, and so on. However, I would have no need of the Madonna, he said, and no need for faith.&quot;</strong></p>
-      <p><strong>&quot;Then something in me—I don&#x27;t know what, if it was something conscious or something in my soul—told me: <em>No! No! No!</em> Then I began to shake and feel just awful. Then he disappeared, and the Madonna appeared, and when she appeared my strength returned... &#x27;That was a trial, but it will not happen to you again.&#x27;&quot;</strong></p>
-    </div>
-  </details>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
+<details class="article-box" id="lib-mirjana">
+<summary>Mirjana - Devil Encounter<br><span class="meta">Medjugorje</span></summary>
+<div class="article-body library-body">
+<p>"I knelt down and had not yet made the sign of the cross, when suddenly a bright light flashed and a devil appeared."</p>
+<p>Then the Madonna told me.</p>
+</div></details>
 </article>
 
 <article class="page" id="history" hidden>
@@ -600,7 +586,6 @@ body.fun-on.mary-on .rosary{display:block}
       </div></section>
   <section class="box"><h2>Reference</h2><div class="box-body"><p>No reference texts yet.</p></div></section>
   <section class="box"><h2>Articles</h2><div class="box-body"><p>No articles yet.</p></div></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="about" hidden>
@@ -609,12 +594,10 @@ body.fun-on.mary-on .rosary{display:block}
     <p>This site intentionally uses slightly unorthodox terminology (e.g. divine science). This is in order to subconsciously change how the reader perceives the topic.</p>
     <p>Views are subject to change.</p>
   </div></section>
-    <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 
 <article class="page" id="not-found" hidden>
   <section class="box"><h2>Page Not Found</h2></section>
-  <p class="back"><a href="/" data-go="home">Main page</a></p>
 </article>
 </main>
 <script src="deseret.js"></script>
@@ -877,5 +860,5 @@ btn.addEventListener('click',function(e){
 });
 })();
 </script>
-</body>
+<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script></body>
 </html>
