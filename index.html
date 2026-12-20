@@ -626,7 +626,7 @@ function show(id,target){
 }
 function routeFromLocation(){
   var r=new URLSearchParams(location.search).get('route')||location.pathname;
-  show(ROUTES[r]||'not-found');
+  show(ROUTES[r]||ROUTES[r.replace(/\/$/,'')]||'not-found');
 }
 document.querySelectorAll('#library details.article-box').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#library details.article-box[open]').forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){
