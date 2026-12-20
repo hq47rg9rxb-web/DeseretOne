@@ -802,11 +802,11 @@ function speakScroll(){
 btn.addEventListener('click',function(){
   if(on){maryOff();return;}
   var wasOn=on;on=true;if(window.__cdOff)window.__cdOff();document.body.classList.add('mary-on');
-  i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');speakScroll();
+  do{i=Math.floor(Math.random()*MSGS.length);}while(i===window.__lastMsg);window.__lastMsg=i;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');btn.classList.add('twinkling');speakScroll();
 
 });
 document.addEventListener('click',function(e){if(!e.target.closest('#maryScroll'))return;
-  i=(i+1)%MSGS.length;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');speakScroll();
+  do{i=Math.floor(Math.random()*MSGS.length);}while(i===window.__lastMsg);window.__lastMsg=i;box.classList.remove('open');void box.offsetWidth;box.textContent=MSGS[i];box.classList.add('open');speakScroll();
 });
 })();
 </script>
