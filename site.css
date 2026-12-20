@@ -248,3 +248,55 @@ body.mary-on #maryScroll.open{display:block!important;animation:unroll .9s cubic
 /*mobileBoxesShorter*/
 @media(max-width:38rem){.cell-grid a{min-height:3.2rem;padding:.5rem}}
 body:not(.mary-on) #maryScroll,body:not(.mary-on) #witnessScroll{display:none!important;visibility:hidden!important}
+
+/*leftAttachedStack: mirror of right clock/disc/Genre stack*/
+.left-stack{position:fixed;top:0;left:calc(50% - 35rem - min(6rem,calc((100vw - 70rem)/2 + 3px)) + 3px);width:min(6rem,calc((100vw - 70rem)/2 + 3px));z-index:6;display:flex;flex-direction:column;align-items:stretch}
+.left-stack .deseret-frame,.left-stack .mary-frame{width:100%;border:3px solid #b9c2cf;background:#fff;display:flex;align-items:center;justify-content:center}
+.left-stack .deseret-frame{height:calc(4.6rem + 3px)}
+.left-stack .mary-frame{height:calc(7rem + 4px);margin-top:-3px;border-bottom:2px solid var(--line)}
+body:not(.mary-on) .left-stack .side-deseret{position:static!important;left:auto!important;top:auto!important;transform:none!important;max-width:100%;width:100%;height:100%;white-space:normal;text-align:center;background:none;border:0;padding:.3rem;font-size:.85rem;cursor:pointer}
+body:not(.mary-on) .left-stack .side-mary{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:min(5.2rem,calc(100% - .6rem))!important}
+body.mary-on .left-stack .deseret-frame{display:none!important}
+body.mary-on .left-stack .mary-frame{visibility:hidden;border-color:transparent;background:transparent}
+body.mary-on .left-stack .side-mary{visibility:visible}
+@media(max-width:80rem){
+ .left-stack,.left-stack .deseret-frame,.left-stack .mary-frame{display:contents}
+ body:not(.mary-on) .left-stack .side-deseret{position:fixed!important;left:.5rem!important;top:8rem!important;width:auto;height:auto;background:rgba(255,255,255,.92);border:2px solid #01a9f5;padding:.35em .55em;font-size:.75rem}
+ body:not(.mary-on) .left-stack .side-mary{position:fixed!important;left:.5rem!important;top:11rem!important;width:4.5rem!important}
+}
+@media(max-width:38rem){
+ body:not(.mary-on) .left-stack .side-mary{left:.5rem!important;bottom:3.4rem;top:auto!important;width:3.1rem!important}
+ body:not(.mary-on) .left-stack .side-deseret{left:.5rem!important;bottom:.7rem;top:auto!important;font-size:.7rem}
+ body.mary-on .left-stack .side-mary{position:fixed!important;left:4%;top:16%;width:5.5rem}
+}
+/*natureMode*/
+.left-stack .nature-frame{width:100%;height:calc(7rem + 4px);margin-top:-2px;border:3px solid #b9c2cf;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.side-nature{border:0;background:none;padding:0;cursor:pointer;width:100%;height:100%}
+.side-nature img{width:100%;height:100%;object-fit:cover;display:block}
+.nature-hills{display:none}
+body:not(.nature-on) #natureScroll{display:none!important}
+body.nature-on .page{visibility:hidden}
+body.nature-on .left-stack .deseret-frame,body.nature-on .left-stack .mary-frame{display:none!important}
+body.nature-on .left-stack .nature-frame{visibility:hidden;border-color:transparent;background:transparent}
+body.nature-on .nature-hills{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(72rem,100vw);max-height:55vh;object-fit:cover;z-index:5;pointer-events:none}
+body.nature-on #natureScroll.open{display:block!important;visibility:visible!important;position:fixed;left:50%;transform:translateX(-50%);top:18%;width:min(24rem,90vw);z-index:60;animation:unroll .9s cubic-bezier(.22,.9,.32,1);cursor:pointer}
+body.nature-on .side-stack .clock-frame,body.nature-on .music-types{display:none!important}
+@media(max-width:80rem){.left-stack .nature-frame{display:contents}.side-nature{position:fixed;left:.5rem;bottom:7rem;width:4.5rem;height:2.6rem;z-index:6;border:2px solid #b9c2cf;overflow:hidden}body.nature-on .side-nature{display:none}}
+/*natureScene*/
+body.nature-on .nature-hills{width:100vw;max-width:none;max-height:78vh;height:auto;object-fit:contain;bottom:0}
+.nature-clouds,.nature-birds{display:none}
+body.nature-on .nature-clouds{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.nature-clouds span{position:absolute;width:34vw;height:9vh;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);border-radius:50%;filter:blur(6px);animation:cloudmove 90s linear infinite}
+.nature-clouds span:nth-child(1){top:12%;left:-35vw}
+.nature-clouds span:nth-child(2){top:22%;left:-35vw;animation-duration:130s;animation-delay:-50s;width:26vw}
+.nature-clouds span:nth-child(3){top:6%;left:-35vw;animation-duration:110s;animation-delay:-80s;width:42vw}
+@keyframes cloudmove{to{transform:translateX(175vw)}}
+body.nature-on .nature-birds{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.nature-birds i{position:absolute;left:-4rem;width:1.6rem;height:.8rem;border-top:3px solid #234;border-radius:50%;animation:birdmove 38s linear infinite,birdflap .7s ease-in-out infinite alternate}
+.nature-birds i:nth-child(1){top:18%}
+.nature-birds i:nth-child(2){top:21%;animation-delay:-3s,-.2s;scale:.8}
+.nature-birds i:nth-child(3){top:15%;animation-delay:-7s,-.4s;scale:.65}
+.nature-birds i:nth-child(4){top:24%;animation-delay:-22s,-.1s;scale:.9}
+.nature-birds i:nth-child(5){top:20%;animation-delay:-28s,-.5s;scale:.55}
+@keyframes birdmove{to{transform:translateX(115vw) translateY(-4vh)}}
+@keyframes birdflap{from{clip-path:inset(0 0 45% 0)}to{clip-path:inset(45% 0 0 0)}}
