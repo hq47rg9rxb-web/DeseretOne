@@ -151,7 +151,7 @@ body.always-on.mary-on .rosary{display:block}
 
 /*rosaryNoOverlayCross*/.rosary .rosary-marker{display:none!important}
 
-/*maryBannerCaption*/.mary-banner-caption{display:none;text-align:center;font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:700;color:#000;font-size:1.7rem;letter-spacing:.02em;padding:.75rem 0}body.mary-on .mary-banner-caption{display:block}@media(max-width:38rem){.mary-banner-caption{font-size:.85rem}}
+/*maryBannerCaption*/.mary-banner-caption{display:none;text-align:center;font-family:'Times New Roman',Times,serif;font-style:normal;font-weight:700;color:#000;font-size:1.7rem;letter-spacing:.02em;padding:.75rem 0}body.mary-on .mary-banner-caption{display:block}@media(max-width:38rem){.mary-banner-caption{font-size:.85rem}}
 /*clockBannerButton*/.banner-time-btn{display:block!important;position:fixed!important;left:auto!important;right:calc(50% - 44rem);top:1rem;width:4.5rem;height:4.5rem;margin:0;padding:0;border:0;background:none;cursor:pointer;z-index:6;opacity:.85}.banner-time-btn img{width:100%;height:100%;display:block;object-fit:contain}.banner-time-btn[aria-pressed="true"]{opacity:1;filter:drop-shadow(0 0 .45rem rgba(255,190,90,.95))}@media(max-width:86rem){.banner-time-btn{right:.5rem;width:3.5rem;height:3.5rem}}
 /*centreSideMargins*/
 body:not(.mary-on) .side-deseret{left:max(calc((100vw - 72rem)/4),2.5rem)!important;transform:translateX(-50%);max-width:max(5rem,calc((100vw - 72rem)/2 - .5rem));white-space:normal;text-align:center}
