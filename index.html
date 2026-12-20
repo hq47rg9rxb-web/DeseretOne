@@ -604,6 +604,7 @@ function routeFromLocation(){
   var r=new URLSearchParams(location.search).get('route')||location.pathname;
   show(ROUTES[r]||'not-found');
 }
+document.querySelectorAll('#library details.article-box').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#library details.article-box[open]').forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){
   var lh=e.target.closest&&e.target.closest('#library .article h3');
   if(lh){lh.closest('.article').classList.toggle('open');return;}
