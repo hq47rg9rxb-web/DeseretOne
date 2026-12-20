@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Auto commit file changes",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				".vscode/auto-commit.sh"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
