@@ -2,11 +2,12 @@
 <h1>Add or edit article</h1>
 <label>GitHub token<input id=token type=password placeholder="Paste once, saved in this browser only"></label>
 <label>Existing article<select id=existing><option value="">New article</option></select></label>
-<button id=load type=button>Load for editing</button><button id=clear type=button>New / clear</button>
+<button id=load type=button>Load for editing</button><button id=clear type=button>New / clear</button><button id=toggleHide type=button>Hide / unhide selected</button>
 <label>Section<select id=section><option>Divine Science</option><option>Material Science</option><option>Conflict Law</option><option>Current Affairs</option><option>Library</option><option>History</option><option>About</option><option>Deseret Spelling System</option></select></label>
 <label>Title<input id=title></label>
 <label>Date<input id=date placeholder="DD/MM/YY"></label>
 <label>Image link<input id=image placeholder="https://..."></label>
+<label><input id=hidden type=checkbox style="width:auto"> Hidden (temporarily hide from site)</label>
 <label>Text<textarea id=text placeholder="Paragraphs separated by blank line"></textarea></label>
 <button id=go type=button>Publish new</button><button id=save type=button>Save changes to existing</button><p id=msg></p>
 <hr>
@@ -29,15 +30,15 @@ async function getJson(p){let r=await fetch(api(p),{headers:headers()});if(!r.ok
 async function putJson(p,list,sha,message){let body={message,content:encode(JSON.stringify(list,null,2))};if(sha)body.sha=sha;return fetch(api(p),{method:'PUT',headers:headers(),body:JSON.stringify(body)});}
 function toDisplay(d){let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?m[3]+'/'+m[2]+'/'+m[1].slice(2):(d||'');}
 function toIso(d){let m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(d.trim());return m?'20'+m[3]+'-'+m[2]+'-'+m[1]:d.trim();}
-function formArticle(){return{section:section.value,title:title.value,date:toIso(date.value),image:image.value,text:text.value};}
+function formArticle(){let a={section:section.value,title:title.value,date:toIso(date.value),image:image.value,text:text.value};if(hidden.checked)a.hidden=true;return a;}
 async function refreshArticles(){try{let r=await fetch('/articles.json?v='+Date.now());articles=await r.json();}catch(e){articles=[];}
-existing.innerHTML='<option value="">New article</option>'+articles.map((a,i)=>'<option value="'+i+'">'+a.title.replace(/</g,'&lt;')+' ('+toDisplay(a.date)+')</option>').join('');}
+existing.innerHTML='<option value="">New article</option>'+articles.map((a,i)=>'<option value="'+i+'">'+a.title.replace(/</g,'&lt;')+' ('+toDisplay(a.date)+')'+(a.hidden?' [hidden]':'')+'</option>').join('');}
 load.onclick=()=>{let i=existing.value;if(i===''){msg.textContent='Pick an existing article first.';return;}
 let a=articles[+i];editing=+i;editingKey=a.title+'|'+a.date;
 if(![...section.options].some(o=>o.value===a.section))section.add(new Option(a.section));
-section.value=a.section;title.value=a.title;date.value=toDisplay(a.date);image.value=a.image||'';text.value=a.text||'';
+section.value=a.section;title.value=a.title;date.value=toDisplay(a.date);image.value=a.image||'';text.value=a.text||'';hidden.checked=!!a.hidden;
 msg.textContent='Editing: '+a.title;};
-clear.onclick=()=>{editing=-1;editingKey='';existing.value='';title.value='';image.value='';text.value='';
+clear.onclick=()=>{editing=-1;editingKey='';existing.value='';title.value='';image.value='';text.value='';hidden.checked=false;
 date.value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'});msg.textContent='New article.';};
 go.onclick=async()=>{localStorage.setItem('ghToken',token.value);msg.textContent='Publishing...';
 let art=formArticle(),{sha,list}=await getJson('articles.json');list.unshift(art);
@@ -53,6 +54,14 @@ list[i]=art;
 let p=await putJson('articles.json',list,sha,'Edit article '+art.title);
 msg.textContent=p.ok?'Saved. Live in a minute.':'Failed '+p.status+' check token has repo contents write.';
 if(p.ok){editingKey=art.title+'|'+art.date;refreshArticles();}};
+toggleHide.onclick=async()=>{let i=existing.value;if(i===''){msg.textContent='Pick an existing article first.';return;}
+let a=articles[+i],key=a.title+'|'+a.date;localStorage.setItem('ghToken',token.value);msg.textContent=(a.hidden?'Unhiding...':'Hiding...');
+let{sha,list}=await getJson('articles.json');let j=list.findIndex(x=>x.title+'|'+x.date===key);if(j<0)j=+i;
+if(!list[j]){msg.textContent='Article not found. Reload and try again.';return;}
+if(list[j].hidden)delete list[j].hidden;else list[j].hidden=true;
+let p=await putJson('articles.json',list,sha,(list[j].hidden?'Hide article ':'Unhide article ')+list[j].title);
+msg.textContent=p.ok?(list[j].hidden?'Hidden. Live in a minute.':'Unhidden. Live in a minute.'):'Failed '+p.status+' check token has repo contents write.';
+if(p.ok){hidden.checked=!!list[j].hidden;await refreshArticles();existing.value=String(j);}};
 async function refreshLinks(){try{let r=await fetch('/links.json?v='+Date.now());if(!r.ok)return;let list=await r.json();
 links.innerHTML=list.map(l=>'<li><a href="'+l.url.replace(/"/g,'&quot;')+'">'+(l.title||l.url).replace(/</g,'&lt;')+'</a>'+(l.note?' - '+l.note.replace(/</g,'&lt;'):'')+'</li>').join('');}catch(e){}}
 addLink.onclick=async()=>{if(!linkUrl.value.trim()){linkMsg.textContent='Add a link first.';return;}
