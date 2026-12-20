@@ -144,7 +144,7 @@ body.fun-on.mary-on .rosary{display:block}
 #recentArticles>*{margin-top:0}#recentArticles .article-body{padding-top:0}
 #recentArticles{border:none;background:none}#recentArticles h2{background:#eef7fb;border:2px solid #b9c2cf;margin:0;padding:.6rem;text-align:center}#recentArticles .article-box{margin:0;border-top:none}
 #recentArticles{margin-top:0}#recentArticles h2{margin-bottom:0}#recentArticles .article-box:first-of-type{margin-top:0}
-</style>
+.articles-section{margin:0 0 1.2rem}.articles-heading{background:#eef7fb;border:2px solid #b9c2cf;margin:0;padding:.6rem;text-align:center;font-family:var(--sans)}.articles-section details.article-box{margin:0;border-top:0}.articles-section details.article-box summary{font-size:.9rem;font-weight:normal}.articles-section details.article-box summary a{color:inherit}</style>
 </head>
 <body>
 <button class="fun-btn" id="funButtons" type="button" aria-pressed="false">Fun Mode</button>
@@ -167,13 +167,7 @@ body.fun-on.mary-on .rosary{display:block}
     <a href="/" data-go="home" data-target="recentArticles">Recent Articles</a>
     <a href="/deseret-spelling-system/" data-go="deseret-alphabet">Deseret Spelling System</a>
   </nav>
-  <section class="box" id="recentArticles">
-    <h2>Recent Articles</h2>
-
-    <div class="box-body">
-      <p></p>
-    </div>
-  </section>
+  <section class="articles-section" id="recentArticles"><h2 class="articles-heading">Recent Articles</h2></section>
 </article>
 
 <article class="page" id="deseret-alphabet" hidden>
@@ -282,7 +276,6 @@ body.fun-on.mary-on .rosary{display:block}
       <p>Source - Deseret Alphabet Portal, deseretalphabet.org; University of Alabama Hoole Library, The Deseret First Book, Part I, 20 October 2014.</p>
     </div>
   </details>
-  <section class="box"><div class="box-body"><p></p></div></section>
 </article>
 
 <article class="page" id="divine-science" hidden>
@@ -293,14 +286,14 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 3</strong>: The three pillars of determining their trustworthiness are: moral character, predictive accuracy and retrospective accuracy.</p>
       <p>○ <strong>Tenet 4</strong>: Many miraculous events have been misrepresented by Catholics [In the Motherly apparitions, there is very little reference to the Papacy and only as much as one would expect in a purely devotional context; this is a key point in assessing claims.]</p>
   </div></section>
-  <section class="box"><div class="box-body"><p></p></div></section>
+  <section class="articles-section" data-articles-for="Divine Science"><h2 class="articles-heading">Articles</h2></section>
 </article>
 
 <article class="page" id="creation-science" hidden>
   <section class="box" id="cs-position"><h2>Material Science Position</h2><div class="box-body">
     <p>This site has a middle position between evolutionism and creationism, having a great respect towards both sides. While this site might endorse a certain position of one side, this does not entail a wholesale endorsement.</p>
   </div></section>
-  <section class="box"><div class="box-body"><p></p></div></section>
+  <section class="articles-section" data-articles-for="Material Science"><h2 class="articles-heading">Articles</h2></section>
 </article>
 
 <article class="page" id="conflict-law" hidden>
@@ -310,7 +303,7 @@ body.fun-on.mary-on .rosary{display:block}
       <p>○ <strong>Tenet 2</strong>: Taking land from an aggressor can be moral.</p>
       <p>○ <strong>Tenet 3</strong>: Harming civilians without significant security reasons is immoral.</p>
   </div></section>
-  <section class="box"><div class="box-body"><p></p></div></section>
+  <section class="articles-section" data-articles-for="Conflict Law"><h2 class="articles-heading">Articles</h2></section>
 </article>
 
 <article class="page" id="library" hidden>
@@ -593,7 +586,7 @@ body.fun-on.mary-on .rosary{display:block}
   <section class="box"><h2>History</h2><div class="box-body">
       </div></section>
   <section class="box"><h2>Reference</h2><div class="box-body"><p>No reference texts yet.</p></div></section>
-  <section class="box"><div class="box-body"><p></p></div></section>
+  <section class="articles-section" data-articles-for="History"><h2 class="articles-heading">Articles</h2></section>
 </article>
 
 <article class="page" id="about" hidden>
@@ -870,5 +863,5 @@ btn.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2192";b.prepend(a);});</script><script>show("creation-science");</script><script>fetch("/articles.json?v="+Date.now()).then(r=>r.json()).then(list=>{list.forEach(a=>{let box=document.createElement("details");box.className="article-box";box.innerHTML="<summary></summary><div class=article-body></div>";box.querySelector("summary").textContent=a.title+" - "+a.date.split("-").reverse().join("/").slice(0,8);let b=box.querySelector(".article-body");if(a.image){let i=document.createElement("img");i.src=a.image;i.style.width="11rem";i.style.height="8rem";i.style.objectFit="cover";i.style.borderRadius="50%";i.style.float="right";i.style.margin="0 0 1rem 1rem";i.style.shapeOutside="ellipse()";b.append(i);}a.text.split("\n\n").forEach(p=>{let e=document.createElement("p");e.textContent=p;b.append(e);});document.querySelectorAll("section").forEach(sec=>{if(sec.querySelector("h2")&&sec.querySelector("h2").textContent.trim()=="Articles"&&document.body.textContent.includes(a.section)||sec.id=="recentArticles")sec.append(box.cloneNode(true));});});}).catch(()=>{});</script></body>
+<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2192";b.prepend(a);});</script><script>show("creation-science");</script><script>fetch("/articles.json?v="+Date.now()).then(function(r){return r.json();}).then(function(list){list.forEach(function(a){var section=a.section==="Creation Science"?"Material Science":a.section;var slug=a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");var d=a.date.split("-");var date=d.length===3?d[2]+"/"+d[1]+"/"+d[0].slice(2):a.date;function makeBox(){var box=document.createElement("details");box.className="article-box";var summary=document.createElement("summary");var link=document.createElement("a");link.href="/articles/"+slug+"/";link.textContent=a.title;link.addEventListener("click",function(e){e.stopPropagation();});summary.appendChild(link);summary.appendChild(document.createTextNode(" - "+date));box.appendChild(summary);var body=document.createElement("div");body.className="article-body";if(a.image){var img=document.createElement("img");img.src=a.image;img.alt="";img.style.cssText="width:11rem;height:8rem;object-fit:cover;border-radius:50%;float:right;margin:0 0 1rem 1rem;shape-outside:ellipse()";body.appendChild(img);}a.text.split(String.fromCharCode(10,10)).forEach(function(p){if(!p.trim())return;var el=document.createElement("p");el.textContent=p;body.appendChild(el);});box.appendChild(body);return box;}var recent=document.getElementById("recentArticles");if(recent)recent.appendChild(makeBox());document.querySelectorAll("[data-articles-for]").forEach(function(sec){if(sec.getAttribute("data-articles-for")===section)sec.appendChild(makeBox());});});}).catch(function(){});</script></body>
 </html>
