@@ -159,3 +159,7 @@ body:not(.mary-on) .side-mary{left:max(calc((100vw - 72rem)/4),2.25rem)!importan
 .side-cd{right:max(calc((100vw - 72rem)/4),2.25rem)!important;transform:translateX(50%);width:min(7rem,max(4.5rem,calc((100vw - 72rem)/2 - .5rem)))!important;height:auto!important}
 .banner-time-btn{right:max(calc((100vw - 72rem)/4),1.75rem)!important;transform:translateX(50%);top:.05rem!important;width:min(4.5rem,max(3.5rem,calc((100vw - 72rem)/2 - .5rem)))!important;height:auto!important;aspect-ratio:1}
 @media(max-width:38rem){body:not(.mary-on) .side-deseret{left:.5rem!important;transform:none}body:not(.mary-on) .side-mary{left:.5rem!important;transform:none;width:4.5rem!important}.side-cd{right:.5rem!important;transform:none;width:4.5rem!important}.banner-time-btn{right:.5rem!important;transform:none;top:.05rem!important;width:3.5rem!important}}
+/*clockNearBanner*/
+.banner-time-btn{right:min(calc((100vw - 72rem)*.4),calc((100vw - 72rem)/2 - 1.65rem))!important;transform:translateX(50%);top:.8rem!important;width:3rem!important;height:3rem!important;aspect-ratio:1}
+@media(max-width:80rem){.banner-time-btn{right:.5rem!important;transform:none;width:3rem!important;height:3rem!important;top:.8rem!important}}
+@media(max-width:38rem){.banner-time-btn{right:.5rem!important;transform:none;width:2.6rem!important;height:2.6rem!important;top:1.3rem!important}}
