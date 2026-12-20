@@ -300,3 +300,8 @@ body.nature-on .nature-birds{display:block;position:fixed;inset:0;overflow:hidde
 .nature-birds i:nth-child(5){top:20%;animation-delay:-28s,-.5s;scale:.55}
 @keyframes birdmove{to{transform:translateX(115vw) translateY(-4vh)}}
 @keyframes birdflap{from{clip-path:inset(0 0 45% 0)}to{clip-path:inset(45% 0 0 0)}}
+
+/*natureDisc*/
+body.nature-on .side-stack .disc-frame{border-color:transparent;background:transparent;margin-top:4.6rem}
+@media(max-width:80rem){body.nature-on .side-stack .disc-frame{margin-top:0}}
+@media(max-width:38rem){body.nature-on .disc-box.side-stack{left:auto;right:.6rem;width:calc((100vw - 1.2rem)/3)}body.nature-on .side-stack .disc-frame{flex:1;margin:0;border-color:transparent;background:transparent}}
