@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Login - Deseret One</title><style>body{font-family:Arial;max-width:44rem;margin:2rem auto;padding:1rem}input,select,textarea{width:100%;margin:.3rem 0 1rem;padding:.6rem}textarea{height:16rem}button{padding:.7rem 1.2rem}</style></head><body>
+<h1>Add article</h1>
+<label>GitHub token<input id=token type=password placeholder="Paste once, saved in this browser only"></label>
+<label>Section<select id=section><option>Divine Science</option><option>Creation Science</option><option>Conflict Law</option><option>Library</option><option>History</option><option>About</option><option>Deseret Spelling System</option></select></label>
+<label>Title<input id=title></label>
+<label>Date<input id=date type=date></label>
+<label>Image link<input id=image placeholder="https://..."></label>
+<label>Text<textarea id=text placeholder="Paragraphs separated by blank line"></textarea></label>
+<button id=go>Publish</button><p id=msg></p>
+<script>
+token.value=localStorage.getItem('ghToken')||'';date.valueAsDate=new Date();
+go.onclick=async()=>{localStorage.setItem('ghToken',token.value);msg.textContent='Publishing...';
+let art={section:section.value,title:title.value,date:date.value,image:image.value,text:text.value};
+let api='https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/articles.json';
+let h={Authorization:'Bearer '+token.value,Accept:'application/vnd.github+json'};
+let r=await fetch(api,{headers:h});let sha='',list=[];
+if(r.ok){let j=await r.json();sha=j.sha;list=JSON.parse(atob(j.content.replace(/\n/g,'')));}
+list.unshift(art);
+let body={message:'Add article '+art.title,content:btoa(unescape(encodeURIComponent(JSON.stringify(list,null,2))))};if(sha)body.sha=sha;
+let p=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify(body)});
+msg.textContent=p.ok?'Published. Live in a minute.':'Failed '+p.status+' check token has repo contents write.';};
+</script></body></html>
