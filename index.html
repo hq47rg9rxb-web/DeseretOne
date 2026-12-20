@@ -805,8 +805,8 @@ function speakScroll(){
   if(!document.getElementById('maryYt').innerHTML)
     document.getElementById('maryYt').innerHTML='<iframe id="maryFrame" src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>';
   function hymnVol(v){var f=document.getElementById('maryFrame');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*');}
-  hymnVol(12);setTimeout(function(){hymnVol(12);},600);setTimeout(function(){hymnVol(12);},1600);
-  window.__maryAudio.onended=function(){hymnVol(100);};
+  [60,45,35,25].forEach(function(v,i){setTimeout(function(){hymnVol(v);},i*180);});setTimeout(function(){hymnVol(25);},1600);
+  window.__maryAudio.onended=function(){[35,45,55,70].forEach(function(v,i){setTimeout(function(){hymnVol(v);},i*220);});};
   window.__maryAudio.play().catch(function(){});
 }
 btn.addEventListener('click',function(){
