@@ -209,6 +209,7 @@ if(typeof YT!=='undefined'&&YT.Player)makePlayer();
 else{var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);}
 window.__cdOff=function(){if(ready&&playing)player.pauseVideo();playing=false;btn.classList.add('paused');};
 btn.addEventListener('click',function(){
+  if(document.body.classList.contains('nature-on')&&window.__natureDiscToggle){window.__natureDiscToggle();return;}
   if(document.body.classList.contains('mary-on')){maryNextSong();return;}
   if(!playing){btn.classList.add('spinning');btn.classList.remove('paused');}
   if(!ready){wantPlay=!wantPlay;if(!wantPlay)btn.classList.add('paused');return;}
@@ -328,9 +329,16 @@ window.addEventListener('load',fixScrollArrows);setInterval(fixScrollArrows,2000
 "Come forth into the light of things, let Nature be your teacher. - William Wordsworth, The Tables Turned, 1798"];
 var i=-1,btn=document.getElementById('natureBtn'),scr=document.getElementById('natureScroll');
 function next(){var n;do{n=Math.floor(Math.random()*Q.length)}while(n===i&&Q.length>1);i=n;scr.textContent=Q[i];scr.classList.remove('open');void scr.offsetWidth;scr.classList.add('open');}
-function off(){document.body.classList.remove('nature-on');if(scr)scr.classList.remove('open');document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}});}
+var NATURE_TRACK='eKFTSSKCzWA',naturePlaying=false;
+function natureHost(){var h=document.getElementById('natureYt');if(!h){h=document.createElement('div');h.id='natureYt';h.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';document.body.appendChild(h);}return h;}
+function natureCmd(func){var f=document.getElementById('natureFrame');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*');}
+function natureDiscState(){var cd=document.getElementById('cdPlayer');if(!cd)return;cd.classList.toggle('spinning',naturePlaying);cd.classList.toggle('paused',!naturePlaying);cd.setAttribute('aria-pressed',String(naturePlaying));cd.setAttribute('aria-label',naturePlaying?'Pause nature music':'Play nature music');}
+function natureDiscToggle(){var h=natureHost();if(!h.innerHTML){h.innerHTML='<iframe id="natureFrame" src="https://www.youtube.com/embed/'+NATURE_TRACK+'?autoplay=1&playsinline=1&rel=0&controls=0&enablejsapi=1&loop=1&playlist='+NATURE_TRACK+'&origin='+encodeURIComponent(location.origin)+'" allow="autoplay; encrypted-media"></iframe>';naturePlaying=true;}else if(naturePlaying){natureCmd('pauseVideo');naturePlaying=false;}else{natureCmd('playVideo');naturePlaying=true;}natureDiscState();}
+function natureDiscOff(){var h=document.getElementById('natureYt');if(h)h.innerHTML='';naturePlaying=false;var cd=document.getElementById('cdPlayer');if(cd){cd.classList.add('paused');cd.setAttribute('aria-pressed','false');cd.setAttribute('aria-label','Play music');}}
+window.__natureDiscToggle=natureDiscToggle;window.__natureDiscOff=natureDiscOff;
+function off(){natureDiscOff();document.body.classList.remove('nature-on');if(scr)scr.classList.remove('open');document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}});}
 window.__natureOff=off;
-if(btn)btn.addEventListener('click',function(){if(document.body.classList.contains('mary-on')&&window.__maryOff)window.__maryOff();document.body.classList.add('nature-on');next();});
+if(btn)btn.addEventListener('click',function(){if(document.body.classList.contains('mary-on')&&window.__maryOff)window.__maryOff();if(window.__cdOff)window.__cdOff();document.body.classList.add('nature-on');next();});
 if(scr)scr.addEventListener('click',next);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.logo-link,.logo,[data-go]'))off();},true);
 })();
