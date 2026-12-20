@@ -12,7 +12,7 @@ function show(id,target){
   window.scrollTo(0,0);
 }
 function routeFromLocation(){
-  var r=new URLSearchParams(location.search).get('route')||location.pathname;
+  var r=new URLSearchParams(location.search).get('route')||(location.hash?'/'+location.hash.slice(1):location.pathname);
   show(ROUTES[r]||ROUTES[r.replace(/\/$/,'')]||'not-found');
 }
 document.querySelectorAll('#library details.article-box').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#library details.article-box[open]').forEach(function(o){if(o!==d)o.open=false;});});});
@@ -281,3 +281,7 @@ window.addEventListener('load',fixScrollArrows);setInterval(fixScrollArrows,2000
 /*visionariesMaryModeCapture*/document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#witnessBtn,#witnessScroll')&&!document.body.classList.contains('mary-on')){var b=document.getElementById('maryBtn');if(b)b.click();}},true);
 ;
 /*funModeHome*/document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#funButtons')&&document.body.classList.contains('fun-on')){if(window.__maryOff)window.__maryOff();setTimeout(function(){location.href='/';},50);}},true);
+;/*stopAllVoices*/window.__stopAllVoices=function(){['__maryAudio','__witAudio'].forEach(function(k){if(window[k]){try{window[k].pause();window[k].currentTime=0;}catch(e){}}});if(window.speechSynthesis)speechSynthesis.cancel();};
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#funButtons')&&document.body.classList.contains('fun-on'))window.__stopAllVoices();},true);
+(function(){var orig=window.__maryOff;if(orig)window.__maryOff=function(){window.__stopAllVoices();orig();};})();
+;/*hashMary*/window.addEventListener('load',function(){if(location.hash==='#mary'){setTimeout(function(){var f=document.getElementById('funButtons');if(f&&!document.body.classList.contains('fun-on'))f.click();setTimeout(function(){var m=document.getElementById('maryBtn');if(m)m.click();},400);},400);}});
