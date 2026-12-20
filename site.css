@@ -61,18 +61,18 @@ button{font-family:var(--sans);font-size:1rem;background:#fff;color:var(--ink);b
 
 .banner-time-btn{position:fixed;left:calc(50% - 44.5rem);top:1rem;height:2.6rem;font-size:clamp(.65rem,.9vw,.95rem);white-space:nowrap;z-index:6}
 @media(max-width:86rem){.banner-time-btn{display:none}}
-.side-deseret{display:none;position:fixed;left:calc(50% - 44.5rem);font-size:clamp(.65rem,.9vw,.95rem);padding:.45em .7em;white-space:nowrap;top:8rem;z-index:5}
+.side-deseret{display:none;position:fixed;left:calc(50% - 36rem);transform:translateX(-50%);font-size:clamp(.65rem,.9vw,.95rem);padding:.45em .7em;white-space:nowrap;top:8rem;z-index:5}
 @media(max-width:86rem){.side-deseret{display:none!important}}
 body.always-on .side-deseret{display:block}
 body.always-on .side-cd{aspect-ratio:1;object-fit:contain;display:block}
-.side-cd{aspect-ratio:1;object-fit:contain;outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
+.side-cd{aspect-ratio:1;object-fit:contain;outline:none;display:none;position:fixed;right:calc(50% - 36rem);transform:translateX(50%);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
 .side-cd img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .6s}
 body.mary-on .side-cd img{animation:cdspin 7s linear infinite;filter:sepia(.72) saturate(1.85) hue-rotate(-8deg) brightness(1.05) contrast(1.02)}
 .side-cd.spinning img{animation:cdspin 7s linear infinite}
 .side-cd.paused img{animation-play-state:paused}
 @keyframes cdspin{to{transform:rotate(360deg)}}
 @media(max-width:86rem){.side-cd{aspect-ratio:1;object-fit:contain;display:none!important}}
-.side-mary{display:none;position:fixed;left:calc(50% - 44.5rem);top:12rem;width:7.5rem;background:none;border:0;padding:0;cursor:pointer;z-index:5;outline:none}
+.side-mary{display:none;position:fixed;left:calc(50% - 36rem);transform:translateX(-50%);top:12rem;width:7.5rem;background:none;border:0;padding:0;cursor:pointer;z-index:5;outline:none}
 .side-mary img{width:100%;display:block;opacity:.92}
 body.always-on .side-mary{display:block}
 @media(max-width:86rem){.side-mary{display:none!important}}
@@ -117,9 +117,9 @@ body.always-on.mary-on .rosary{display:block}
  .banner{display:block;height:3.2rem}
  .topbar{flex-wrap:wrap}
  .banner-time-btn{display:block!important;position:static;margin:.4rem 0}
- body.always-on .side-deseret{display:block!important;position:fixed;left:.5rem;bottom:5.5rem;top:auto;z-index:50}
- body.always-on .side-cd{aspect-ratio:1;object-fit:contain;display:block!important;position:fixed;right:.5rem;bottom:5.5rem;top:auto;z-index:50;width:4.5rem}
- body.always-on .side-mary{display:block!important;position:fixed;left:.5rem;bottom:9rem;top:auto;z-index:50;width:4.5rem}
+ body.always-on .side-deseret{display:block!important;position:fixed;left:.5rem;transform:none;bottom:5.5rem;top:auto;z-index:50}
+ body.always-on .side-cd{aspect-ratio:1;object-fit:contain;display:block!important;position:fixed;right:.5rem;transform:none;bottom:5.5rem;top:auto;z-index:50;width:4.5rem}
+ body.always-on .side-mary{display:block!important;position:fixed;left:.5rem;transform:none;bottom:9rem;top:auto;z-index:50;width:4.5rem}
  body.always-on .mary-scroll{display:block!important;position:fixed;left:.5rem;right:.5rem;bottom:14rem;top:auto;width:auto;z-index:50}
  body.always-on.mary-on .rosary{display:block!important;position:fixed;right:.5rem;bottom:10rem;top:auto;z-index:50;width:4rem}
  .banner-text{font-size:1rem}
