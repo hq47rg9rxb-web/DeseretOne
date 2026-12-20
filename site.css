@@ -208,3 +208,4 @@ body.mary-on .side-stack .disc-frame{margin-top:4.6rem}
 .side-stack .music-types{margin-top:0;border-top:0}
 @media(max-width:80rem){.side-stack .disc-frame{height:auto;border-bottom:3px solid #b9c2cf}.side-stack .music-types{margin-top:-3px;border-top:3px solid #b9c2cf}}
 /*genreNoOutline*/.music-types select{border:0!important;outline:0!important;box-shadow:none!important;background:transparent}
+/*genreFont*/.music-types select{font-family:'Arial Narrow',Arial,sans-serif}
