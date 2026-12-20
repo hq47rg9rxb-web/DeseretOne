@@ -345,3 +345,8 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 @media(max-width:38rem){.topbar .logo-link{width:7rem;flex-basis:7rem}}
 
 /*natureOwnWords*/body.nature-on #natureScroll.open{transform:translate(calc(-50% + var(--nx,0vw)),var(--ny,0vh))!important;transition:transform 1.4s cubic-bezier(.22,.9,.32,1)}body.nature-on #natureScroll.open.placed{animation:none}
+
+/*natureSecondScroll*/body:not(.nature-on) #natureScroll2{display:none!important}body.nature-on #natureScroll2.open{display:block!important;visibility:visible!important;position:fixed;left:22%;top:24%;width:min(17rem,40vw);z-index:59;cursor:pointer;transform:translate(calc(-50% + var(--mx,0vw)),var(--my,0vh))!important;transition:transform 1.4s cubic-bezier(.22,.9,.32,1);animation:unrollCentred .9s cubic-bezier(.22,.9,.32,1)}body.nature-on #natureScroll2.open.placed{animation:none}@media(max-width:38rem){body.nature-on #natureScroll2.open{left:26%;top:56%;width:min(13rem,46vw)}}
+
+/*mobileNatureOnly*/.mobile-nature{display:none}
+@media(max-width:38rem){html,body{overflow:hidden!important;height:100%}.mobile-nature{display:block;position:fixed;inset:0;z-index:9999;background:#87bfe8}.mobile-nature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mobile-nature p{position:absolute;top:1.2rem;left:1rem;right:1rem;margin:0;text-align:center;color:#fff;font-weight:700;font-size:1.35rem;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.8);z-index:1}}
