@@ -136,6 +136,7 @@ body.fun-on.mary-on .rosary{display:block}
  body.fun-on.mary-on .rosary{display:block!important;position:fixed;right:.5rem;bottom:10rem;top:auto;z-index:50;width:4rem}
  .banner-text{font-size:1rem}
 }
+.library-body{position:relative}.scroll-arrow{position:sticky;bottom:.2rem;float:right;background:#fff;border:1px solid #b9c2cf;padding:.1rem .4rem;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -862,5 +863,5 @@ btn.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script></body>
+<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2193";b.prepend(a);});</script></body>
 </html>
