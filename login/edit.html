@@ -2,6 +2,6 @@
 <h1>Edit page</h1><input id=tok type=password placeholder="GitHub token"><button id=load>Load</button><button id=save>Save</button><p id=msg></p><iframe id=fr></iframe>
 <script>
 let sha,path='index.html';tok.value=localStorage.ghToken||'';
-load.onclick=async()=>{localStorage.ghToken=tok.value;let r=await fetch('https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/'+path,{headers:{Authorization:'Bearer '+tok.value}}),j=await r.json();sha=j.sha;let html=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));fr.srcdoc=html;fr.onload=()=>{fr.contentDocument.designMode='on';msg.textContent='Click text to edit, then Save.'}};
+load.onclick=async()=>{localStorage.ghToken=tok.value;let r=await fetch('https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/'+path,{headers:{Authorization:'Bearer '+tok.value}}),j=await r.json();sha=j.sha;let html=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));fr.srcdoc=html;setTimeout(()=>{fr.contentDocument.designMode='on';msg.textContent='Click text to edit, then Save.'},500)};
 save.onclick=async()=>{let html='<!doctype html>\n'+fr.contentDocument.documentElement.outerHTML;let r=await fetch('https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+tok.value,'Content-Type':'application/json'},body:JSON.stringify({message:'Edit page',content:btoa(unescape(encodeURIComponent(html))),sha})});msg.textContent=r.ok?'Saved. Live in 1-2 mins.':'Failed '+r.status};
 </script>
