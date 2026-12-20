@@ -305,3 +305,12 @@ body.nature-on .nature-birds{display:block;position:fixed;inset:0;overflow:hidde
 body.nature-on .side-stack .disc-frame{border-color:transparent;background:transparent;margin-top:4.6rem}
 @media(max-width:80rem){body.nature-on .side-stack .disc-frame{margin-top:0}}
 @media(max-width:38rem){body.nature-on .disc-box.side-stack{left:auto;right:.6rem;width:calc((100vw - 1.2rem)/3)}body.nature-on .side-stack .disc-frame{flex:1;margin:0;border-color:transparent;background:transparent}}
+/*natureTouchBannerBirdsSky*/
+body.nature-on .nature-hills{top:4.6rem;bottom:auto;width:100vw;max-width:none;height:auto;max-height:none;object-fit:contain}
+body.nature-on .nature-birds{top:4.6rem;bottom:auto;height:calc(100vw * .2)}
+.nature-birds i:nth-child(1){top:35%}
+.nature-birds i:nth-child(2){top:48%}
+.nature-birds i:nth-child(3){top:22%}
+.nature-birds i:nth-child(4){top:60%}
+.nature-birds i:nth-child(5){top:42%}
+@media(max-width:38rem){body.nature-on .nature-hills{top:2.6rem}body.nature-on .nature-birds{top:2.6rem}}
