@@ -245,3 +245,6 @@ body.mary-on #maryScroll.open{display:block!important;animation:unroll .9s cubic
  .cell-grid a{min-height:4.2rem;padding:.6rem;font-size:.95rem;border:2px solid #b9c2cf}
  .box,details.article-box{margin:0 0 .6rem}
 }
+/*mobileBoxesShorter*/
+@media(max-width:38rem){.cell-grid a{min-height:3.2rem;padding:.5rem}}
+body:not(.mary-on) #maryScroll,body:not(.mary-on) #witnessScroll{display:none!important;visibility:hidden!important}
