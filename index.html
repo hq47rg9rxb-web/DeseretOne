@@ -115,12 +115,11 @@ body.fun-on.mary-on .rosary{display:block}
 @media(max-width:62rem){.banner{display:none}}
 @media(max-width:38rem){.wrap{padding-top:1rem}.topbar{padding-bottom:1rem}.cell-grid{grid-template-columns:repeat(2,1fr)}.cell-grid a{min-height:5rem;font-size:1rem}.logo{height:1.7rem}}
 
-#library .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
-#library .article{margin:0}
-#library .article h3{cursor:pointer}
-#library .article:not(.open) .library-body{display:none}
-#library .article.open{grid-column:1/-1}
-@media(max-width:38rem){#library .grid{grid-template-columns:1fr}}
+#library{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+#library>.box{grid-column:1/-1}
+#library details.article-box{margin:0}
+#library details.article-box[open]{grid-column:1/-1}
+@media(max-width:38rem){#library{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
