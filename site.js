@@ -157,7 +157,8 @@ routeFromLocation();
 
 (function(){
 var player=null,ready=false,playing=false,started=false,track=0;
-var TRACKS=['OUh6l_bUDwk','V7oa-DRX730','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'];
+var PLAYLISTS={motivational:['OUh6l_bUDwk','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'],reflective:['1btD6gXM0Hg','ZVgHPSyEIqk']};
+var musicType='motivational',TRACKS=PLAYLISTS[musicType];
 var MARY_TRACKS=['Q5lf2ColqEE','Y98Ic6GfeuI','PTw3hH3UrPM','q4d-MvKyafc','LkyMGgLpmKU'];var maryTrack=0;
 function maryNextSong(){
   var host=document.getElementById('maryYt');if(!host)return;
@@ -176,6 +177,19 @@ function maryNextSong(){
 window.__maryNextSong=maryNextSong;
 var btn=document.getElementById('cdPlayer');
 var wantPlay=false;
+function setMusicType(type){
+  if(!PLAYLISTS[type]||type===musicType)return;
+  musicType=type;TRACKS=PLAYLISTS[type];track=0;
+  var bs=document.querySelectorAll('.music-type');
+  for(var k=0;k<bs.length;k++){var on=bs[k].getAttribute('data-music-type')===type;bs[k].classList.toggle('active',on);bs[k].setAttribute('aria-pressed',String(on));}
+  if(ready&&player){
+    if(playing){player.loadVideoById(TRACKS[0]);}
+    else{try{player.cueVideoById(TRACKS[0]);}catch(e){}started=false;btn.classList.add('paused');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play music');}
+  }else{started=false;}
+}
+var typeBtns=document.querySelectorAll('.music-type');
+for(var t=0;t<typeBtns.length;t++){(function(b){b.addEventListener('click',function(){setMusicType(b.getAttribute('data-music-type'));});})(typeBtns[t]);}
+window.__musicType=function(){return musicType;};
 function makePlayer(){
   if(player||typeof YT==='undefined'||!YT.Player)return;
   player=new YT.Player('ytHidden',{height:'1',width:'1',videoId:TRACKS[0],
