@@ -148,3 +148,5 @@ body.fun-on.mary-on .rosary{display:block}
 
 /*maryCandleImg*/.mary-candle{width:9rem;height:10.7rem;right:calc(18% + 6.9rem);top:calc(24% + 2.2rem)}.mary-candle .candle-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.mary-candle .candle-flame-wrap{position:absolute;left:46%;top:8.2%;width:1.15rem;height:2rem;transform:translate(-50%,-92%);pointer-events:none;transition:opacity .35s}.mary-candle .candle-flame-wrap svg{width:100%;height:100%;overflow:visible}.mary-candle.unlit .candle-flame-wrap{opacity:0}.mary-candle.unlit .candle-img{filter:brightness(.93) saturate(.88)}@media(max-width:38rem){.mary-candle{width:6.5rem;height:7.7rem;right:calc(5% + 4.6rem);top:calc(38% + 5.2rem)}}
 /*witnessUnfurlLikeMary*/body.mary-on #witnessScroll.open{animation:unroll .9s cubic-bezier(.22,.9,.32,1)}
+
+/*rosaryNoOverlayCross*/.rosary .rosary-marker{display:none!important}
