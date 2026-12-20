@@ -137,6 +137,7 @@ body.fun-on.mary-on .rosary{display:block}
  .banner-text{font-size:1rem}
 }
 .library-body{position:relative}.scroll-arrow{position:sticky;bottom:.2rem;float:right;background:#fff;border:1px solid #b9c2cf;padding:.1rem .4rem;font-size:.8rem}
+@media(max-width:38rem){.box h2,.article-box summary{font-size:1rem}.topic-grid a{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -863,5 +864,5 @@ btn.addEventListener('click',function(e){
 });
 })();
 </script>
-<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2193";b.prepend(a);});</script><script>fetch("/articles.json").then(r=>r.json()).then(list=>{list.forEach(a=>{let box=document.createElement("details");box.className="article-box";box.innerHTML="<summary></summary><div class=article-body></div>";box.querySelector("summary").textContent=a.title+" - "+a.date+" - "+a.section;let b=box.querySelector(".article-body");if(a.image){let i=document.createElement("img");i.src=a.image;i.style.maxWidth="100%";b.append(i);}a.text.split(/\n\s*\n/).forEach(p=>{let e=document.createElement("p");e.textContent=p;b.append(e);});let recent=document.getElementById("recentArticles");if(recent){recent.querySelector(".article-body")?.remove();recent.append(box);}});}).catch(()=>{});</script></body>
+<script>/*funOffRestore*/document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".fun-btn")&&!document.body.classList.contains("fun-on")){var b=document.querySelector(".side-deseret");if(b&&/English/.test(b.textContent))b.click();}});</script><script>document.querySelectorAll(".library-body").forEach(function(b){var a=document.createElement("div");a.className="scroll-arrow";a.textContent="Scroll \u2193";b.prepend(a);});</script><script>fetch("/articles.json?v="+Date.now()).then(r=>r.json()).then(list=>{list.forEach(a=>{let box=document.createElement("details");box.className="article-box";box.innerHTML="<summary></summary><div class=article-body></div>";box.querySelector("summary").textContent=a.title+" - "+a.date;let b=box.querySelector(".article-body");if(a.image){let i=document.createElement("img");i.src=a.image;i.style.maxWidth="100%";b.append(i);}a.text.split("\n\n").forEach(p=>{let e=document.createElement("p");e.textContent=p;b.append(e);});document.querySelectorAll("section").forEach(sec=>{if(sec.textContent.includes(a.section+" Position")||sec.id=="recentArticles")sec.append(box.cloneNode(true));});});}).catch(()=>{});</script></body>
 </html>
