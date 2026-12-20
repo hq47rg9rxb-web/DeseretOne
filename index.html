@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deseret One</title>
+<meta name="description" content="Deseret spelling system, divine science, creation science, conflict law, library of reference texts and history.">
+<link rel="canonical" href="https://deseret.one/">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -806,7 +808,7 @@ function speakScroll(){
     document.getElementById('maryYt').innerHTML='<iframe id="maryFrame" src="https://www.youtube.com/embed/Y98Ic6GfeuI?autoplay=1&playsinline=1&rel=0&controls=0&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>';
   function hymnVol(v){var f=document.getElementById('maryFrame');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*');}
   [60,45,35,25].forEach(function(v,i){setTimeout(function(){hymnVol(v);},i*180);});setTimeout(function(){hymnVol(25);},1600);
-  window.__maryAudio.onended=function(){[35,45,55,70].forEach(function(v,i){setTimeout(function(){hymnVol(v);},i*220);});};
+  window.__maryAudio.onended=function(){[30,36,42,48,55,62,70].forEach(function(v,i){setTimeout(function(){hymnVol(v);},i*260);});};
   window.__maryAudio.play().catch(function(){});
 }
 btn.addEventListener('click',function(){
