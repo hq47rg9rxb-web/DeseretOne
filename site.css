@@ -193,3 +193,13 @@ body.mary-on .side-stack .disc-frame{border-color:transparent;background:transpa
 @media(max-width:80rem){.disc-box.side-stack{left:auto;right:.5rem;top:auto;bottom:5.5rem;width:5rem;min-width:0}.side-stack .clock-frame{height:3.6rem}.side-stack .banner-time-btn{width:2.6rem!important;height:2.6rem!important}.side-stack .music-type{font-size:.68rem;padding:.28em .2em}body.mary-on .side-stack .disc-frame{margin-top:0}}
 .side-stack .music-type-select{width:100%;font:inherit;font-size:.85rem;padding:.35em .4em;color:#01a9f5;background:#fff;border:1px solid #01a9f5;border-radius:.3rem;cursor:pointer}
 @media(max-width:80rem){.side-stack .music-type-select{font-size:.72rem}}
+/*discLibraryAlign*/
+.side-stack .clock-frame{height:calc(4.6rem + 3px)}
+.side-stack .disc-frame{height:calc(7rem + 3px);aspect-ratio:auto}
+body.mary-on .side-stack .disc-frame{margin-top:4.6rem}
+@media(max-width:80rem){.side-stack .clock-frame{height:3.6rem}.side-stack .disc-frame{height:auto;aspect-ratio:1}body.mary-on .side-stack .disc-frame{margin-top:0}}
+/*narrowSideStackBlackDropdown*/
+.disc-box.side-stack{width:min(6rem,calc((100vw - 70rem)/2 + 3px));min-width:0}
+.side-stack .music-type-select{color:#000;border:1px solid #000;outline:none;box-shadow:none}
+.side-stack .music-type-select:focus,.side-stack .music-type-select:focus-visible{color:#000;border-color:#000;outline:none;box-shadow:none}
+@media(max-width:80rem){.disc-box.side-stack{width:5rem}}
