@@ -1,16 +1,20 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Login - Deseret One</title><style>body{font-family:Arial;max-width:44rem;margin:2rem auto;padding:1rem}input,select,textarea{width:100%;margin:.3rem 0 1rem;padding:.6rem}textarea{height:16rem}button{padding:.7rem 1.2rem}</style></head><body>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Login - Deseret One</title><style>body{font-family:Arial;max-width:44rem;margin:2rem auto;padding:1rem}input,select,textarea{width:100%;margin:.3rem 0 1rem;padding:.6rem}textarea{height:16rem}button{padding:.7rem 1.2rem}#recentArticles .article-box summary{font-size:.9rem;font-weight:normal}
+@media(max-width:38rem){.banner-calvin{left:29.5%!important}.banner-mary{left:30%!important}.banner-skull{left:70%!important}.banner-carson{left:70.5%!important}.banner-text{font-size:.85rem}}
+#recentArticles{padding:0}#recentArticles .article-box{margin:.3rem 0}
+#recentArticles>*{margin-top:0}#recentArticles .article-body{padding-top:0}
+</style></head><body>
 <h1>Add article</h1>
 <label>GitHub token<input id=token type=password placeholder="Paste once, saved in this browser only"></label>
 <label>Section<select id=section><option>Divine Science</option><option>Creation Science</option><option>Conflict Law</option><option>Library</option><option>History</option><option>About</option><option>Deseret Spelling System</option></select></label>
 <label>Title<input id=title></label>
-<label>Date<input id=date type=date></label>
+<label>Date<input id=date placeholder="DD/MM/YY"></label>
 <label>Image link<input id=image placeholder="https://..."></label>
 <label>Text<textarea id=text placeholder="Paragraphs separated by blank line"></textarea></label>
 <button id=go>Publish</button><p id=msg></p>
 <script>
-token.value=localStorage.getItem('ghToken')||'';date.valueAsDate=new Date();
+token.value=localStorage.getItem('ghToken')||'';date.value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'});
 go.onclick=async()=>{localStorage.setItem('ghToken',token.value);msg.textContent='Publishing...';
-let art={section:section.value,title:title.value,date:date.value,image:image.value,text:text.value};
+let art={section:section.value,title:title.value,date:date.value.split("/").reverse().join("-").replace(/^(\d\d)-/,"20$1-"),image:image.value,text:text.value};
 let api='https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/articles.json';
 let h={Authorization:'Bearer '+token.value,Accept:'application/vnd.github+json'};
 let r=await fetch(api,{headers:h});let sha='',list=[];
