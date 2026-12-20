@@ -813,6 +813,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#maryScroll'
 <script>
 (function(){
 var btn=document.getElementById('rosaryBtn');if(!btn)return;
+var PRAYERS={"Our Father": "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.", "Hail Mary": "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.", "Glory Be": "Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.", "Hail Holy Queen": "Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us. And after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary."};
 var CREED='I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.',marker=document.getElementById('rosaryMarker'),label=document.getElementById('rosaryCount'),n=0,STEPS=[[50.3,91.0],[49.5,70.4],[49.5,70.4],[49.5,70.4],[49.5,52.3],[75.7,40.1],[89.9,30.8],[93.2,18.9],[83.4,8.1],[61.2,3.0],[36.1,3.8],[17.2,10.7],[6.2,21.6],[6.8,32.6],[22.1,41.5],[49.5,52.3],[50.3,91.0],[50.3,91.0]];
 btn.addEventListener('click',function(e){
   if(e.target.classList.contains('creed-q')){var f=btn.querySelector('.creed-full');if(f)f.hidden=!f.hidden;return;}
@@ -824,7 +825,9 @@ btn.addEventListener('click',function(e){
   marker.style.borderRadius=(n===0||n>=16)?'0':'50%';
   marker.style.transform='rotate('+[0,0,0,0,0,-38,-62,-82,-104,-128,128,104,82,62,38,0,0,0][n]+'deg)';
   var say=n===0?'Sign of the Cross and Creed<span class="creed-full">'+CREED+'</span>':n===1?'Our Father':n===2?'Hail Mary':n===3?'Glory Be':n===4?'Announce the mystery and Our Father':n<=14?'Hail Mary '+(n-4)+' / 10':n===15?'Glory Be':n===16?'Hail Holy Queen':'Sign of the Cross';
-  label.innerHTML='Say:<br>'+say;
+  var title=say.replace(/<span[\s\S]*$/,'');
+  var body=n===0?CREED:(PRAYERS[title.replace(/ \d+ \/ 10$/,'')]||'');
+  label.innerHTML='Say:<br>'+title+(body?'<span class="creed-full">'+body+'</span>':'');
 });
 })();
 </script>
