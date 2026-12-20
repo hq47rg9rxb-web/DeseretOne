@@ -139,3 +139,5 @@ body.fun-on.mary-on .rosary{display:block}
 @media(max-width:38rem){.library-body{padding:1.2rem 1rem 1.6rem!important}}
 
 /*witnessBottomFade2*/.side-witness img{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}
+
+.library-body{padding-top:.3rem!important;padding-bottom:.5rem!important}
