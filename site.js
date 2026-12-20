@@ -318,17 +318,10 @@ window.addEventListener('load',fixScrollArrows);setInterval(fixScrollArrows,2000
 ;/*alwaysOn*/document.body.classList.add('always-on');
 ;/*maryScrollHomeFix*/(function(){function off(){if(window.__stopAllVoices)window.__stopAllVoices();document.body.classList.remove('mary-on');['maryScroll','witnessScroll'].forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('open');});var b=document.getElementById('maryBtn');if(b)b.classList.remove('twinkling');var y=document.getElementById('maryYt');if(y)y.innerHTML='';}window.__maryOff=off;window.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('.logo,[data-go]'))off();},true);})();
 /*natureMode*/
-(function(){var Q=[
-"Nature never did betray the heart that loved her. - William Wordsworth, Tintern Abbey, 1798",
-"In wildness is the preservation of the world. - Henry David Thoreau, Walking, 1862",
-"The clearest way into the Universe is through a forest wilderness. - John Muir, journal, 1890",
-"Adopt the pace of nature: her secret is patience. - Ralph Waldo Emerson, journal, 1840",
-"To see a World in a Grain of Sand, and a Heaven in a Wild Flower. - William Blake, Auguries of Innocence, c. 1803",
-"Heaven is under our feet as well as over our heads. - Henry David Thoreau, Walden, 1854",
-"The world is charged with the grandeur of God. - Gerard Manley Hopkins, God's Grandeur, 1877",
-"Come forth into the light of things, let Nature be your teacher. - William Wordsworth, The Tables Turned, 1798"];
+(function(){var Q=["1. I faced rejection. I chose to take risks in a way that often worked but this time it did not.", "2. I was numb to the situation. I wasn't surprised given the nature of the decision was a risk.", "3. I felt unusually confident the next week and a bit. I thought I was unstoppable despite the obvious. I felt I still had a chance and that kept me going.", "4. Over time the confidence faced and I ended up in a deep depression. Misery of miseries - I had nowhere to go.", "5. I started telling my friends but I feel it got to a point where it was annoying. I didn't want them to associate me with it.", "6. I got into drugs, not because of the situation necessarily, but because it gave me something to look forward to and I had found plugs after having lazily searched over the months.", "7. This only worsened my situation. I didn't really even feel happy on them apart from short bursts. It didn't really affect my life though as I had become better at budgeting."];
+var P=[[0,0],[3,.6],[6,1.8],[7.5,4.2],[4.5,7.2],[.5,9],[-3.5,7.8]];
 var i=-1,btn=document.getElementById('natureBtn'),scr=document.getElementById('natureScroll');
-function next(){var n;do{n=Math.floor(Math.random()*Q.length)}while(n===i&&Q.length>1);i=n;scr.textContent=Q[i];scr.classList.remove('open');void scr.offsetWidth;scr.classList.add('open');}
+function next(){i=(i+1)%Q.length;scr.textContent=Q[i];scr.style.setProperty('--nx',P[i][0]+'vw');scr.style.setProperty('--ny',P[i][1]+'vh');if(!scr.classList.contains('open')){scr.classList.add('open');setTimeout(function(){scr.classList.add('placed')},950);}}
 var NATURE_TRACK='eKFTSSKCzWA',naturePlaying=false,naturePlayer=null,natureReady=false,natureWant=false;
 function natureHost(){var h=document.getElementById('natureYt');if(!h){h=document.createElement('div');h.id='natureYt';h.style.cssText='position:fixed;left:-9999px;top:0;width:200px;height:113px;overflow:hidden;pointer-events:none';document.body.appendChild(h);}return h;}
 function natureDiscState(){var cd=document.getElementById('cdPlayer');if(!cd)return;cd.classList.toggle('spinning',naturePlaying);cd.classList.toggle('paused',!naturePlaying);cd.setAttribute('aria-pressed',String(naturePlaying));cd.setAttribute('aria-label',naturePlaying?'Pause nature music':'Play nature music');}
@@ -339,7 +332,7 @@ function natureDiscOff(){natureWant=false;if(naturePlayer&&natureReady){try{natu
 window.__natureDiscToggle=natureDiscToggle;window.__natureDiscOff=natureDiscOff;
 function off(){natureDiscOff();document.body.classList.remove('nature-on');if(scr)scr.classList.remove('open');document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}});}
 window.__natureOff=off;
-if(btn)btn.addEventListener('click',function(){if(document.body.classList.contains('mary-on')&&window.__maryOff)window.__maryOff();if(window.__cdOff)window.__cdOff();document.body.classList.add('nature-on');next();});
+if(btn)btn.addEventListener('click',function(){if(document.body.classList.contains('mary-on')&&window.__maryOff)window.__maryOff();if(window.__cdOff)window.__cdOff();document.body.classList.add('nature-on');i=-1;scr.classList.remove('placed');next();});
 if(scr)scr.addEventListener('click',next);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.logo-link,.logo,[data-go]'))off();},true);
 })();
