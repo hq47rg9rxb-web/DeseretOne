@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Spelling System | Deseret One','divine-science':'Divine Science | Deseret One','creation-science':'Material Science | Deseret One','conflict-law':'Conflict Law | Deseret One','library':'Library | Deseret One','history':'History | Deseret One','about':'About | Deseret One','not-found':'Page Not Found | Deseret One'};
-var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/deseret-system-project':'deseret-alphabet','/deseret-spelling-system':'deseret-alphabet','/learn':'deseret-alphabet','/divine-science':'divine-science','/divinology':'divine-science','/creation-science':'creation-science','/conflict-law':'conflict-law','/library':'library','/history':'history','/about':'about'};
+var TITLES={'home':'Deseret One','deseret-alphabet':'Deseret Spelling System | Deseret One','divine-science':'Divine Science | Deseret One','creation-science':'Material Science | Deseret One','conflict-law':'Conflict Law | Deseret One','library':'Library | Deseret One','history':'History | Deseret One','about':'About | Deseret One','current-affairs':'Current Affairs | Deseret One','not-found':'Page Not Found | Deseret One'};
+var ROUTES={'/':'home','/home':'home','/deseret-alphabet':'deseret-alphabet','/deseret-system-project':'deseret-alphabet','/deseret-spelling-system':'deseret-alphabet','/learn':'deseret-alphabet','/divine-science':'divine-science','/divinology':'divine-science','/creation-science':'creation-science','/conflict-law':'conflict-law','/library':'library','/history':'history','/about':'about','/current-affairs':'current-affairs'};
 function show(id,target){
   if(!document.getElementById(id))id='not-found';
   document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==id;});
