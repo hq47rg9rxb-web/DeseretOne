@@ -150,3 +150,5 @@ body.fun-on.mary-on .rosary{display:block}
 /*witnessUnfurlLikeMary*/body.mary-on #witnessScroll.open{animation:unroll .9s cubic-bezier(.22,.9,.32,1)}
 
 /*rosaryNoOverlayCross*/.rosary .rosary-marker{display:none!important}
+
+/*maryBannerCaption*/.mary-banner-caption{display:none;text-align:center;font-weight:700;color:#000;font-size:1.4rem;letter-spacing:.02em;margin-top:-.5rem;padding:0 0 .75rem}body.mary-on .mary-banner-caption{display:block}@media(max-width:38rem){.mary-banner-caption{font-size:1rem}}
