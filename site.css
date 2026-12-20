@@ -337,3 +337,9 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 .nature-butterflies i:nth-child(5){left:68%;top:55%;--bf:#9b7fe8;animation-duration:27s;animation-delay:-21s;scale:.9}
 .nature-butterflies i:nth-child(6){left:80%;top:72%;--bf:#e85d4d;animation-duration:31s;animation-delay:-13s;scale:.75}
 @media(max-width:38rem){body.nature-on .nature-butterflies{top:28vh}.nature-butterflies i{scale:.75}}
+/*natureMountainImage*/body.nature-on .nature-hills{top:4.6rem;width:100vw;height:auto;object-fit:contain}body.nature-on .nature-birds{height:12vw}body.nature-on .nature-clouds{height:14vw;bottom:auto}
+@media(max-width:38rem){body.nature-on .nature-hills{top:2.6rem}}
+
+/*logoCentredInBox*/.topbar .logo-link{justify-content:center!important;margin-left:auto;margin-right:auto}
+/*logoEqualWhitespace*/.topbar .logo-link{width:13.5rem;flex:0 0 13.5rem;justify-content:center!important}
+@media(max-width:38rem){.topbar .logo-link{width:7rem;flex-basis:7rem}}
