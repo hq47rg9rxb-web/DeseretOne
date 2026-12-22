@@ -37,8 +37,9 @@ load.onclick=()=>{let i=existing.value;if(i===''){msg.textContent='Pick an exist
 let a=articles[+i];editing=+i;editingKey=a.title+'|'+a.date;
 if(![...section.options].some(o=>o.value===a.section))section.add(new Option(a.section));
 section.value=a.section;title.value=a.title;date.value=toDisplay(a.date);image.value=a.image||'';text.value=a.text||'';hidden.checked=!!a.hidden;
+go.style.display='none';
 msg.textContent='Editing: '+a.title;};
-clear.onclick=()=>{editing=-1;editingKey='';existing.value='';title.value='';image.value='';text.value='';hidden.checked=false;
+clear.onclick=()=>{editing=-1;editingKey='';existing.value='';title.value='';image.value='';text.value='';hidden.checked=false;go.style.display='';
 date.value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'});msg.textContent='New article.';};
 go.onclick=async()=>{localStorage.setItem('ghToken',token.value);msg.textContent='Publishing...';
 let art=formArticle(),{sha,list}=await getJson('articles.json');list.unshift(art);
