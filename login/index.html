@@ -61,12 +61,16 @@ function renderArticles(selected){
   existingEl.innerHTML='<option value="">New article</option>'+articles.map((a,i)=>'<option value="'+i+'">'+a.title.replace(/</g,'&lt;')+' ('+toDisplay(a.date)+')'+(a.hidden?' [hidden]':'')+'</option>').join('');
   existingEl.value=(selected===undefined||selected<0)?'':String(selected);
 }
-async function refreshArticles(){
+async function refreshArticles(strict){
   // Freshest copy is the GitHub API. The public /articles.json lags behind
   // for about a minute after a save, and reloading from it used to put the
   // old short text back into the form, so the next save overwrote the edit.
+  // Strict (Load): a failed GitHub refresh throws, so Load aborts with the
+  // form untouched instead of overwriting it from a stale list. Non-strict
+  // (page load) still falls back to the public copy to fill the dropdown.
   if(tokenEl.value.trim()){
-    try{let{list}=await getJson('articles.json');articles=list;renderArticles(editing);return true;}catch(e){}
+    try{let{list}=await getJson('articles.json');articles=list;renderArticles(editing);return true;}
+    catch(e){if(strict)throw e;}
   }
   if(articles.length){renderArticles(editing);return false;}
   try{let r=await fetch('/articles.json?v='+Date.now(),{cache:'no-store'});articles=await r.json();}catch(e){articles=[];}
@@ -75,6 +79,14 @@ async function refreshArticles(){
 function findArticle(list,key,preferred){
   if(preferred>=0&&list[preferred]&&keyOf(list[preferred])===key)return preferred;
   return list.findIndex(a=>keyOf(a)===key);
+}
+function formDirty(){
+  let art=formArticle();
+  if(editing<0)return !!(art.title||art.text.trim()||art.image||art.hidden);
+  let a=articles[editing];
+  if(!a||keyOf(a)!==editingKey)return !!(art.title||art.text.trim()||art.image);
+  return art.section!==a.section||art.title!==a.title||art.date!==a.date||
+    art.image!==(a.image||'')||art.text!==(a.text||'')||!!art.hidden!==!!a.hidden;
 }
 function loadIntoForm(i){
   let a=articles[i];editing=i;editingKey=keyOf(a);
@@ -91,11 +103,25 @@ loadBtn.onclick=async()=>{
   if(busy)return;
   let i=existingEl.value;if(i===''){msgEl.textContent='Pick an existing article first.';return;}
   let key=articles[+i]?keyOf(articles[+i]):'',preferred=+i;
+  // Loading overwrites the whole form. Never discard unsaved edits silently.
+  if(formDirty()&&!confirm('You have unsaved edits in the form. Load the selected article and discard them?')){
+    msgEl.textContent='Load cancelled. Unsaved edits kept.';return;
+  }
   setBusy(true);
   try{
-    await refreshArticles();
+    let fresh;
+    try{fresh=await refreshArticles(true);}
+    catch(e){
+      // Warn and abort: form, including any unsaved edits, stays as it was.
+      msgEl.textContent='Load cancelled: could not refresh articles from GitHub. '+e.message+' Unsaved edits kept.';
+      existingEl.value=String(preferred);return;
+    }
+    if(!fresh){
+      msgEl.textContent='Load cancelled: add your GitHub token first, so the freshest article loads instead of an old copy. Unsaved edits kept.';
+      existingEl.value=String(preferred);return;
+    }
     let j=findArticle(articles,key,preferred);
-    if(j<0){msgEl.textContent='Article not found. Reload and try again.';return;}
+    if(j<0){msgEl.textContent='Article not found. Reload and try again. Unsaved edits kept.';return;}
     loadIntoForm(j);
   }finally{setBusy(false);}
 };
