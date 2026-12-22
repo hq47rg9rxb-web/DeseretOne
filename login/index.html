@@ -2,7 +2,7 @@
 <h1>Add or edit article</h1>
 <label>GitHub token<input id=token type=password placeholder="Paste once, saved in this browser only"></label>
 <label>Existing article<select id=existing><option value="">New article</option></select></label>
-<button id=load type=button>Load for editing</button><button id=clear type=button>New / clear</button><button id=toggleHide type=button>Hide / unhide selected</button>
+<button id=load type=button>Load for editing</button><button id=clear type=button>New / clear</button><button id=toggleHide type=button>Hide / unhide selected</button><button id=deleteSelected type=button>Delete selected</button>
 <label>Section<select id=section><option>Divine Science</option><option>Material Science</option><option>Conflict Law</option><option>Current Affairs</option><option>Library</option><option>History</option><option>About</option><option>Deseret Spelling System</option></select></label>
 <label>Title<input id=title></label>
 <label>Date<input id=date placeholder="DD/MM/YY"></label>
@@ -62,6 +62,18 @@ if(list[j].hidden)delete list[j].hidden;else list[j].hidden=true;
 let p=await putJson('articles.json',list,sha,(list[j].hidden?'Hide article ':'Unhide article ')+list[j].title);
 msg.textContent=p.ok?(list[j].hidden?'Hidden. Live in a minute.':'Unhidden. Live in a minute.'):'Failed '+p.status+' check token has repo contents write.';
 if(p.ok){hidden.checked=!!list[j].hidden;await refreshArticles();existing.value=String(j);}};
+deleteSelected.onclick=async()=>{let i=existing.value;if(i===''){msg.textContent='Pick an existing article first.';return;}
+let a=articles[+i],key=a.title+'|'+a.date;
+if(!confirm('Delete "'+a.title+'" permanently? This cannot be undone.'))return;
+localStorage.setItem('ghToken',token.value);msg.textContent='Deleting...';
+let{sha,list}=await getJson('articles.json');
+if(!sha){msg.textContent='Failed to load articles.json. Check token has repo contents write.';return;}
+let j=list.findIndex(x=>x.title+'|'+x.date===key);if(j<0)j=+i;
+if(!list[j]||list[j].title+'|'+list[j].date!==key){msg.textContent='Article not found. Reload and try again.';return;}
+let removed=list.splice(j,1)[0];
+let p=await putJson('articles.json',list,sha,'Delete article '+removed.title);
+msg.textContent=p.ok?'Deleted. Live in a minute.':'Failed '+p.status+' check token has repo contents write.';
+if(p.ok){if(editingKey===key)clear.onclick();await refreshArticles();existing.value='';msg.textContent='Deleted "'+removed.title+'". Live in a minute.';}};
 async function refreshLinks(){try{let r=await fetch('/links.json?v='+Date.now());if(!r.ok)return;let list=await r.json();
 links.innerHTML=list.map(l=>'<li><a href="'+l.url.replace(/"/g,'&quot;')+'">'+(l.title||l.url).replace(/</g,'&lt;')+'</a>'+(l.note?' - '+l.note.replace(/</g,'&lt;'):'')+'</li>').join('');}catch(e){}}
 addLink.onclick=async()=>{if(!linkUrl.value.trim()){linkMsg.textContent='Add a link first.';return;}
