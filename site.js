@@ -157,7 +157,7 @@ routeFromLocation();
 
 (function(){
 var player=null,ready=false,playing=false,started=false,track=0;
-var PLAYLISTS={motivational:['OUh6l_bUDwk','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'],reflective:['1btD6gXM0Hg','ZVgHPSyEIqk','Zz-DJr1Qs54','G6Kspj3OO0s','ImKY6TZEyrI'],hopeful:['i-lopBXRswQ','zP4yUocR_Vc']};
+var PLAYLISTS={motivational:['OUh6l_bUDwk','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'],reflective:['1btD6gXM0Hg','ZVgHPSyEIqk','Zz-DJr1Qs54','G6Kspj3OO0s','ImKY6TZEyrI','NWE4ddnlNKA'],hopeful:['i-lopBXRswQ','zP4yUocR_Vc']};
 var musicType='motivational',TRACKS=PLAYLISTS[musicType];
 var MARY_TRACKS=['Q5lf2ColqEE','Y98Ic6GfeuI','PTw3hH3UrPM','q4d-MvKyafc','LkyMGgLpmKU'];var maryTrack=0;
 function maryNextSong(){
