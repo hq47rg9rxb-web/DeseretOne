@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /login/
 
 Sitemap: https://deseret.one/sitemap.xml
