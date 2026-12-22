@@ -14,6 +14,20 @@
 <label>Text<textarea id=text placeholder="Paragraphs separated by blank line"></textarea></label>
 <button id=go type=button>Publish new</button><button id=save type=button>Save changes to existing</button><p id=msg></p>
 <hr>
+<h2>Edit Library and pages</h2>
+<p>Pick a page section or Library text, Load, edit, Save. Text is HTML: keep paragraphs in &lt;p&gt;...&lt;/p&gt;. Heading edits keep the Library date line and orange circle. The Mirjana text is locked and not listed. The Deseret translator and practice boxes are not listed, so they cannot be broken here.</p>
+<label>Page or Library text<select id=pageBlock><option value="">Load list first</option></select></label>
+<button id=refreshPages type=button>Load list</button><button id=loadPage type=button>Load for editing</button><button id=savePage type=button>Save changes</button><button id=deleteLibrary type=button>Delete selected Library text</button>
+<label>Heading<input id=pageHeading></label>
+<label>Text (HTML)<textarea id=pageText style="height:24rem" placeholder="Load a page or Library text first"></textarea></label>
+<p id=pageMsg></p>
+<h3>Add new Library text</h3>
+<label>Title<input id=libTitle></label>
+<label>Date / meta line<input id=libMeta placeholder="e.g. 22 December 2026"></label>
+<label><input id=libOrange type=checkbox style="width:auto"> Orange circle (lower likelihood)</label>
+<label>Text<textarea id=libText placeholder="Plain text. Paragraphs separated by blank line. Added at the bottom of the Library."></textarea></label>
+<button id=addLibrary type=button>Add to Library</button><p id=libMsg></p>
+<hr>
 <h2>Useful links log</h2>
 <ul id=links><li><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/home.html">Diodorus Siculus</a></li></ul>
 <label>Link title<input id=linkTitle></label>
@@ -31,6 +45,9 @@ const tokenEl=el('token'),existingEl=el('existing'),sectionEl=el('section'),titl
 const loadBtn=el('load'),clearBtn=el('clear'),hideBtn=el('toggleHide'),deleteBtn=el('deleteSelected'),goBtn=el('go'),saveBtn=el('save');
 const noteTabsEl=el('noteTabs'),noteTextEl=el('noteText'),newNoteBtn=el('newNote'),deleteNoteBtn=el('deleteNote'),noteMsgEl=el('noteMsg');
 const linksEl=el('links'),linkTitleEl=el('linkTitle'),linkUrlEl=el('linkUrl'),linkNoteEl=el('linkNote'),addLinkBtn=el('addLink'),linkMsgEl=el('linkMsg');
+const pageBlockEl=el('pageBlock'),pageHeadingEl=el('pageHeading'),pageTextEl=el('pageText'),pageMsgEl=el('pageMsg');
+const refreshPagesBtn=el('refreshPages'),loadPageBtn=el('loadPage'),savePageBtn=el('savePage'),deleteLibraryBtn=el('deleteLibrary');
+const libTitleEl=el('libTitle'),libMetaEl=el('libMeta'),libOrangeEl=el('libOrange'),libTextEl=el('libText'),addLibraryBtn=el('addLibrary'),libMsgEl=el('libMsg');
 let articles=[],editing=-1,editingKey='',busy=false;
 tokenEl.value=localStorage.getItem('ghToken')||'';
 dateEl.value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'});
@@ -39,7 +56,7 @@ const api=p=>'https://api.github.com/repos/hq47rg9rxb-web/DeseretOne/contents/'+
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const encode=s=>{let b=new TextEncoder().encode(s),o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o);};
 const keyOf=a=>a.title+'|'+a.date;
-function setBusy(v){busy=v;[loadBtn,clearBtn,hideBtn,deleteBtn,goBtn,saveBtn,addLinkBtn].forEach(b=>b.disabled=v);}
+function setBusy(v){busy=v;[loadBtn,clearBtn,hideBtn,deleteBtn,goBtn,saveBtn,addLinkBtn,refreshPagesBtn,loadPageBtn,savePageBtn,deleteLibraryBtn,addLibraryBtn].forEach(b=>b.disabled=v);}
 async function getJson(p,allowMissing){
   let r=await fetch(api(p),{headers:headers(),cache:'no-store'});
   if(r.status===404&&allowMissing)return{sha:'',list:[]};
@@ -51,6 +68,18 @@ async function putJson(p,list,sha,message){
   let body={message,content:encode(JSON.stringify(list,null,2)+'\n')};
   if(sha)body.sha=sha;
   let r=await fetch(api(p),{method:'PUT',headers:headers(),cache:'no-store',body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Failed '+r.status+' saving '+p+'. Check token has repo contents write, then try again.');
+  return r;
+}
+
+async function getText(p){
+  let r=await fetch(api(p),{headers:headers(),cache:'no-store'});
+  if(!r.ok)throw new Error('Failed '+r.status+' loading '+p+'. Check token has repo contents write.');
+  let j=await r.json();
+  return{sha:j.sha,text:decode(j.content)};
+}
+async function putText(p,text,sha,message){
+  let r=await fetch(api(p),{method:'PUT',headers:headers(),cache:'no-store',body:JSON.stringify({message,content:encode(text),sha})});
   if(!r.ok)throw new Error('Failed '+r.status+' saving '+p+'. Check token has repo contents write, then try again.');
   return r;
 }
@@ -266,5 +295,221 @@ deleteNoteBtn.onclick=()=>{
   if(!notes.length)notes=[{text:''}];
   noteIndex=Math.max(0,noteIndex-1);noteTextEl.value=notes[noteIndex].text||'';renderNotes();saveNotes();
 };
+
+// PAGE-EDITOR-PURE-START
+function stripTags(s){return String(s).replace(/<br\s*\/?>/gi,' - ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function headingParts(raw){
+  let br=raw.search(/<br\s*\/?>/i);
+  let first=br<0?raw:raw.slice(0,br),suffix=br<0?'':raw.slice(br);
+  let m=/^(<span[^>]*>\u25cf<\/span>\s*)([\s\S]*)$/.exec(first);
+  if(m)return{prefix:m[1],title:stripTags(m[2]),suffix};
+  return{prefix:'',title:stripTags(first),suffix};
+}
+function parseBlocks(html){
+  const pageNames={'deseret-alphabet':'Deseret Spelling System','divine-science':'Divine Science','creation-science':'Material Science','conflict-law':'Conflict Law','library':'Library','history':'History','about':'About','current-affairs':'Current Affairs'};
+  const locked={'lib-mirjana':1,'translator':1,'learn-letters':1,'learn-practice':1};
+  let pages=[],re=/<article class="page" id="([^"]+)"[^>]*>/g,m;
+  while((m=re.exec(html)))pages.push({id:m[1],start:m.index,bodyStart:m.index+m[0].length});
+  let blocks=[];
+  pages.forEach(function(page,i){
+    if(page.id==='home'||page.id==='not-found')return;
+    let end=i+1<pages.length?pages[i+1].start:html.indexOf('</main>',page.start);
+    if(end<0)end=html.length;
+    let chunk=html.slice(page.start,end),pageName=pageNames[page.id]||page.id,mm;
+    let secRe=/<section class="box"(?: id="([^"]+)")?><h2>([\s\S]*?)<\/h2><div class="box-body">/g;
+    while((mm=secRe.exec(chunk))){
+      let bodyStart=page.start+mm.index+mm[0].length;
+      let closeM=/<\/div>\s*<\/section>/.exec(html.slice(bodyStart,end));
+      if(!closeM)continue;
+      let bodyEnd=bodyStart+closeM.index;
+      let headingStart=page.start+mm.index+mm[0].indexOf('<h2>')+4;
+      let parts=headingParts(mm[2]);
+      blocks.push({key:page.id+'|section|'+(mm[1]||parts.title),page:page.id,pageName,kind:'section',id:mm[1]||'',
+        label:(page.id==='library'?'Library - ':parts.title.indexOf(pageName)===0?'Page - ':'Page - '+pageName+' - ')+parts.title,
+        headingRaw:mm[2],headingPrefix:parts.prefix,headingTitle:parts.title,headingSuffix:parts.suffix,
+        headingStart,headingEnd:headingStart+mm[2].length,bodyStart,bodyEnd,bodyRaw:html.slice(bodyStart,bodyEnd),
+        blockStart:page.start+mm.index,blockEnd:bodyEnd+closeM[0].length});
+    }
+    let detRe=/<details class="article-box" id="([^"]+)"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div class="article-body[^"]*">/g;
+    while((mm=detRe.exec(chunk))){
+      if(locked[mm[1]])continue;
+      let bodyStart=page.start+mm.index+mm[0].length;
+      let closeM=/<\/div>\s*<\/details>/.exec(html.slice(bodyStart,end));
+      if(!closeM)continue;
+      let bodyEnd=bodyStart+closeM.index;
+      let headingStart=page.start+mm.index+mm[0].indexOf('<summary>')+9;
+      let parts=headingParts(mm[2]);
+      blocks.push({key:page.id+'|details|'+mm[1],page:page.id,pageName,kind:'details',id:mm[1],
+        label:(page.id==='library'?'Library - ':'Page - '+pageName+' - ')+parts.title,
+        headingRaw:mm[2],headingPrefix:parts.prefix,headingTitle:parts.title,headingSuffix:parts.suffix,
+        headingStart,headingEnd:headingStart+mm[2].length,bodyStart,bodyEnd,bodyRaw:html.slice(bodyStart,bodyEnd),
+        blockStart:page.start+mm.index,blockEnd:bodyEnd+closeM[0].length});
+    }
+  });
+  return blocks.sort(function(a,b){return a.blockStart-b.blockStart;});
+}
+function validateBody(body){
+  if(/<\s*(script|iframe|form|object|embed)\b/i.test(body))return 'Text contains a script/iframe/form tag. Remove it before saving.';
+  if(/<\/article/i.test(body)||/id="lib-mirjana"/.test(body))return 'Text contains page-closing or locked Mirjana markup. Remove it before saving.';
+  const pairs=[['div',/<div\b/gi,/<\/div>/gi],['details',/<details\b/gi,/<\/details>/gi],['section',/<section\b/gi,/<\/section>/gi]];
+  for(let i=0;i<pairs.length;i++){
+    let open=(body.match(pairs[i][1])||[]).length,close=(body.match(pairs[i][2])||[]).length;
+    if(open!==close)return 'Unbalanced <'+pairs[i][0]+'> tags ('+open+' opening, '+close+' closing). Fix before saving.';
+  }
+  return '';
+}
+function applyBlockEdit(html,block,headingTitle,body){
+  let headingRaw=block.headingPrefix+escapeHtml(headingTitle)+block.headingSuffix;
+  // Body first: heading offsets sit before the body, so they stay valid.
+  let out=html.slice(0,block.bodyStart)+body+html.slice(block.bodyEnd);
+  out=out.slice(0,block.headingStart)+headingRaw+out.slice(block.headingEnd);
+  return out;
+}
+function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'text';}
+function uniqueLibraryId(html,title){
+  let base='lib-'+slugify(title),id=base,n=2;
+  while(html.indexOf('id="'+id+'"')>=0){id=base+'-'+n;n++;}
+  return id;
+}
+function buildLibraryBlock(id,title,meta,text,orange){
+  let paras=text.trim().split(/\n\s*\n/).map(function(p){return '<p>'+escapeHtml(p.trim()).replace(/\n/g,'<br>')+'</p>';}).join('\n');
+  let circle=orange?'<span style="color:#e67e00" aria-label="orange circle">\u25cf</span> ':'';
+  let metaHtml=meta.trim()?'<br><span class="meta">'+escapeHtml(meta.trim())+'</span>':'';
+  return '<details class="article-box" id="'+id+'"><summary>'+circle+escapeHtml(title.trim())+metaHtml+'</summary><div class="article-body library-body">\n'+paras+'\n</div></details>';
+}
+function insertLibraryBlock(html,blockHtml){
+  let lib=html.indexOf('<article class="page" id="library"');
+  let hist=html.indexOf('<article class="page" id="history"',lib);
+  if(lib<0||hist<0)return '';
+  let at=html.lastIndexOf('</article>',hist);
+  if(at<lib)return '';
+  return html.slice(0,at)+blockHtml+'\n'+html.slice(at);
+}
+function deleteBlock(html,block){
+  let end=block.blockEnd;
+  if(html[end]==='\n')end++;
+  return html.slice(0,block.blockStart)+html.slice(end);
+}
+// PAGE-EDITOR-PURE-END
+
+let pageBlocks=[],pageEditing=null,pageLoadedTitle='',pageLoadedBody='',pageLoadedHeadingRaw='',pageLoadedBodyRaw='';
+function pageDirty(){return !!pageEditing&&(pageHeadingEl.value!==pageLoadedTitle||pageTextEl.value!==pageLoadedBody);}
+function renderPageBlocks(selectedKey){
+  pageBlockEl.innerHTML=pageBlocks.map(function(b){return '<option value="'+escapeHtml(b.key)+'">'+escapeHtml(b.label)+'</option>';}).join('');
+  if(selectedKey&&pageBlocks.some(function(b){return b.key===selectedKey;}))pageBlockEl.value=selectedKey;
+}
+async function refreshPageBlocks(selectedKey){
+  if(!tokenEl.value.trim()){pageMsgEl.textContent='Add your GitHub token above, then Load list.';return false;}
+  localStorage.setItem('ghToken',tokenEl.value.trim());
+  let got=await getText('index.html');
+  pageBlocks=parseBlocks(got.text);
+  renderPageBlocks(selectedKey||pageBlockEl.value);
+  pageMsgEl.textContent=pageBlocks.length+' editable page sections and Library texts loaded. Mirjana locked.';
+  return true;
+}
+refreshPagesBtn.onclick=async()=>{
+  if(busy)return;setBusy(true);
+  try{await refreshPageBlocks();}catch(e){pageMsgEl.textContent=e.message;}
+  finally{setBusy(false);}
+};
+loadPageBtn.onclick=async()=>{
+  if(busy)return;
+  let key=pageBlockEl.value;
+  if(!key){pageMsgEl.textContent='Load list and pick a page or Library text first.';return;}
+  if(pageDirty()&&!confirm('You have unsaved page/Library edits. Load the selected text and discard them?')){
+    pageMsgEl.textContent='Load cancelled. Unsaved edits kept.';return;
+  }
+  setBusy(true);
+  try{
+    // Always load the freshest copy from GitHub, never the lagging public page.
+    if(!await refreshPageBlocks(key))return;
+    let b=pageBlocks.find(function(x){return x.key===key;});
+    if(!b){pageMsgEl.textContent='Not found. Load list again. Unsaved edits kept.';return;}
+    pageEditing=b;pageLoadedTitle=b.headingTitle;pageLoadedBody=b.bodyRaw;
+    pageLoadedHeadingRaw=b.headingRaw;pageLoadedBodyRaw=b.bodyRaw;
+    pageHeadingEl.value=b.headingTitle;pageTextEl.value=b.bodyRaw;pageBlockEl.value=b.key;
+    pageMsgEl.textContent='Editing: '+b.label+' ('+b.bodyRaw.length+' characters)';
+  }catch(e){pageMsgEl.textContent='Load cancelled: '+e.message+' Unsaved edits kept.';}
+  finally{setBusy(false);}
+};
+savePageBtn.onclick=async()=>{
+  if(busy)return;
+  if(!pageEditing){pageMsgEl.textContent='Load a page or Library text first.';return;}
+  let heading=pageHeadingEl.value.trim(),body=pageTextEl.value;
+  if(!heading){pageMsgEl.textContent='Add a heading first.';return;}
+  let bad=validateBody(body);
+  if(bad){pageMsgEl.textContent=bad;return;}
+  localStorage.setItem('ghToken',tokenEl.value.trim());pageMsgEl.textContent='Saving...';setBusy(true);
+  try{
+    let got=await getText('index.html');
+    let fresh=parseBlocks(got.text).find(function(x){return x.key===pageEditing.key;});
+    if(!fresh){pageMsgEl.textContent='Not found on GitHub. Load list again; nothing saved.';return;}
+    if(fresh.headingRaw!==pageLoadedHeadingRaw||fresh.bodyRaw!==pageLoadedBodyRaw){
+      pageMsgEl.textContent='This text changed on GitHub since you loaded it. Nothing saved. Load it again and re-apply your edit.';return;
+    }
+    let out=applyBlockEdit(got.text,fresh,heading,body);
+    await putText('index.html',out,got.sha,'Edit '+fresh.label);
+    let check=await getText('index.html');
+    let back=parseBlocks(check.text).find(function(x){return x.key===fresh.key;});
+    if(!back||back.headingTitle!==heading||back.bodyRaw!==body){
+      pageMsgEl.textContent='Save sent but read-back does not match yet. Wait a minute, reload, and check before saving again.';return;
+    }
+    pageBlocks=parseBlocks(check.text);renderPageBlocks(back.key);
+    pageEditing=back;pageLoadedTitle=heading;pageLoadedBody=body;
+    pageLoadedHeadingRaw=back.headingRaw;pageLoadedBodyRaw=back.bodyRaw;
+    pageMsgEl.textContent='Saved "'+heading+'" ('+body.length+' characters). Live in a minute.';
+  }catch(e){pageMsgEl.textContent=e.message;}
+  finally{setBusy(false);}
+};
+deleteLibraryBtn.onclick=async()=>{
+  if(busy)return;
+  if(!pageEditing||pageEditing.page!=='library'||pageEditing.kind!=='details'){
+    pageMsgEl.textContent='Load a Library text first. Only Library texts can be deleted here.';return;
+  }
+  if(!confirm('Delete "'+pageEditing.headingTitle+'" from the Library permanently? This cannot be undone.'))return;
+  localStorage.setItem('ghToken',tokenEl.value.trim());pageMsgEl.textContent='Deleting...';setBusy(true);
+  try{
+    let got=await getText('index.html');
+    let fresh=parseBlocks(got.text).find(function(x){return x.key===pageEditing.key;});
+    if(!fresh){pageMsgEl.textContent='Not found on GitHub. Load list again; nothing deleted.';return;}
+    if(fresh.headingRaw!==pageLoadedHeadingRaw||fresh.bodyRaw!==pageLoadedBodyRaw){
+      pageMsgEl.textContent='This text changed on GitHub since you loaded it. Nothing deleted. Load it again first.';return;
+    }
+    await putText('index.html',deleteBlock(got.text,fresh),got.sha,'Delete Library text '+fresh.headingTitle);
+    let check=await getText('index.html');
+    if(parseBlocks(check.text).some(function(x){return x.key===fresh.key;})){
+      pageMsgEl.textContent='Delete sent but read-back still shows it. Wait a minute and check.';return;
+    }
+    pageBlocks=parseBlocks(check.text);renderPageBlocks('');
+    pageEditing=null;pageHeadingEl.value='';pageTextEl.value='';
+    pageMsgEl.textContent='Deleted "'+fresh.headingTitle+'". Live in a minute.';
+  }catch(e){pageMsgEl.textContent=e.message;}
+  finally{setBusy(false);}
+};
+addLibraryBtn.onclick=async()=>{
+  if(busy)return;
+  let title=libTitleEl.value.trim(),text=libTextEl.value.trim();
+  if(!title||!text){libMsgEl.textContent='Add a title and text first.';return;}
+  if(!tokenEl.value.trim()){libMsgEl.textContent='Add your GitHub token above first.';return;}
+  localStorage.setItem('ghToken',tokenEl.value.trim());libMsgEl.textContent='Saving...';setBusy(true);
+  try{
+    let got=await getText('index.html');
+    let id=uniqueLibraryId(got.text,title);
+    let out=insertLibraryBlock(got.text,buildLibraryBlock(id,title,libMetaEl.value,text,libOrangeEl.checked));
+    if(!out){libMsgEl.textContent='Library page not found in index.html. Nothing saved.';return;}
+    await putText('index.html',out,got.sha,'Add Library text '+title);
+    let check=await getText('index.html');
+    let back=parseBlocks(check.text).find(function(x){return x.id===id;});
+    if(!back){libMsgEl.textContent='Save sent but read-back does not show it yet. Wait a minute and check.';return;}
+    pageBlocks=parseBlocks(check.text);renderPageBlocks(back.key);
+    libTitleEl.value='';libMetaEl.value='';libTextEl.value='';libOrangeEl.checked=false;
+    libMsgEl.textContent='Added "'+title+'" at the bottom of the Library. Live in a minute. Load it above to edit.';
+  }catch(e){libMsgEl.textContent=e.message;}
+  finally{setBusy(false);}
+};
+if(tokenEl.value.trim())refreshPageBlocks().catch(function(e){pageMsgEl.textContent=e.message;});
+else pageMsgEl.textContent='Add your GitHub token above, then Load list.';
+
 refreshArticles();refreshLinks();loadNotes();
 </script></body></html>
