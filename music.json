@@ -1,0 +1,86 @@
+{
+  "autoplay": true,
+  "defaultGenre": "Scholastic",
+  "genres": [
+    {
+      "name": "Motivational",
+      "tracks": [
+        {
+          "id": "OUh6l_bUDwk"
+        },
+        {
+          "id": "sZvUjhPocdw"
+        },
+        {
+          "id": "yRYRmEpQGm0"
+        },
+        {
+          "id": "rYDy8qNFp8M"
+        }
+      ]
+    },
+    {
+      "name": "Reflective",
+      "tracks": [
+        {
+          "id": "1btD6gXM0Hg"
+        },
+        {
+          "id": "ZVgHPSyEIqk"
+        },
+        {
+          "id": "Zz-DJr1Qs54"
+        },
+        {
+          "id": "G6Kspj3OO0s"
+        },
+        {
+          "id": "ImKY6TZEyrI"
+        },
+        {
+          "id": "NWE4ddnlNKA"
+        }
+      ]
+    },
+    {
+      "name": "Hopeful",
+      "tracks": [
+        {
+          "id": "i-lopBXRswQ"
+        },
+        {
+          "id": "zP4yUocR_Vc"
+        }
+      ]
+    },
+    {
+      "name": "Scholastic",
+      "tracks": [
+        {
+          "id": "UrjSkS2NskI",
+          "start": 1192
+        }
+      ]
+    }
+  ],
+  "maryTracks": [
+    {
+      "id": "Q5lf2ColqEE"
+    },
+    {
+      "id": "Y98Ic6GfeuI"
+    },
+    {
+      "id": "PTw3hH3UrPM"
+    },
+    {
+      "id": "q4d-MvKyafc"
+    },
+    {
+      "id": "LkyMGgLpmKU"
+    }
+  ],
+  "natureTrack": {
+    "id": "eKFTSSKCzWA"
+  }
+}
