@@ -362,10 +362,9 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 /*europe map left, overlay pins, no outline*/
 .left-stack .map-frame{position:relative;width:100%;aspect-ratio:39/24;line-height:0;overflow:visible}
 .left-stack .map-frame>img{width:100%;height:100%;display:block}
-.map-pin{position:absolute;width:11px;height:15px;transform:translate(-50%,-100%);cursor:default;z-index:2}
-.map-pin::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff 0 2px,#b91c1c 2.5px)}
-.map-pin::after{content:"";position:absolute;left:2.5px;top:9px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:6px solid #b91c1c}
-.map-pin-label{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;font:700 .58rem/1.15 Georgia,serif;color:#222;background:rgba(255,255,255,.94);padding:.12rem .28rem;border-radius:.2rem;opacity:0;pointer-events:none}
+.map-pin{position:absolute;width:18px;transform:translate(-17%,-98%);cursor:default;z-index:2;line-height:0}
+.map-pin>img{width:18px;height:auto;display:block}
+.map-pin-label{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;font:700 .58rem/1.15 Georgia,serif;color:#222;background:rgba(255,255,255,.94);padding:.12rem .28rem;border-radius:.2rem;opacity:0;pointer-events:none}
 .map-pin:hover .map-pin-label,.map-pin:focus .map-pin-label{opacity:1}
 body.mary-on .left-stack .map-frame,body.nature-on .left-stack .map-frame{display:none!important}
 @media(max-width:80rem){.left-stack .map-frame{display:none}}
