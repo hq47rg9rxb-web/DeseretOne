@@ -497,3 +497,12 @@ body.mary-on .side-mary img{border-width:1px;box-shadow:0 0 0 2px #fff8e7,0 0 0 
 
 /*maryCaptionPaddingVisual: cropped SVG empty top (viewBox y15), glyph gaps equal ~24px above, ~23px below at wide width*/
 body.mary-on .mary-banner-caption{margin-top:.6rem!important;padding-top:0!important;padding-bottom:.6rem!important}
+
+/*maryRemoveAdviceCaptionGap: glyph gap above was ~48px vs ~25px below in screenshot; caption up, boxes down*/
+body.mary-on .mary-banner-caption{margin-top:-.35rem!important;padding-bottom:0!important}
+@media(min-width:80.01rem){
+ body.mary-on{min-height:37rem}
+ body.mary-on .left-stack .map-frame,body.mary-on .left-stack .side-mary,body.mary-on #maryScroll.open,body.always-on.mary-on .rosary,body.mary-on .disc-box.side-stack{top:11.05rem!important}
+ body.mary-on .side-witness{top:19.65rem!important}
+ body.mary-on #witnessScroll.open{top:24.85rem!important}
+}
