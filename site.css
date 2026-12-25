@@ -434,10 +434,10 @@ body.mary-on .mary-advice{display:block;margin-top:23.5rem;position:relative;z-i
 .mary-advice-source{text-align:right;font-style:italic;margin-bottom:0!important}
 @media(max-width:80rem){body.mary-on .mary-advice{margin-top:36rem}}
 
-/*maryTopFixedAdviceScrolls*/
-body.mary-on{overflow:hidden;height:100vh}
+/*maryPageScrollsTopWidgetsFixed: page scrolls normally, top widgets are fixed, advice in normal flow underneath*/
+body.mary-on{overflow:auto;height:auto}
+body.mary-on .page{display:none!important}
 body.mary-on .topbar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(70rem,calc(100vw - 2rem));background:#fff;z-index:70}
 body.mary-on .mary-banner-caption{position:fixed;top:5.3rem;left:50%;transform:translateX(-50%);margin:0;z-index:70}
-body.mary-on .mary-advice{position:fixed;top:33rem;bottom:0;left:50%;transform:translateX(-50%);width:min(70rem,calc(100vw - 2rem));margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:2rem;z-index:5;background:#fff}
-@media(max-height:56rem){body.mary-on .mary-advice{top:62vh}}
-@media(max-width:80rem){body.mary-on .mary-advice{top:62vh;margin-top:0}}
+body.mary-on .mary-advice{position:relative;left:auto;transform:none;width:min(70rem,calc(100vw - 2rem));margin:33rem auto 2rem;overflow:visible;padding-bottom:2rem;z-index:5;background:#fff}
+@media(max-width:80rem){body.mary-on .mary-advice{margin-top:62vh}}
