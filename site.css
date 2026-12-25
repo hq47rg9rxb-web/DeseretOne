@@ -522,3 +522,13 @@ body.mary-on .side-mary img{box-shadow:none!important}
  body.mary-on .side-stack .disc-frame{height:13rem!important}
  body.mary-on .left-stack .map-frame{left:calc(50% + 22.25rem)!important;top:24.85rem!important;width:13rem!important}
 }
+
+/*maryCaptionBottomGap: top gap kept as screenshot, boxes down until bottom gap equals top*/
+body.mary-on .mary-banner-caption{margin-top:.6rem!important}
+@media(min-width:80.01rem){
+ body.mary-on{min-height:40.5rem}
+ body.mary-on .left-stack .side-mary,body.mary-on #maryScroll.open,body.always-on.mary-on .rosary,body.mary-on .disc-box.side-stack{top:11.5rem!important}
+ body.mary-on .side-witness{top:28.05rem!important}
+ body.mary-on #witnessScroll.open{top:24.25rem!important}
+ body.mary-on .left-stack .map-frame{top:25.3rem!important}
+}
