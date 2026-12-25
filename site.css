@@ -448,7 +448,7 @@ body.mary-on{position:relative;overflow:auto;height:auto}
 body.mary-on .topbar{position:relative;top:auto;left:auto;transform:none;width:auto;background:transparent;z-index:5}
 body.mary-on .mary-banner-caption{position:relative;top:auto;left:auto;transform:none;width:min(62rem,92vw);margin:.2rem auto 0;padding:0;border:0!important;background:transparent!important;box-shadow:none;z-index:5}
 .mary-banner-caption svg{width:100%;height:auto;display:block;overflow:visible}
-.mary-banner-caption text{font-family:'Pinyon Script',cursive;font-size:60px;fill:#000}
+.mary-banner-caption text{font-family:'Pinyon Script',cursive;font-size:42px;fill:#000}
 body.mary-on .left-stack,body.mary-on .disc-box.side-stack,body.mary-on .side-witness,body.mary-on #maryScroll,body.mary-on #witnessScroll,body.mary-on .rosary,body.mary-on .mary-candle,body.mary-on .left-stack .map-frame,body.mary-on .left-stack .side-mary{position:absolute!important}
 body.mary-on .mary-advice{margin-top:23.5rem;overflow:visible}
 @media(max-width:80rem){body.mary-on .mary-advice{margin-top:52vh}}
