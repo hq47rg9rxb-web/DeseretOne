@@ -368,3 +368,9 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 .map-pin:hover .map-pin-label,.map-pin:focus .map-pin-label{opacity:1}
 body.mary-on .left-stack .map-frame,body.nature-on .left-stack .map-frame{display:none!important}
 @media(max-width:80rem){.left-stack .map-frame{display:none}}
+
+/*map and paete Mary page only*/
+.left-stack .map-frame,.side-stack .paete-frame{display:none!important}
+body.mary-on .left-stack .map-frame{display:block!important}
+body.mary-on .side-stack .paete-frame{display:block!important}
+@media(max-width:80rem){body.mary-on .left-stack .map-frame,body.mary-on .side-stack .paete-frame{display:none!important}}
