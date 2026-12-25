@@ -157,7 +157,7 @@ routeFromLocation();
 
 (function(){
 var player=null,ready=false,playing=false,started=false,track=0;
-var PLAYLISTS={motivational:['OUh6l_bUDwk','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'],reflective:['1btD6gXM0Hg','ZVgHPSyEIqk','Zz-DJr1Qs54','G6Kspj3OO0s','ImKY6TZEyrI','NWE4ddnlNKA','1lyu1KKwC74'],hopeful:['i-lopBXRswQ','zP4yUocR_Vc'],scholastic:['KfxqZagHXbM','UrjSkS2NskI']};
+var PLAYLISTS={motivational:['OUh6l_bUDwk','sZvUjhPocdw','yRYRmEpQGm0','rYDy8qNFp8M'],reflective:['1btD6gXM0Hg','ZVgHPSyEIqk','Zz-DJr1Qs54','G6Kspj3OO0s','ImKY6TZEyrI','NWE4ddnlNKA','1lyu1KKwC74'],hopeful:['i-lopBXRswQ','zP4yUocR_Vc'],scholastic:['KfxqZagHXbM','UrjSkS2NskI'],satire:['tjGnf_NMPQg','0KCVRWRvPYY']};
 var TRACK_STARTS={'UrjSkS2NskI':1192};
 var musicType='scholastic',TRACKS=PLAYLISTS[musicType];
 var autoPlayPending=!(window.matchMedia&&window.matchMedia('(max-width:38rem)').matches),fadeTimer=null,autoTryAt=0,autoMuted=false,unmuteTried=false,unmuteTryAt=0;
