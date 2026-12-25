@@ -374,3 +374,8 @@ body.mary-on .left-stack .map-frame,body.nature-on .left-stack .map-frame{displa
 body.mary-on .left-stack .map-frame{display:block!important}
 body.mary-on .side-stack .paete-frame{display:block!important}
 @media(max-width:80rem){body.mary-on .left-stack .map-frame,body.mary-on .side-stack .paete-frame{display:none!important}}
+
+/*maryPageBorder+biggerMap*/
+body.mary-on::before{content:'';position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 41rem));right:max(0px,calc(50% - 41rem));border:3px solid #b9c2cf;pointer-events:none;z-index:4}
+body.mary-on .left-stack .map-frame{width:7.5rem}
+@media(max-width:80rem){body.mary-on::before{left:0;right:0}}
