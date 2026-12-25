@@ -506,3 +506,6 @@ body.mary-on .mary-banner-caption{margin-top:-.35rem!important;padding-bottom:0!
  body.mary-on .side-witness{top:19.65rem!important}
  body.mary-on #witnessScroll.open{top:24.85rem!important}
 }
+/*maryFrameNoGoldInside: gold border only, white inside*/
+body.mary-on .side-mary,body.mary-on .left-stack .side-mary{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#6b4a1f 0,#d4af37 18%,#8a6420 36%,#f3d27a 52%,#7a5518 70%,#c9a227 86%,#5c3d12 100%) border-box!important;box-shadow:0 .3rem .7rem rgba(0,0,0,.25)!important}
+body.mary-on .side-mary img{box-shadow:none!important}
