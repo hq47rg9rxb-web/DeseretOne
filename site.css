@@ -404,3 +404,24 @@ body.mary-on #maryScroll.open,body.mary-on #witnessScroll.open{border:3px solid 
  body.always-on.mary-on .rosary{border:3px solid #b9c2cf;background:#fff;box-sizing:border-box}
  body.always-on.mary-on .mary-candle{border:3px solid #b9c2cf;background:#fff;padding:.5rem;box-sizing:border-box}
 }
+
+/*maryLayoutFix2: caption clear, short parchment scrolls, aligned rows*/
+body.mary-on .mary-banner-caption{width:min(56rem,86vw);font-size:1.45rem;position:relative;z-index:5}
+body.mary-on #maryScroll.open,body.mary-on #witnessScroll.open{background:linear-gradient(#f7ecd2,#efe0bd)!important;border:3px solid #b9c2cf!important;min-height:0!important;height:auto!important}
+.map-pin{width:22px}
+.map-pin>img{width:22px}
+@media(min-width:80.01rem){
+ body.mary-on .left-stack .map-frame{left:calc(50% - 36.5rem);top:11rem;width:11rem}
+ body.mary-on .side-witness{left:calc(50% - 36.5rem)!important;top:18.3rem!important;width:11rem!important}
+ body.mary-on .left-stack .side-mary{left:calc(50% - 25rem)!important;top:11rem!important;width:10rem!important}
+ body.mary-on #maryScroll.open{left:calc(50% - 14.5rem)!important;top:11rem!important;width:21rem!important;padding:1.1rem 1.4rem!important}
+ body.mary-on #witnessScroll.open{left:calc(50% - 25rem)!important;top:24.4rem!important;width:31.5rem!important;padding:1rem 1.4rem!important}
+ body.always-on.mary-on .rosary{left:calc(50% + 7rem)!important;top:11rem!important;width:10.5rem!important;height:21rem!important}
+ body.always-on.mary-on .mary-candle{left:calc(50% + 18rem)!important;top:11rem!important;width:10.5rem!important;height:21rem!important;display:flex;align-items:center;justify-content:center}
+ body.mary-on .mary-candle .candle-img{width:92%;height:auto;max-height:94%;margin:auto}
+ body.mary-on .mary-candle .candle-flame-wrap{left:47%;top:37.5%}
+ body.mary-on .disc-box.side-stack{left:calc(50% + 29rem);top:11rem;width:7rem}
+ body.mary-on .side-stack .disc-frame{margin-top:0!important;height:7rem;border:3px solid #b9c2cf;background:#fff}
+ body.mary-on .side-stack .paete-frame{margin-top:-3px}
+ body.mary-on .side-stack .paete-frame img{height:13.85rem}
+}
