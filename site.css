@@ -469,3 +469,17 @@ body.mary-on .mary-candle,body.mary-on .paete-frame{display:none!important}
  body.mary-on .side-stack .disc-frame{margin-top:0!important;height:11.5rem!important;border:3px solid #b9c2cf;background:#fff;box-sizing:border-box}
  body.mary-on .mary-advice{margin-top:22.5rem!important}
 }
+
+/*maryCaptionPaddingMapFit*/
+body.mary-on .mary-banner-caption{padding-bottom:.6rem!important}
+@media(min-width:80.01rem){
+ body.mary-on .left-stack .map-frame{top:10.6rem!important;width:13rem!important;box-sizing:content-box!important;aspect-ratio:auto!important;height:auto!important;padding:0!important;line-height:0!important}
+ body.mary-on .left-stack .map-frame>img{width:100%!important;height:auto!important;display:block!important}
+ body.mary-on .side-witness{top:19.2rem!important}
+ body.mary-on .left-stack .side-mary{top:10.6rem!important}
+ body.mary-on #maryScroll.open{top:10.6rem!important}
+ body.mary-on #witnessScroll.open{top:24.4rem!important}
+ body.always-on.mary-on .rosary{top:10.6rem!important}
+ body.mary-on .disc-box.side-stack{top:10.6rem!important}
+ body.mary-on .mary-advice{margin-top:23.1rem!important}
+}
