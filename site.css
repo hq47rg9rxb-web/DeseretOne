@@ -379,3 +379,28 @@ body.mary-on .side-stack .paete-frame{display:block!important}
 body.mary-on::before{content:'';position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 41rem));right:max(0px,calc(50% - 41rem));border:3px solid #b9c2cf;pointer-events:none;z-index:4}
 body.mary-on .left-stack .map-frame{width:7.5rem}
 @media(max-width:80rem){body.mary-on::before{left:0;right:0}}
+
+/*marySectionBoxes: main-page style boxes, no whole-page frame*/
+body.mary-on::before{content:none!important;border:0!important}
+body.mary-on .mary-banner-caption{border:3px solid #b9c2cf;background:#fff;width:min(34rem,80vw);margin:.7rem auto 0;padding:.55rem 1rem;box-sizing:border-box}
+body.mary-on .side-stack .disc-frame{border:3px solid #b9c2cf;background:#fff}
+body.mary-on #maryScroll.open,body.mary-on #witnessScroll.open{border:3px solid #b9c2cf!important;background:#fff!important;box-sizing:border-box}
+@media(min-width:80.01rem){
+ body.mary-on .left-stack .map-frame{position:fixed;left:calc(50% - 41.5rem);top:8.8rem;width:12rem;border:3px solid #b9c2cf;background:#fff;box-sizing:border-box;z-index:6}
+ body.mary-on .left-stack .side-mary{position:fixed!important;left:calc(50% - 28.5rem)!important;top:8.8rem!important;width:10.5rem!important;border:3px solid #b9c2cf;background:#fff;padding:.7rem;box-sizing:border-box;z-index:6}
+ body.mary-on #maryScroll.open{left:calc(50% - 17rem)!important;top:8.8rem!important;width:23rem!important;min-height:12.6rem;padding:1.3rem 1.5rem!important;font-size:1.05rem!important;z-index:60!important}
+ body.mary-on .side-witness{left:calc(50% - 41.5rem)!important;top:17.3rem!important;width:12rem!important;border:3px solid #b9c2cf;background:#fff;padding:.6rem;box-sizing:border-box;z-index:6}
+ body.mary-on #witnessScroll.open{left:calc(50% - 28.5rem)!important;top:22.4rem!important;width:34.5rem!important;min-height:9.8rem;padding:1.2rem 1.5rem!important;font-size:1.02rem!important;z-index:60!important}
+ body.always-on.mary-on .rosary{left:calc(50% + 7rem)!important;right:auto!important;top:8.8rem!important;width:11rem!important;height:23.4rem!important;border:3px solid #b9c2cf;background:#fff;box-sizing:border-box;z-index:6}
+ body.mary-on .rosary .rosary-img{inset:.6rem .6rem 4.2rem;width:calc(100% - 1.2rem);height:calc(100% - 4.8rem)}
+ body.mary-on .rosary-count{left:.5rem!important;right:.5rem!important;top:auto!important;bottom:.55rem;max-height:3.6rem;overflow:auto;background:#fff;font-size:.9rem!important}
+ body.mary-on .rosary .creed-full{margin:.4rem 0 0;width:auto;font-size:.62rem}
+ body.always-on.mary-on .mary-candle{left:calc(50% + 19rem)!important;right:auto!important;top:8.8rem!important;width:11rem!important;height:23.4rem!important;border:3px solid #b9c2cf;background:#fff;padding:.7rem;box-sizing:border-box;z-index:6}
+ body.mary-on .side-stack .paete-frame{border:3px solid #b9c2cf}
+}
+@media(min-width:38.01rem) and (max-width:80rem){
+ body.mary-on .left-stack .side-mary{border:3px solid #b9c2cf;background:#fff;padding:.5rem;box-sizing:border-box}
+ body.mary-on .side-witness{border:3px solid #b9c2cf;background:#fff;padding:.5rem;box-sizing:border-box}
+ body.always-on.mary-on .rosary{border:3px solid #b9c2cf;background:#fff;box-sizing:border-box}
+ body.always-on.mary-on .mary-candle{border:3px solid #b9c2cf;background:#fff;padding:.5rem;box-sizing:border-box}
+}
