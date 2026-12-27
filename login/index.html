@@ -29,7 +29,7 @@
 <button id=addLibrary type=button>Add to Library</button><p id=libMsg></p>
 <hr>
 <h2>Edit music</h2>
-<p>Load, edit, Save. One track per line: a YouTube link or video ID. A start time in the link (t=1192) is kept, or add @1192 at the end of the line for seconds. The default genre is what plays when the site opens. Mary disc tracks play in Mary mode, each click a different song. Nature track plays in nature mode.</p>
+<p>Load, edit, Save. One track per line: a YouTube link or video ID. A start time in the link (t=1192) is kept, or add @1192 at the end of the line for seconds. The default genre is what plays when the site opens. Mary disc tracks play in Mary mode, each click a different song.</p>
 <button id=loadMusic type=button>Load music</button><button id=saveMusic type=button>Save music</button>
 <label>Default genre (plays on opening)<select id=musicDefault><option value="">Load music first</option></select></label>
 <label><input id=musicAutoplay type=checkbox style="width:auto" checked> Autoplay default genre when site opens (fade in)</label>
@@ -39,7 +39,6 @@
 <label>New genre name<input id=newGenreName placeholder="e.g. Chant"></label>
 <button id=addGenre type=button>Add genre</button><button id=deleteGenre type=button>Delete this genre</button>
 <label>Mary disc tracks, one per line<textarea id=maryTracks style="height:9rem" placeholder="https://www.youtube.com/watch?v=..."></textarea></label>
-<label>Nature track<input id=natureTrack placeholder="YouTube link or video ID"></label>
 <p id=musicMsg></p>
 <hr>
 <h2>Useful links log</h2>
@@ -526,9 +525,9 @@ if(tokenEl.value.trim())refreshPageBlocks().catch(function(e){pageMsgEl.textCont
 else pageMsgEl.textContent='Add your GitHub token above, then Load list.';
 
 /*musicEditorStart*/
-const musicGenreEl=el('musicGenre'),musicGenreNameEl=el('musicGenreName'),musicTracksEl=el('musicTracks'),musicDefaultEl=el('musicDefault'),musicAutoplayEl=el('musicAutoplay'),maryTracksEl=el('maryTracks'),natureTrackEl=el('natureTrack'),musicMsgEl=el('musicMsg'),newGenreNameEl=el('newGenreName');
+const musicGenreEl=el('musicGenre'),musicGenreNameEl=el('musicGenreName'),musicTracksEl=el('musicTracks'),musicDefaultEl=el('musicDefault'),musicAutoplayEl=el('musicAutoplay'),maryTracksEl=el('maryTracks'),musicMsgEl=el('musicMsg'),newGenreNameEl=el('newGenreName');
 const loadMusicBtn=el('loadMusic'),saveMusicBtn=el('saveMusic'),addGenreBtn=el('addGenre'),deleteGenreBtn=el('deleteGenre');
-const MUSIC_DEFAULTS={defaultGenre:'Scholastic',autoplay:true,genres:[{name:'Motivational',tracks:[{id:'OUh6l_bUDwk'},{id:'sZvUjhPocdw'},{id:'yRYRmEpQGm0'},{id:'rYDy8qNFp8M'}]},{name:'Reflective',tracks:[{id:'1btD6gXM0Hg'},{id:'ZVgHPSyEIqk'},{id:'Zz-DJr1Qs54'},{id:'G6Kspj3OO0s'},{id:'ImKY6TZEyrI'},{id:'NWE4ddnlNKA'}]},{name:'Hopeful',tracks:[{id:'i-lopBXRswQ'},{id:'zP4yUocR_Vc'}]},{name:'Scholastic',tracks:[{id:'UrjSkS2NskI',start:1192}]}],maryTracks:[{id:'Q5lf2ColqEE'},{id:'Y98Ic6GfeuI'},{id:'PTw3hH3UrPM'},{id:'q4d-MvKyafc'},{id:'LkyMGgLpmKU'}],natureTrack:{id:'eKFTSSKCzWA'}};
+const MUSIC_DEFAULTS={defaultGenre:'Scholastic',autoplay:true,genres:[{name:'Motivational',tracks:[{id:'OUh6l_bUDwk'},{id:'sZvUjhPocdw'},{id:'yRYRmEpQGm0'},{id:'rYDy8qNFp8M'}]},{name:'Reflective',tracks:[{id:'1btD6gXM0Hg'},{id:'ZVgHPSyEIqk'},{id:'Zz-DJr1Qs54'},{id:'G6Kspj3OO0s'},{id:'ImKY6TZEyrI'},{id:'NWE4ddnlNKA'}]},{name:'Hopeful',tracks:[{id:'i-lopBXRswQ'},{id:'zP4yUocR_Vc'}]},{name:'Scholastic',tracks:[{id:'UrjSkS2NskI',start:1192}]}],maryTracks:[{id:'Q5lf2ColqEE'},{id:'Y98Ic6GfeuI'},{id:'PTw3hH3UrPM'},{id:'q4d-MvKyafc'},{id:'LkyMGgLpmKU'}]};
 let musicModel=null,musicGenreIdx=0,musicBaseline='',musicLoadedCanon='',musicBusy=false;
 function canon(v){
   if(Array.isArray(v))return '['+v.map(canon).join(',')+']';
@@ -577,8 +576,7 @@ function modelFromConfig(cfg){
     defaultGenre:cfg.defaultGenre||cfg.genres[0].name,
     autoplay:cfg.autoplay!==false,
     genres:cfg.genres.map(g=>({name:String(g.name||''),text:(g.tracks||[]).map(trackLine).join('\n')})),
-    maryText:(cfg.maryTracks||[]).map(trackLine).join('\n'),
-    natureText:cfg.natureTrack?trackLine(cfg.natureTrack):''
+    maryText:(cfg.maryTracks||[]).map(trackLine).join('\n')
   };
 }
 function syncMusicFields(){
@@ -592,7 +590,6 @@ function syncMusicFields(){
   if(musicDefaultEl.value)musicModel.defaultGenre=musicDefaultEl.value;
   musicModel.autoplay=musicAutoplayEl.checked;
   musicModel.maryText=maryTracksEl.value;
-  musicModel.natureText=natureTrackEl.value;
 }
 function musicDirty(){
   if(!musicModel)return false;
@@ -614,7 +611,6 @@ function renderMusic(){
   musicGenreNameEl.value=g?g.name:'';
   musicTracksEl.value=g?g.text:'';
   maryTracksEl.value=musicModel.maryText;
-  natureTrackEl.value=musicModel.natureText;
 }
 function collectMusic(){
   syncMusicFields();
@@ -635,9 +631,7 @@ function collectMusic(){
   if(names.indexOf(def)<0)def=names[0];
   let mary=parseTrackLines(musicModel.maryText,'Mary disc tracks');
   if(!mary.length)throw new Error('Mary disc needs at least one track.');
-  let nature=parseTrackLine(musicModel.natureText);
-  if(!nature)throw new Error('Nature track is empty.');
-  return{defaultGenre:def,autoplay:musicModel.autoplay,genres:genres,maryTracks:mary,natureTrack:nature};
+  return{defaultGenre:def,autoplay:musicModel.autoplay,genres:genres,maryTracks:mary};
 }
 function setMusicBusy(v){musicBusy=v;[loadMusicBtn,saveMusicBtn,addGenreBtn,deleteGenreBtn].forEach(b=>b.disabled=v);}
 async function loadMusic(){

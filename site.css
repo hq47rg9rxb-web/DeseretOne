@@ -68,8 +68,8 @@ body.always-on .side-cd{aspect-ratio:1;object-fit:contain;display:block}
 .side-cd{aspect-ratio:1;object-fit:contain;outline:none;display:none;position:fixed;right:calc(50% - 44rem);top:8rem;width:7rem;height:7rem;border:0;background:none;padding:0;cursor:pointer;z-index:5}
 .side-cd img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .6s}
 body.mary-on .side-cd img{animation:cdspin 7s linear infinite;filter:sepia(.72) saturate(1.85) hue-rotate(-8deg) brightness(1.05) contrast(1.02)}
-.side-cd.spinning img{animation:cdspin 7s linear infinite}
-.side-cd.paused img{animation-play-state:paused}
+.side-cd.spinning img{animation:cdspin 7s linear infinite;animation-play-state:running!important}
+.side-cd.paused:not(.spinning) img{animation-play-state:paused}
 @keyframes cdspin{to{transform:rotate(360deg)}}
 @media(max-width:86rem){.side-cd{aspect-ratio:1;object-fit:contain;display:none!important}}
 .side-mary{display:none;position:fixed;left:calc(50% - 44.5rem);top:12rem;width:7.5rem;background:none;border:0;padding:0;cursor:pointer;z-index:5;outline:none}
@@ -269,95 +269,23 @@ body.mary-on .left-stack .side-mary{visibility:visible}
  body:not(.mary-on) .left-stack .side-deseret{left:.5rem!important;bottom:.7rem;top:auto!important;font-size:.7rem}
  body.mary-on .left-stack .side-mary{position:fixed!important;left:4%;top:16%;width:5.5rem}
 }
-/*natureMode*/
-.left-stack .nature-frame{width:100%;height:calc(7rem + 4px);margin-top:-2px;border:3px solid #b9c2cf;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.side-nature{border:0;background:none;padding:0;cursor:pointer;width:100%;height:100%}
-.side-nature img{width:100%;height:100%;object-fit:cover;display:block}
-.nature-hills{display:none}
-body:not(.nature-on) #natureScroll{display:none!important}
-body.nature-on .page{visibility:hidden}
-body.nature-on .left-stack .deseret-frame,body.nature-on .left-stack .mary-frame{display:none!important}
-body.nature-on .left-stack .nature-frame{visibility:hidden;border-color:transparent;background:transparent}
-body.nature-on .nature-hills{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(72rem,100vw);max-height:55vh;object-fit:cover;z-index:5;pointer-events:none}
-body.nature-on #natureScroll.open{display:block!important;visibility:visible!important;position:fixed;left:50%;transform:translateX(-50%);top:18%;width:min(24rem,90vw);z-index:60;animation:unroll .9s cubic-bezier(.22,.9,.32,1);cursor:pointer}
-body.nature-on .side-stack .clock-frame,body.nature-on .music-types{display:none!important}
-@media(max-width:80rem){.left-stack .nature-frame{display:contents}.side-nature{position:fixed;left:.5rem;bottom:7rem;width:4.5rem;height:2.6rem;z-index:6;border:2px solid #b9c2cf;overflow:hidden}body.nature-on .side-nature{display:none}}
-/*natureScene*/
-body.nature-on .nature-hills{width:100vw;max-width:none;max-height:78vh;height:auto;object-fit:contain;bottom:0}
-.nature-clouds,.nature-birds{display:none}
-body.nature-on .nature-clouds{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.nature-clouds span{position:absolute;width:34vw;height:9vh;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);border-radius:50%;filter:blur(6px);animation:cloudmove 90s linear infinite}
-.nature-clouds span:nth-child(1){top:12%;left:-35vw}
-.nature-clouds span:nth-child(2){top:22%;left:-35vw;animation-duration:130s;animation-delay:-50s;width:26vw}
-.nature-clouds span:nth-child(3){top:6%;left:-35vw;animation-duration:110s;animation-delay:-80s;width:42vw}
-@keyframes cloudmove{to{transform:translateX(175vw)}}
-body.nature-on .nature-birds{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
-.nature-birds i{position:absolute;left:-4rem;width:1.6rem;height:.8rem;border-top:3px solid #234;border-radius:50%;animation:birdmove 38s linear infinite,birdflap .7s ease-in-out infinite alternate}
-.nature-birds i:nth-child(1){top:18%}
-.nature-birds i:nth-child(2){top:21%;animation-delay:-3s,-.2s;scale:.8}
-.nature-birds i:nth-child(3){top:15%;animation-delay:-7s,-.4s;scale:.65}
-.nature-birds i:nth-child(4){top:24%;animation-delay:-22s,-.1s;scale:.9}
-.nature-birds i:nth-child(5){top:20%;animation-delay:-28s,-.5s;scale:.55}
-@keyframes birdmove{to{transform:translateX(115vw) translateY(-4vh)}}
-@keyframes birdflap{from{clip-path:inset(0 0 45% 0)}to{clip-path:inset(45% 0 0 0)}}
 
-/*natureDisc*/
-body.nature-on .side-stack .disc-frame{border-color:transparent;background:transparent;margin-top:4.6rem}
-@media(max-width:80rem){body.nature-on .side-stack .disc-frame{margin-top:0}}
-@media(max-width:38rem){body.nature-on .disc-box.side-stack{left:auto;right:.6rem;width:calc((100vw - 1.2rem)/3)}body.nature-on .side-stack .disc-frame{flex:1;margin:0;border-color:transparent;background:transparent}}
-/*natureTouchBannerBirdsSky*/
-body.nature-on .nature-hills{top:4.6rem;bottom:auto;width:100vw;max-width:none;height:auto;max-height:none;object-fit:contain}
-body.nature-on .nature-birds{top:4.6rem;bottom:auto;height:calc(100vw * .2)}
-.nature-birds i:nth-child(1){top:35%}
-.nature-birds i:nth-child(2){top:48%}
-.nature-birds i:nth-child(3){top:22%}
-.nature-birds i:nth-child(4){top:60%}
-.nature-birds i:nth-child(5){top:42%}
-@media(max-width:38rem){body.nature-on .nature-hills{top:2.6rem}body.nature-on .nature-birds{top:2.6rem}}
-/*maryHidesNature*/body.mary-on .nature-frame,body.mary-on .side-nature{display:none!important}
 /*logoRecentredWithBanner*/.topbar{align-items:center}.topbar .logo-link{display:flex;align-items:center;align-self:center;justify-content:flex-start;height:4.6rem;margin:0;padding:0}.topbar .logo{display:block;margin:0;align-self:center}
 @media(max-width:38rem){.topbar .logo-link{height:2.6rem}}
-/*natureDiscClickable*/body.nature-on .disc-box.side-stack{z-index:70!important;pointer-events:auto}body.nature-on #cdPlayer{pointer-events:auto;cursor:pointer}
-/*natureScrollCentred*/@keyframes unrollCentred{0%{clip-path:inset(-1rem -1rem 92% -1rem);transform:translateX(-50%) translateY(-.4rem);opacity:.4}55%{opacity:1}100%{clip-path:inset(-1rem -1rem -1rem -1rem);transform:translateX(-50%) translateY(0);opacity:1}}body.nature-on #natureScroll.open{left:50%!important;transform:translateX(-50%);animation:unrollCentred .9s cubic-bezier(.22,.9,.32,1)}
-/*natureTopbarExit*/body.nature-on .topbar{position:relative;z-index:80;pointer-events:auto}body.nature-on .topbar .logo-link,body.nature-on .topbar .banner{pointer-events:auto;cursor:pointer}body.nature-on .nature-clouds,body.nature-on .nature-birds,body.nature-on .nature-hills{pointer-events:none!important}
 
-/*natureButterflies*/
-.nature-butterflies{display:none}
-body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;top:34vh;bottom:0;overflow:hidden;pointer-events:none;z-index:7}
-.nature-butterflies i{position:absolute;width:1.15rem;height:.9rem;animation:butterflyWander 26s ease-in-out infinite alternate}
-.nature-butterflies i::before,.nature-butterflies i::after{content:"";position:absolute;top:0;width:.58rem;height:.9rem;background:radial-gradient(circle at 35% 35%,#fff7ae 0 12%,transparent 13%),radial-gradient(ellipse at center,var(--bf,#f2a541),#7a3b12 115%);border-radius:80% 20% 70% 30%;animation:butterflyFlap .32s ease-in-out infinite alternate}
-.nature-butterflies i::before{left:0;transform-origin:right center}
-.nature-butterflies i::after{right:0;transform-origin:left center;animation-delay:-.16s}
-@keyframes butterflyFlap{from{transform:scaleX(1) rotate(0deg)}to{transform:scaleX(.25) rotate(-8deg)}}
-@keyframes butterflyWander{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(9vw,-6vh) rotate(8deg)}50%{transform:translate(18vw,2vh) rotate(-10deg)}75%{transform:translate(27vw,-8vh) rotate(6deg)}100%{transform:translate(38vw,-2vh) rotate(-4deg)}}
-.nature-butterflies i:nth-child(1){left:6%;top:58%;--bf:#f2a541}
-.nature-butterflies i:nth-child(2){left:18%;top:76%;--bf:#7fb7e8;animation-duration:32s;animation-delay:-9s;scale:.8}
-.nature-butterflies i:nth-child(3){left:38%;top:64%;--bf:#e87fb0;animation-duration:29s;animation-delay:-17s;scale:1.1}
-.nature-butterflies i:nth-child(4){left:55%;top:82%;--bf:#fff3f3;animation-duration:35s;animation-delay:-4s;scale:.7}
-.nature-butterflies i:nth-child(5){left:68%;top:55%;--bf:#9b7fe8;animation-duration:27s;animation-delay:-21s;scale:.9}
-.nature-butterflies i:nth-child(6){left:80%;top:72%;--bf:#e85d4d;animation-duration:31s;animation-delay:-13s;scale:.75}
-@media(max-width:38rem){body.nature-on .nature-butterflies{top:28vh}.nature-butterflies i{scale:.75}}
-/*natureMountainImage*/body.nature-on .nature-hills{top:4.6rem;width:100vw;height:auto;object-fit:contain}body.nature-on .nature-birds{height:12vw}body.nature-on .nature-clouds{height:14vw;bottom:auto}
-@media(max-width:38rem){body.nature-on .nature-hills{top:2.6rem}}
 
 /*logoCentredInBox*/.topbar .logo-link{justify-content:center!important;margin-left:auto;margin-right:auto}
 /*logoEqualWhitespace*/.topbar .logo-link{width:13.5rem;flex:0 0 13.5rem;justify-content:center!important}
 @media(max-width:38rem){.topbar .logo-link{width:7rem;flex-basis:7rem}}
 
-/*natureOwnWords*/body.nature-on #natureScroll.open{transform:translate(calc(-50% + var(--nx,0vw)),var(--ny,0vh))!important;transition:transform 1.4s cubic-bezier(.22,.9,.32,1)}body.nature-on #natureScroll.open.placed{animation:none}
 
-/*natureSecondScroll*/body:not(.nature-on) #natureScroll2{display:none!important}body.nature-on #natureScroll2.open{display:block!important;visibility:visible!important;position:fixed;left:22%;top:24%;width:min(17rem,40vw);z-index:59;cursor:pointer;transform:translate(calc(-50% + var(--mx,0vw)),var(--my,0vh))!important;transition:transform 1.4s cubic-bezier(.22,.9,.32,1);animation:unrollCentred .9s cubic-bezier(.22,.9,.32,1)}body.nature-on #natureScroll2.open.placed{animation:none}@media(max-width:38rem){body.nature-on #natureScroll2.open{left:26%;top:56%;width:min(13rem,46vw)}}
 
-/*mobileNatureOnly*/.mobile-nature{display:none}
-@media(max-width:38rem){html,body{overflow:hidden!important;height:100%}.mobile-nature{display:block;position:fixed;inset:0;z-index:9999;background:#87bfe8}.mobile-nature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mobile-nature p{position:absolute;top:1.2rem;left:1rem;right:1rem;margin:0;text-align:center;color:#fff;font-weight:700;font-size:1.35rem;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.8);z-index:1}}
 
-/*mobileBlankNatureTextHidden*/@media(max-width:38rem){html,body{background:#fff!important;overflow:hidden!important;height:100%}body>*{display:none!important}body::after{content:'';position:fixed;inset:0;background:#fff;z-index:2147483647}}
-#natureScroll,#natureScroll2,body.nature-on #natureScroll.open,body.nature-on #natureScroll2.open{display:none!important;visibility:hidden!important}
 
 /*mobileMsg*/.mobile-msg{display:none}
 @media(max-width:38rem){html,body{background:#fff!important;overflow:hidden!important;height:100%}body>*{display:none!important}body::after{display:none!important;content:none!important}body>.mobile-msg{display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:#000;background:#fff;font-family:'Open Sans',Arial,sans-serif;font-size:1.25rem;line-height:1.4;z-index:2147483647}}
 
-/*paete under disc*/.side-stack .paete-frame{width:100%;border:3px solid #b9c2cf;background:#fff;margin-top:-3px;overflow:hidden;line-height:0}.side-stack .paete-frame img{width:100%;height:9rem;object-fit:cover;object-position:center 15%;display:block}body.mary-on .side-stack .paete-frame,body.nature-on .side-stack .paete-frame{display:none!important}@media(max-width:80rem){.side-stack .paete-frame{display:none}}
+/*paete under disc*/.side-stack .paete-frame{width:100%;border:3px solid #b9c2cf;background:#fff;margin-top:-3px;overflow:hidden;line-height:0}.side-stack .paete-frame img{width:100%;height:9rem;object-fit:cover;object-position:center 15%;display:block}body.mary-on .side-stack .paete-frame{display:none!important}@media(max-width:80rem){.side-stack .paete-frame{display:none}}
 
 /*europe map left, overlay pins, no outline*/
 .left-stack .map-frame{position:relative;width:100%;aspect-ratio:39/24;line-height:0;overflow:visible}
@@ -366,7 +294,7 @@ body.nature-on .nature-butterflies{display:block;position:fixed;left:0;right:0;t
 .map-pin>img{width:18px;height:auto;display:block}
 .map-pin-label{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;font:700 .58rem/1.15 Georgia,serif;color:#222;background:rgba(255,255,255,.94);padding:.12rem .28rem;border-radius:.2rem;opacity:0;pointer-events:none}
 .map-pin:hover .map-pin-label,.map-pin:focus .map-pin-label{opacity:1}
-body.mary-on .left-stack .map-frame,body.nature-on .left-stack .map-frame{display:none!important}
+body.mary-on .left-stack .map-frame{display:none!important}
 @media(max-width:80rem){.left-stack .map-frame{display:none}}
 
 /*map and paete Mary page only*/
