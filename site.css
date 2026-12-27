@@ -481,9 +481,9 @@ body,button,input,select,textarea,h1,h2,h3,h4,.box-body,.article-body,.library-b
 /*logoEvenSides*/.topbar .logo-link{padding:0!important;box-sizing:border-box}.topbar .logo{width:90%!important;max-width:90%!important;margin-left:auto!important;margin-right:auto!important}
 /*logoEqualRenderedSides*/.topbar{gap:0!important}.topbar .logo-link{margin-left:0!important;margin-right:0!important}.topbar .logo{width:90%!important;max-width:90%!important;margin-left:auto!important;margin-right:auto!important}@media(max-width:38rem){.topbar .logo-link{margin-left:auto!important;margin-right:auto!important}}
 
-/*maryFillBox: no white border, image edge to edge in left stack*/
+/*maryAspectBox: box sized to image aspect 608/884, no white border, right edge aligned*/
 @media(min-width:80.01rem){
- body:not(.mary-on) .left-stack .mary-frame{padding:0;overflow:hidden;background:transparent}
+ body:not(.mary-on) .left-stack .mary-frame{width:calc(7rem * 608 / 884 + 6px);align-self:flex-end;padding:0;overflow:hidden;background:transparent}
  body:not(.mary-on) .left-stack .side-mary{width:100%!important;height:100%;padding:0;border:0;display:block}
- body:not(.mary-on) .left-stack .side-mary img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:1}
+ body:not(.mary-on) .left-stack .side-mary img{width:100%;height:100%;object-fit:fill;display:block;opacity:1}
 }
