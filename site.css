@@ -499,3 +499,8 @@ html{scrollbar-gutter:stable both-edges}
 html,body{overflow-x:hidden}
 .wrap{margin-left:auto!important;margin-right:auto!important}
 .cell-grid a.mary-cell img{object-fit:fill}
+
+/*maryGapWitnessZoom: Mary button fills cell edge to edge no white gap; witness hidden on home when zoomed/narrow, shown normally wide, Mary mode unchanged*/
+.cell-grid a.mary-cell{height:auto!important;min-height:0!important;align-self:stretch;padding:0!important;line-height:0}
+.cell-grid a.mary-cell img{width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;max-width:none;margin:-1px;object-fit:fill;display:block}
+@media(max-width:86rem){body:not(.mary-on) .side-witness{display:none!important}}
