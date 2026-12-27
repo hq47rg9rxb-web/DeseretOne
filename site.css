@@ -487,3 +487,9 @@ body,button,input,select,textarea,h1,h2,h3,h4,.box-body,.article-body,.library-b
  body:not(.mary-on) .left-stack .side-mary{width:100%!important;height:100%;padding:0;border:0;display:block}
  body:not(.mary-on) .left-stack .side-mary img{width:100%;height:100%;object-fit:fill;display:block;opacity:1}
 }
+
+/*maryCellButton: Mary image as home grid button, no white border; home left Mary frame hidden, Mary page image unchanged*/
+.cell-grid a.mary-cell{padding:0;overflow:hidden;min-height:7rem;height:7rem}
+.cell-grid a.mary-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell-grid a.mary-cell:hover{background:none}
+body:not(.mary-on) .left-stack .mary-frame{display:none!important}

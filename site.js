@@ -382,3 +382,5 @@ window.addEventListener('load',fixScrollArrows);setInterval(fixScrollArrows,2000
 
 ;/*alwaysOn*/document.body.classList.add('always-on');
 ;/*maryScrollHomeFix*/(function(){function off(){if(window.__stopAllVoices)window.__stopAllVoices();document.body.classList.remove('mary-on');['maryScroll','witnessScroll'].forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('open');});var b=document.getElementById('maryBtn');if(b)b.classList.remove('twinkling');var y=document.getElementById('maryYt');if(y)y.innerHTML='';}window.__maryOff=off;window.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('.logo,[data-go]'))off();},true);})();
+
+;/*maryCell*/(function(){var c=document.getElementById('maryCell');if(!c)return;c.addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('maryBtn');if(b)b.click();});})();
