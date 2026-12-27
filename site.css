@@ -493,3 +493,9 @@ body,button,input,select,textarea,h1,h2,h3,h4,.box-body,.article-body,.library-b
 .cell-grid a.mary-cell img{width:100%;height:100%;object-fit:cover;display:block}
 .cell-grid a.mary-cell:hover{background:none}
 body:not(.mary-on) .left-stack .mary-frame{display:none!important}
+
+/*maryButtonVariant1Centre: extended bands image whole in cell; page centred on open (scrollbar both edges, no sideways overflow)*/
+html{scrollbar-gutter:stable both-edges}
+html,body{overflow-x:hidden}
+.wrap{margin-left:auto!important;margin-right:auto!important}
+.cell-grid a.mary-cell img{object-fit:fill}
